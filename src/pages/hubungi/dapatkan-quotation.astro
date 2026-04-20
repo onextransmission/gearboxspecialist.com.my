@@ -123,7 +123,7 @@ function slugify(s: string) {
     const model = fd.get('model') || '';
     const symptom = fd.get('symptom') || '';
     const details = fd.get('details') || '';
-    const msg = `Salam, saya nak dapatkan quotation gearbox.\n\nNama: ${name}\nNo. Tel: ${phone}\nKereta: ${brand} ${model}\nMasalah: ${symptom}${details ? '\nTambahan: ' + details : ''}`;
+    const msg = `GS - Hi, saya nak bertanya berkenaan gearbox. Saya nak dapatkan quotation gearbox.\n\nNama: ${name}\nNo. Tel: ${phone}\nKereta: ${brand} ${model}\nMasalah: ${symptom}${details ? '\nTambahan: ' + details : ''}`;
     window.open(`https://wa.me/601131051677?text=${encodeURIComponent(msg)}`, '_blank');
   });
 </script>
