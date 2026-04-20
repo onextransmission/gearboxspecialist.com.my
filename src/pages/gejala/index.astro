@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { symptomPages, getSymptomData } from '../../data';
+
+const enriched = symptomPages.map((p) => ({
+  ...p,
+  issueCount: getSymptomData(p.slug).length,
+}));
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Apakah tanda gearbox kereta rosak?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Tanda biasa termasuk gear tersentak, gear slip, RPM naik tapi kereta lambat, bunyi bising dari gearbox, minyak gear bocor, dan kereta bergetar semasa tukar gear. Jika anda alami mana-mana simptom ini, dapatkan diagnosis segera.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Berapa kos baiki gearbox di Malaysia?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Kos bergantung kepada jenis masalah. Diagnostic bermula RM 50, tukar minyak gearbox RM 150–500, repair valve body RM 800–2,500, dan overhaul penuh RM 2,500–8,000. Hubungi kami untuk quotation tepat.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Bolehkah saya terus bawa kereta kalau gearbox bermasalah?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Tidak digalakkan. Gearbox yang bermasalah boleh menjadi lebih teruk dan kos repair akan meningkat. Sesetengah masalah seperti gear slip atau minyak bocor boleh menyebabkan kerosakan total jika diabaikan.' },
+    },
+  ],
+};
+---
+
+<Base title="Gejala Gearbox Rosak — 10 Simptom Biasa & Cara Baiki 2026" description="Kenali 10 gejala gearbox rosak yang paling biasa di Malaysia. Gear tersentak, slip, bunyi bising, RPM naik — ketahui punca dan kos baiki.">
+  <Schema slot="head" data={faq} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Gejala Gearbox' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Gejala Gearbox Rosak</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Gearbox kereta anda ada masalah? Berikut adalah 10 simptom gearbox rosak yang paling biasa di Malaysia — beserta punca, kereta yang sering terjejas, dan anggaran kos baiki.
+      </p>
+
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Semua Gejala Gearbox</h2>
+        <div class="divide-y divide-line">
+          {enriched.map((p, i) => (
+            <a href={`/gejala/${p.slug}/`} class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-heading font-medium group-hover:text-accent transition-colors">
+                    {i + 1}. {p.title}
+                  </h3>
+                  <p class="text-sm text-muted mt-1 max-w-xl">{p.description}</p>
+                  {p.issueCount > 0 && (
+                    <span class="text-xs font-mono text-accent mt-1 inline-block">{p.issueCount} punca dikenal pasti</span>
+                  )}
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors shrink-0 ml-4">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-16">
+        <h2 class="text-heading text-xl font-semibold mb-4">Bila Perlu Hantar Gearbox ke Bengkel?</h2>
+        <p class="text-body leading-relaxed max-w-3xl">
+          Jika anda perasan mana-mana gejala di atas, jangan tunggu sehingga masalah menjadi lebih teruk. Gearbox yang dibiarkan rosak boleh menyebabkan kerosakan total yang memerlukan penggantian penuh — jauh lebih mahal daripada repair awal. Sebagai panduan, hantar kereta anda untuk pemeriksaan jika: gear tersentak lebih dari sekali seminggu, ada bunyi bising yang baru, minyak gear bocor di lantai parking, atau RPM naik tanpa pecutan.
+        </p>
+      </section>
+
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox anda ada simptom di atas?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk diagnosis awal percuma.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20gearbox%20kereta%20saya%20ada%20masalah."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

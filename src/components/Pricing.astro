@@ -1,0 +1,48 @@
+---
+import { pricingData } from '../data';
+---
+
+<section id="harga" class="py-16 md:py-24 px-5">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Harga telus</h2>
+    <p class="text-muted mt-2 text-sm">Anggaran kos berdasarkan data sebenar. Quotation tepat diberikan selepas pemeriksaan.</p>
+
+    <div class="overflow-x-auto mt-10">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+            <th class="pb-2 pr-6 font-medium">Masalah / Servis</th>
+            <th class="pb-2 font-medium text-right">Anggaran kos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pricingData.map((p: any) => (
+            <tr class="border-b border-line/40 hover:bg-surface/30 transition-colors">
+              <td class="py-3 pr-6 text-body">{p.label}</td>
+              <td class="py-3 text-right font-mono text-heading whitespace-nowrap">
+                RM {p.min.toLocaleString()} &ndash; {p.max.toLocaleString()}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-xs text-muted mt-4">* Harga bergantung kepada model dan keadaan gearbox.</p>
+
+    <div class="flex flex-col sm:flex-row gap-3 mt-8">
+      <a
+        href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20quotation%20untuk%20servis%20gearbox."
+        class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors"
+      >
+        Dapatkan quotation tepat
+      </a>
+      <a
+        href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package"
+        class="inline-flex items-center justify-center border border-accent/30 text-accent hover:bg-accent/10 font-semibold px-6 py-3 transition-colors"
+      >
+        Tempah Pakej ATF Online
+      </a>
+    </div>
+  </div>
+</section>

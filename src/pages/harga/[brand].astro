@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { getPricingPages, servicePages } from '../../data';
+
+export function getStaticPaths() {
+  return getPricingPages().map((bp) => ({
+    params: { brand: bp.brandId },
+    props: bp,
+  }));
+}
+
+const { brandName, rows } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: `Berapa harga overhaul gearbox ${brandName}?`, acceptedAnswer: { '@type': 'Answer', text: `Harga overhaul gearbox ${brandName} bermula RM 2,500 hingga RM 8,000 bergantung model dan tahap kerosakan. Hubungi kami untuk quotation tepat.` } },
+    { '@type': 'Question', name: `Berapa kos tukar minyak gearbox ${brandName}?`, acceptedAnswer: { '@type': 'Answer', text: `Kos tukar minyak gearbox ${brandName} bermula RM 150 hingga RM 500 bergantung jenis fluid (CVT fluid lebih mahal dari ATF).` } },
+  ],
+};
+---
+
+<Base title={`Harga Servis Gearbox ${brandName} 2026 — Kos Overhaul & Repair`} description={`Harga terkini servis gearbox ${brandName} 2026 di Malaysia. Overhaul, repair valve body, tukar minyak. Semua model ${brandName} disenaraikan.`}>
+  <Schema slot="head" data={faqSchema} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Harga', href: '/harga/' },
+        { label: brandName },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Harga Servis Gearbox {brandName} 2026</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Anggaran kos repair dan servis gearbox untuk semua model {brandName} di Malaysia. Harga tertakluk kepada tahap kerosakan sebenar.
+      </p>
+
+      <!-- Price table -->
+      <section class="mt-10">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[700px]">
+            <thead>
+              <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                <th class="pb-2 pr-4 font-medium">Model</th>
+                <th class="pb-2 pr-4 font-medium">Gearbox</th>
+                <th class="pb-2 pr-4 font-medium">Masalah / Servis</th>
+                <th class="pb-2 font-medium">Anggaran Kos</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r: any) => (
+                <tr class="border-b border-line/40">
+                  <td class="py-3 pr-4 text-heading text-xs font-mono">{r.variant}</td>
+                  <td class="py-3 pr-4 text-body text-xs">{r.gearboxFamily}</td>
+                  <td class="py-3 pr-4 text-body">{r.problem}</td>
+                  <td class="py-3 font-mono text-accent text-xs">
+                    {r.max > 0 ? `RM ${r.min.toLocaleString()}–${r.max.toLocaleString()}` : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- General services -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Servis Am Gearbox {brandName}</h2>
+        <div class="divide-y divide-line">
+          {servicePages.map((s: any) => (
+            <a href={`/servis/${s.slug}/`} class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <span class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</span>
+                <span class="font-mono text-muted text-xs">{s.priceRange}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — Harga Gearbox {brandName}</h2>
+        <div class="divide-y divide-line max-w-3xl">
+          <div class="py-5 first:pt-0">
+            <h3 class="text-heading font-medium">Berapa harga overhaul gearbox {brandName}?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Bermula RM 2,500 hingga RM 8,000 bergantung model dan tahap kerosakan.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Berapa kos tukar minyak gearbox {brandName}?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">RM 150–500 bergantung jenis fluid. CVT fluid biasanya lebih mahal dari ATF.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Nak quotation tepat untuk {brandName} anda?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami model, tahun kereta dan simptom untuk harga sebenar.</p>
+        <div class="flex flex-col sm:flex-row gap-3 mt-6 justify-center">
+          <a
+            href={`https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tahu%20harga%20servis%20gearbox%20${encodeURIComponent(brandName)}%20saya.`}
+            class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors"
+          >
+            Dapatkan Quotation
+          </a>
+          <a
+            href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package"
+            class="inline-flex items-center justify-center border border-accent/30 text-accent hover:bg-accent/10 font-semibold px-6 py-3 transition-colors"
+          >
+            Tempah Pakej ATF
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

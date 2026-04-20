@@ -1,0 +1,81 @@
+---
+const links = [
+  { href: '/#kereta', label: 'Kereta' },
+  { href: '/gejala/', label: 'Gejala' },
+  { href: '/servis/', label: 'Servis' },
+  { href: '/harga/', label: 'Harga' },
+  { href: '/panduan/', label: 'Panduan' },
+  { href: '/hubungi/', label: 'Hubungi' },
+];
+---
+
+<nav aria-label="Main navigation" class="fixed top-0 left-0 right-0 z-50 border-b border-line/50 bg-page/90 backdrop-blur-md">
+  <div class="max-w-content mx-auto px-5 h-14 flex items-center justify-between">
+    <a href="/" class="flex items-baseline gap-0 leading-none" style="font-family:'Orbitron',sans-serif;">
+      <span class="text-heading font-extrabold uppercase text-[15px] tracking-[0.08em]">GEARBOX</span><span class="text-accent font-extrabold uppercase text-[15px] tracking-[0.08em]">SPECIALIST</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-6 text-sm text-muted">
+      {links.map((l) => (
+        <a href={l.href} class="hover:text-heading transition-colors">{l.label}</a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="https://wa.me/601131051677"
+        aria-label="WhatsApp kami"
+        class="text-sm font-medium text-page bg-accent hover:bg-accent/90 px-4 py-1.5 transition-colors"
+      >
+        WhatsApp
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button
+        id="menu-toggle"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden text-heading w-8 h-8 flex items-center justify-center"
+      >
+        <span id="menu-icon" class="block">
+          <span class="block w-5 h-0.5 bg-current mb-1 transition-transform origin-center" id="bar1"></span>
+          <span class="block w-5 h-0.5 bg-current mb-1 transition-opacity" id="bar2"></span>
+          <span class="block w-5 h-0.5 bg-current transition-transform origin-center" id="bar3"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-line bg-page/95 backdrop-blur-md"
+  >
+    <div class="max-w-content mx-auto px-5 py-4 flex flex-col gap-3">
+      {links.map((l) => (
+        <a href={l.href} class="text-body hover:text-accent transition-colors py-2 text-sm border-b border-line/30 last:border-0">{l.label}</a>
+      ))}
+    </div>
+  </div>
+</nav>
+
+<script>
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const bar1 = document.getElementById('bar1')!;
+  const bar2 = document.getElementById('bar2')!;
+  const bar3 = document.getElementById('bar3')!;
+  let open = false;
+
+  toggle.addEventListener('click', () => {
+    open = !open;
+    menu.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    bar1.style.transform = open ? 'translateY(6px) rotate(45deg)' : '';
+    bar2.style.opacity = open ? '0' : '1';
+    bar3.style.transform = open ? 'translateY(-6px) rotate(-45deg)' : '';
+  });
+</script>

@@ -1,0 +1,92 @@
+---
+import { brands, symptomPages, servicePages, locationPages, guidePages, blogPosts } from '../data';
+
+function slugify(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+---
+
+<section class="py-12 px-5 bg-surface border-t border-line">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading font-bold mb-8">Perpustakaan Gearbox Malaysia</h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 text-sm">
+      <!-- Brands & models -->
+      <div>
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3">Mengikut Jenama</h3>
+        <div class="space-y-1.5">
+          {brands.map((b: any) => (
+            <p>
+              <a href={`/kereta/${b.id}/`} class="text-heading hover:text-accent transition-colors">{b.name}:</a>{' '}
+              {b.models.map((m: any, i: number) => (
+                <><a href={`/kereta/${b.id}/${slugify(m.name)}/`} class="text-body hover:text-accent transition-colors">{m.name}</a>{i < b.models.length - 1 ? ' · ' : ''}</>
+              ))}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <!-- Symptoms + types -->
+      <div>
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3">Simptom Gearbox</h3>
+        <div class="space-y-1">
+          {symptomPages.map((s: any) => (
+            <p><a href={`/gejala/${s.slug}/`} class="text-body hover:text-accent transition-colors">{s.title}</a></p>
+          ))}
+        </div>
+
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3 mt-8">Jenis Gearbox</h3>
+        <div class="space-y-1">
+          <p><a href="/jenis-gearbox/cvt/" class="text-body hover:text-accent transition-colors">CVT (Continuously Variable)</a></p>
+          <p><a href="/jenis-gearbox/automatic-4at/" class="text-body hover:text-accent transition-colors">4AT Automatik</a></p>
+          <p><a href="/jenis-gearbox/dct-dual-clutch/" class="text-body hover:text-accent transition-colors">DCT Dual-Clutch</a></p>
+          <p><a href="/jenis-gearbox/6at-8at/" class="text-body hover:text-accent transition-colors">6AT / 8AT Multi-Speed</a></p>
+          <p><a href="/jenis-gearbox/manual/" class="text-body hover:text-accent transition-colors">Manual Transmission (MT)</a></p>
+        </div>
+      </div>
+
+      <!-- Services + areas -->
+      <div>
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3">Servis</h3>
+        <div class="space-y-1">
+          {servicePages.map((s: any) => (
+            <p><a href={`/servis/${s.slug}/`} class="text-body hover:text-accent transition-colors">{s.title}</a></p>
+          ))}
+        </div>
+
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3 mt-8">Kawasan</h3>
+        <div class="space-y-1">
+          {locationPages.map((loc: any) => (
+            <p><a href={`/kawasan/${loc.slug}/`} class="text-body hover:text-accent transition-colors">{loc.name}</a></p>
+          ))}
+        </div>
+      </div>
+
+      <!-- Panduan, Blog, Harga -->
+      <div>
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3">Harga</h3>
+        <div class="space-y-1">
+          <p><a href="/harga/" class="text-body hover:text-accent transition-colors">Semua Harga Servis</a></p>
+          {brands.slice(0, 6).map((b: any) => (
+            <p><a href={`/harga/${b.id}/`} class="text-body hover:text-accent transition-colors">Harga {b.name}</a></p>
+          ))}
+        </div>
+
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3 mt-8">Panduan</h3>
+        <div class="space-y-1">
+          {guidePages.map((g: any) => (
+            <p><a href={`/panduan/${g.slug}/`} class="text-body hover:text-accent transition-colors">{g.title}</a></p>
+          ))}
+        </div>
+
+        <h3 class="text-muted text-xs font-medium uppercase tracking-wider mb-3 mt-8">Blog</h3>
+        <div class="space-y-1">
+          {blogPosts.slice(0, 6).map((p: any) => (
+            <p><a href={`/blog/${p.slug}/`} class="text-body hover:text-accent transition-colors">{p.title}</a></p>
+          ))}
+          <p><a href="/blog/" class="text-accent hover:underline">Semua artikel &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

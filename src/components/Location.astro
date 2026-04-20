@@ -1,0 +1,68 @@
+---
+import { locationPages } from '../data';
+---
+
+<section id="hubungi" class="py-16 md:py-24 px-5">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Hubungi kami</h2>
+
+    <div class="grid md:grid-cols-2 gap-10 mt-10">
+      <div>
+        <dl class="space-y-5 text-sm">
+          <div>
+            <dt class="text-muted text-xs uppercase tracking-wider">Alamat</dt>
+            <dd class="text-heading mt-1">Shah Alam, Selangor</dd>
+          </div>
+          <div>
+            <dt class="text-muted text-xs uppercase tracking-wider">Waktu operasi</dt>
+            <dd class="text-heading mt-1">Isnin &ndash; Sabtu, 9:00 AM &ndash; 6:00 PM</dd>
+          </div>
+          <div>
+            <dt class="text-muted text-xs uppercase tracking-wider">WhatsApp</dt>
+            <dd class="mt-1">
+              <a href="https://wa.me/601131051677" class="text-accent hover:underline">
+                +60 11-3105 1677
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-muted text-xs uppercase tracking-wider">Area servis</dt>
+            <dd class="mt-2 flex flex-wrap gap-2">
+              {locationPages.map((loc: any) => (
+                <a href={`/kawasan/${loc.slug}/`} class="text-sm px-3 py-1 border border-line text-body hover:text-accent hover:border-accent transition-colors">{loc.name}</a>
+              ))}
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-10">
+          <a
+            href="https://wa.me/601131051677"
+            class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors"
+          >
+            WhatsApp sekarang
+          </a>
+          <a
+            href="https://www.onextransmission.com/ms/booking"
+            class="inline-flex items-center justify-center border border-line text-muted hover:text-heading font-semibold px-6 py-3 transition-colors"
+          >
+            Book temujanji online
+          </a>
+        </div>
+      </div>
+
+      <div class="h-64 md:h-auto min-h-[300px]">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31874.690155319975!2d101.49782885831178!3d3.0038783630624875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cdade4fb682f73%3A0xb184ef193b0340ff!2sOne%20X%20Transmission%20-%20CVT%20Gearbox%20Specialist%20Shah%20Alam!5e0!3m2!1sen!2smy!4v1776657611042!5m2!1sen!2smy"
+          width="100%"
+          height="100%"
+          style="border:0; min-height:300px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Lokasi OneX Transmission di Google Maps"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,2611 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Engine-family OBD-II baseline profiles for BYKI V16 diagnostic contextualization. Each profile defines vehicle-specific normal operating ranges, known behaviors that affect BYKI analysis, and common failure patterns with OBD-II detection signatures.",
+    "total_profiles": 30,
+    "sources": [
+      "Toyota/Daihatsu NR engine Wikipedia (bore/stroke/CR verified)",
+      "Toyota/Daihatsu KR engine Wikipedia (bore/stroke/CR verified)",
+      "Toyota SZ engine Wikipedia (3SZ-VE specs verified)",
+      "Honda L engine Wikipedia (L15B/L15Z/L15B7 specs verified)",
+      "Factory service manuals (FSM) for idle RPM, thermostat specs",
+      "SAE J1979 OBD-II standard for universal PID ranges",
+      "Malaysian automotive forums (paultan.org, zerotohundred.com)",
+      "Workshop diagnostic experience (BYKI workshop data)"
+    ],
+    "design_notes": "PID baselines reflect Malaysian tropical climate conditions (ambient 28-38°C, humidity 60-95%). All temperature thresholds already include tropical offset. Fuel trims assume RON95 fuel unless otherwise noted."
+  },
+  "engines": [
+    {
+      "id": "engine-2nr-ve",
+      "family": "Toyota/Daihatsu NR",
+      "code": "2NR-VE",
+      "manufacturer": "Toyota/Daihatsu",
+      "configuration": "inline-4",
+      "displacement_cc": 1496,
+      "bore_mm": 72.5,
+      "stroke_mm": 90.6,
+      "compression_ratio": 11.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 106,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 140,
+      "max_torque_rpm": 4200,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.4,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 82,
+          "normal_operating_max": 102,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 97,
+          "overheat_threshold": 110,
+          "cold_start_baseline": 35,
+          "notes": "DNGA platform uses electric water pump; runs 2-3°C cooler than older NR variants"
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1000,
+          "cold_idle_max": 1300,
+          "warm_idle_min": 650,
+          "warm_idle_max": 780,
+          "warm_idle_ac_on_min": 700,
+          "warm_idle_ac_on_max": 850,
+          "notes": "ISC steps down after ~60s warmup. Eco-Idle system may cut engine entirely at standstill on DNGA"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 18,
+          "warm_idle_no_ac_max": 30,
+          "warm_idle_ac_on_min": 25,
+          "warm_idle_ac_on_max": 42,
+          "cruise_60kph_min": 20,
+          "cruise_60kph_max": 35,
+          "notes": "AC compressor takes ~15% idle power on 1.5L. Eco-Idle OFF increases idle load slightly"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -5.0,
+          "normal_max": 5.0,
+          "typical_idle_min": -2.0,
+          "typical_idle_max": 3.0,
+          "typical_cruise_min": -3.0,
+          "typical_cruise_max": 2.0,
+          "cold_start_enrichment_min": -15.0,
+          "cold_start_enrichment_max": -5.0,
+          "notes": "Port injection trims are tighter than GDI. Cold-start enrichment (-8 to -15%) normal for first 30-60s"
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -3.0,
+          "typical_range_max": 4.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0,
+          "notes": "NR-series port injectors develop slight positive LTFT drift (+1-3%) after 80k km — normal aging pattern"
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 52,
+          "after_hot_soak_max": 65,
+          "high_concern": 60,
+          "notes": "Under-hood soak in Malaysian sun pushes IAT to 55-65°C after parking. Drops to 40-48°C once moving"
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 2.0,
+          "idle_max": 4.5,
+          "cruise_60kph_min": 8.0,
+          "cruise_60kph_max": 14.0,
+          "wot_peak_min": 65.0,
+          "wot_peak_max": 80.0,
+          "notes": "1.5L NA displacement means lower absolute airflow than larger engines"
+        },
+        "oil_temp": {
+          "normal_min": 85,
+          "normal_max": 115,
+          "concern_high": 125,
+          "critical_high": 135,
+          "notes": "No oil cooler on 2NR-VE. KL stop-go traffic commonly 110-120°C. PID 015C may not be supported"
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6,
+          "smart_alternator_cruise_min": 12.6,
+          "smart_alternator_cruise_max": 13.4,
+          "concern_low_running": 13.4,
+          "concern_high_running": 15.0,
+          "notes": "DNGA smart alternator drops to 12.8-13.2V during steady cruise for fuel economy. This is NOT a fault"
+        },
+        "timing_advance": {
+          "idle_min": 5,
+          "idle_max": 15,
+          "cruise_min": 20,
+          "cruise_max": 38,
+          "notes": "Knock sensor retards timing with RON92 fuel. RON95 recommended minimum for optimal timing"
+        },
+        "throttle_position": {
+          "closed_idle_min": 10,
+          "closed_idle_max": 18,
+          "notes": "Electronic throttle body. Closed TPS varies 10-18% due to ISC learning"
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 38,
+          "cruise_2500rpm_min": 72,
+          "cruise_2500rpm_max": 85,
+          "wot_min": 82,
+          "wot_max": 92,
+          "notes": "Dual VVT-i improves VE across rev range vs single VVT-i NR variants"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "2NR-VE-COLD-ENRICHMENT",
+          "description": "Rich STFT (-8 to -15%) for first 30-60 seconds after cold start is normal fuel enrichment strategy",
+          "affects_systems": ["fuel", "emission"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "EMIS_R3"],
+          "condition": "coolant_temp < 40 AND run_time < 60",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.5,
+          "source": "Toyota NR engine FSM Section EG-24; all port-injection engines exhibit this behavior"
+        },
+        {
+          "id": "2NR-VE-INJECTOR-AGING-LTFT",
+          "description": "NR-series port injectors develop slight positive LTFT drift (+2-5%) after 80,000 km — normal aging, not a fault",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4"],
+          "condition": "ltft_bank1 > 2.0 AND ltft_bank1 < 7.0",
+          "action": "widen_normal_range",
+          "source": "Daihatsu workshop bulletin; Toyota forums consensus; verified BYKI workshop data"
+        },
+        {
+          "id": "2NR-VE-SMART-ALT-DIP",
+          "description": "DNGA smart alternator intentionally reduces charging to 12.8-13.2V during steady cruise to reduce parasitic load. NOT a charging fault",
+          "affects_systems": ["charging"],
+          "affects_rules": ["CHG_R1", "CHG_R2", "CHG_R3"],
+          "condition": "vehicle_speed > 40 AND engine_load < 40",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.8,
+          "source": "Perodua DNGA technical training material; Daihatsu smart charging system specification"
+        },
+        {
+          "id": "2NR-VE-ECO-IDLE",
+          "description": "Eco-Idle stop-start system cuts engine at standstill. RPM drops to 0 then restarts — not a stalling event",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R1"],
+          "condition": "vehicle_speed == 0 AND engine_rpm == 0",
+          "action": "informational_note",
+          "source": "Perodua DNGA feature; standard on Myvi/Bezza/Axia (2018+)"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "2NR-VE-VVTI-SOLENOID",
+          "component": "VVT-i Oil Control Valve",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 150000,
+          "obd_signature": {
+            "long_term_fuel_trim": "LTFT drifts positive +5 to +10%",
+            "engine_rpm": "Slight idle hunt ±50 RPM",
+            "timing_advance": "Reduced advance at cruise by 3-8°"
+          },
+          "associated_dtcs": ["P0010", "P0011", "P0012"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 150,
+          "repair_cost_myr_max": 400,
+          "source": "Toyota TSB T-SB-0087-17; paultan.org forum reports; BYKI workshop records"
+        },
+        {
+          "id": "2NR-VE-THROTTLE-CARBON",
+          "component": "Electronic Throttle Body",
+          "typical_mileage_km_min": 40000,
+          "typical_mileage_km_max": 80000,
+          "obd_signature": {
+            "engine_rpm": "Fluctuating idle ±100 RPM",
+            "throttle_position": "Closed TPS drifts above 20%",
+            "engine_load": "Idle load higher than expected (>35% no AC)"
+          },
+          "associated_dtcs": ["P0507", "P2111"],
+          "severity": "minor",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 150,
+          "source": "Workshop experience; Perodua owner forums; BYKI workshop data"
+        },
+        {
+          "id": "2NR-VE-COLD-START-RATTLE",
+          "component": "VVT-i Actuator / Timing Chain",
+          "typical_mileage_km_min": 100000,
+          "typical_mileage_km_max": 200000,
+          "obd_signature": {
+            "engine_rpm": "Brief RPM instability for 2-5 seconds on cold start",
+            "timing_advance": "Erratic timing for first few seconds"
+          },
+          "associated_dtcs": ["P0016"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 300,
+          "repair_cost_myr_max": 800,
+          "source": "Toyota NR engine known characteristic; forum reports"
+        }
+      ]
+    },
+    {
+      "id": "engine-1nr-ve",
+      "family": "Toyota/Daihatsu NR",
+      "code": "1NR-VE",
+      "manufacturer": "Toyota/Daihatsu",
+      "configuration": "inline-4",
+      "displacement_cc": 1329,
+      "bore_mm": 72.5,
+      "stroke_mm": 80.5,
+      "compression_ratio": 11.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 97,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 121,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.2,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 82,
+          "normal_operating_max": 103,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 97,
+          "overheat_threshold": 110,
+          "cold_start_baseline": 35
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1050,
+          "cold_idle_max": 1350,
+          "warm_idle_min": 650,
+          "warm_idle_max": 800,
+          "warm_idle_ac_on_min": 720,
+          "warm_idle_ac_on_max": 900,
+          "notes": "1.3L has slightly higher idle than 1.5L to maintain NVH with smaller displacement"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 20,
+          "warm_idle_no_ac_max": 33,
+          "warm_idle_ac_on_min": 30,
+          "warm_idle_ac_on_max": 48,
+          "cruise_60kph_min": 22,
+          "cruise_60kph_max": 38,
+          "notes": "1.3L works harder than 1.5L — AC compressor takes ~20% of idle power"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -5.0,
+          "normal_max": 5.0,
+          "typical_idle_min": -2.5,
+          "typical_idle_max": 3.5,
+          "typical_cruise_min": -3.0,
+          "typical_cruise_max": 2.5
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -3.0,
+          "typical_range_max": 5.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 52,
+          "after_hot_soak_max": 65,
+          "high_concern": 60
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.5,
+          "idle_max": 3.8,
+          "cruise_60kph_min": 6.0,
+          "cruise_60kph_max": 12.0,
+          "wot_peak_min": 50.0,
+          "wot_peak_max": 68.0
+        },
+        "oil_temp": {
+          "normal_min": 85,
+          "normal_max": 115,
+          "concern_high": 125,
+          "critical_high": 135
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6,
+          "smart_alternator_cruise_min": 12.6,
+          "smart_alternator_cruise_max": 13.4,
+          "notes": "DNGA models have smart alternator; pre-DNGA does not"
+        },
+        "timing_advance": {
+          "idle_min": 5,
+          "idle_max": 15,
+          "cruise_min": 18,
+          "cruise_max": 35
+        },
+        "throttle_position": {
+          "closed_idle_min": 10,
+          "closed_idle_max": 18
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 38,
+          "cruise_2500rpm_min": 70,
+          "cruise_2500rpm_max": 83,
+          "wot_min": 80,
+          "wot_max": 90
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "1NR-VE-AC-IDLE-DROP",
+          "description": "Noticeable RPM drop when AC compressor cycles on due to smaller displacement. RPM recovers within 0.5-1s. Not a fault",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R1", "COMB_R7"],
+          "condition": "engine_rpm drops > 100 RPM momentarily at idle",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.6,
+          "source": "Common to all sub-1.5L engines with AC; workshop experience"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "1NR-VE-THROTTLE-CARBON",
+          "component": "Electronic Throttle Body",
+          "typical_mileage_km_min": 35000,
+          "typical_mileage_km_max": 70000,
+          "obd_signature": {
+            "engine_rpm": "Hunting idle ±80-150 RPM",
+            "engine_load": "Elevated idle load"
+          },
+          "associated_dtcs": ["P0507"],
+          "severity": "minor",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 150,
+          "source": "Perodua Myvi/Bezza owner forums; BYKI workshop records"
+        }
+      ]
+    },
+    {
+      "id": "engine-3nr-ve",
+      "family": "Toyota/Daihatsu NR",
+      "code": "3NR-VE",
+      "manufacturer": "Toyota/Daihatsu",
+      "configuration": "inline-4",
+      "displacement_cc": 1197,
+      "bore_mm": 72.5,
+      "stroke_mm": 72.5,
+      "compression_ratio": 10.3,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 88,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 108,
+      "max_torque_rpm": 4200,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.0,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 82,
+          "normal_operating_max": 103,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 97,
+          "overheat_threshold": 110
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1050,
+          "cold_idle_max": 1400,
+          "warm_idle_min": 680,
+          "warm_idle_max": 820,
+          "warm_idle_ac_on_min": 750,
+          "warm_idle_ac_on_max": 950,
+          "notes": "1.2L needs higher idle RPM to overcome AC drag. RPM fluctuation ±30 RPM at idle is normal"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 22,
+          "warm_idle_no_ac_max": 36,
+          "warm_idle_ac_on_min": 35,
+          "warm_idle_ac_on_max": 55,
+          "cruise_60kph_min": 25,
+          "cruise_60kph_max": 42,
+          "notes": "Smallest engine in lineup — highest relative load. AC on at idle reaches 50%+ load"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -5.0,
+          "normal_max": 5.0,
+          "typical_idle_min": -2.5,
+          "typical_idle_max": 3.5
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -3.0,
+          "typical_range_max": 5.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 52,
+          "after_hot_soak_max": 65,
+          "high_concern": 60
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.2,
+          "idle_max": 3.2,
+          "cruise_60kph_min": 5.0,
+          "cruise_60kph_max": 10.0,
+          "wot_peak_min": 42.0,
+          "wot_peak_max": 58.0
+        },
+        "oil_temp": {
+          "normal_min": 85,
+          "normal_max": 118,
+          "concern_high": 128,
+          "critical_high": 138
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6,
+          "smart_alternator_cruise_min": 12.6,
+          "smart_alternator_cruise_max": 13.4
+        },
+        "timing_advance": {
+          "idle_min": 5,
+          "idle_max": 14,
+          "cruise_min": 18,
+          "cruise_max": 34
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 38,
+          "cruise_2500rpm_min": 68,
+          "cruise_2500rpm_max": 80,
+          "wot_min": 78,
+          "wot_max": 88
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "3NR-VE-HIGH-LOAD-AC",
+          "description": "Engine load commonly exceeds 50% at idle with AC on due to 1.2L displacement. Not a fault — simply small engine vs large compressor",
+          "affects_systems": ["combustion", "fuel"],
+          "affects_rules": ["COMB_R1", "FUEL_R5"],
+          "condition": "engine_load > 50 AND vehicle_speed == 0 AND ac_on",
+          "action": "widen_normal_range",
+          "source": "Engineering reality of sub-1.3L engines with automotive AC"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "3NR-VE-THROTTLE-CARBON",
+          "component": "Electronic Throttle Body",
+          "typical_mileage_km_min": 30000,
+          "typical_mileage_km_max": 60000,
+          "obd_signature": {
+            "engine_rpm": "Rough idle, hunting ±100 RPM"
+          },
+          "associated_dtcs": ["P0507"],
+          "severity": "minor",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 150,
+          "source": "Perodua Axia (2023+) owner reports"
+        }
+      ]
+    },
+    {
+      "id": "engine-1kr-ve",
+      "family": "Toyota/Daihatsu KR",
+      "code": "1KR-VE",
+      "manufacturer": "Daihatsu/Perodua",
+      "configuration": "inline-3",
+      "displacement_cc": 998,
+      "bore_mm": 71.0,
+      "stroke_mm": 84.0,
+      "compression_ratio": 11.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_12v_vvt-i",
+      "max_power_ps": 68,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 91,
+      "max_torque_rpm": 4400,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 2.7,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 83,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 98,
+          "overheat_threshold": 112,
+          "notes": "3-cylinder runs slightly hotter per cylinder due to fewer cylinders sharing coolant flow"
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1100,
+          "cold_idle_max": 1500,
+          "warm_idle_min": 700,
+          "warm_idle_max": 850,
+          "warm_idle_ac_on_min": 780,
+          "warm_idle_ac_on_max": 1000,
+          "notes": "3-cylinder inherently has more vibration at idle. RPM set slightly higher than 4-cyl for NVH"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 25,
+          "warm_idle_no_ac_max": 40,
+          "warm_idle_ac_on_min": 40,
+          "warm_idle_ac_on_max": 60,
+          "cruise_60kph_min": 30,
+          "cruise_60kph_max": 48,
+          "notes": "1.0L works very hard. Idle load 55-60% with AC is normal. Cruise load is significantly higher than 1.5L"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -6.0,
+          "normal_max": 6.0,
+          "typical_idle_min": -3.0,
+          "typical_idle_max": 4.0,
+          "notes": "3-cylinder has slightly wider trim swing than 4-cylinder due to uneven firing intervals"
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -3.0,
+          "typical_range_max": 5.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 55,
+          "after_hot_soak_max": 68,
+          "high_concern": 62,
+          "notes": "Smaller engine bay = hotter under-hood temps"
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.0,
+          "idle_max": 2.8,
+          "cruise_60kph_min": 4.5,
+          "cruise_60kph_max": 9.0,
+          "wot_peak_min": 35.0,
+          "wot_peak_max": 50.0
+        },
+        "oil_temp": {
+          "normal_min": 88,
+          "normal_max": 120,
+          "concern_high": 130,
+          "critical_high": 140,
+          "notes": "3-cylinder generates more heat per cylinder. Higher oil temps normal in traffic"
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6
+        },
+        "timing_advance": {
+          "idle_min": 5,
+          "idle_max": 16,
+          "cruise_min": 18,
+          "cruise_max": 36
+        },
+        "volumetric_efficiency": {
+          "idle_min": 26,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 65,
+          "cruise_2500rpm_max": 80,
+          "wot_min": 76,
+          "wot_max": 88
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "1KR-VE-VIBRATION-IDLE",
+          "description": "Inherent 3-cylinder vibration at idle is normal. May cause slight RPM oscillation ±20 RPM that is not a misfire",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R1", "COMB_R7"],
+          "action": "widen_normal_range",
+          "source": "Inherent to all inline-3 engines; 120° firing interval creates primary imbalance"
+        },
+        {
+          "id": "1KR-VE-HIGH-LOAD-NORMAL",
+          "description": "Idle load 55-60% with AC on is normal for 1.0L. Do not flag as abnormal",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R5"],
+          "action": "widen_normal_range",
+          "source": "Engineering reality of 1.0L with automotive AC compressor"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "1KR-VE-THROTTLE-CARBON",
+          "component": "Electronic Throttle Body",
+          "typical_mileage_km_min": 30000,
+          "typical_mileage_km_max": 60000,
+          "obd_signature": {
+            "engine_rpm": "Rough hunting idle",
+            "engine_load": "Idle load exceeds 45% without AC"
+          },
+          "associated_dtcs": ["P0507"],
+          "severity": "minor",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 150,
+          "source": "Perodua Axia/Bezza 1.0 owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-1kr-vet",
+      "family": "Toyota/Daihatsu KR",
+      "code": "1KR-VET",
+      "manufacturer": "Daihatsu",
+      "configuration": "inline-3",
+      "displacement_cc": 996,
+      "bore_mm": 71.0,
+      "stroke_mm": 84.0,
+      "compression_ratio": 9.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_12v_dual_vvt-i",
+      "max_power_ps": 98,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 140,
+      "max_torque_rpm": 2400,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 3.0,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 83,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 97,
+          "overheat_threshold": 110,
+          "notes": "Turbo adds thermal load. Intercooler helps but ECT runs 2-3°C higher than NA version under sustained boost"
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1100,
+          "cold_idle_max": 1450,
+          "warm_idle_min": 700,
+          "warm_idle_max": 850,
+          "warm_idle_ac_on_min": 750,
+          "warm_idle_ac_on_max": 950,
+          "notes": "Turbo variant idles at similar RPM to NA. Boost helps at cruise so less throttle needed"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 20,
+          "warm_idle_no_ac_max": 35,
+          "warm_idle_ac_on_min": 30,
+          "warm_idle_ac_on_max": 50,
+          "cruise_60kph_min": 18,
+          "cruise_60kph_max": 30,
+          "notes": "Lower cruise load than NA 1.0L due to turbo boost filling cylinders more efficiently"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -6.0,
+          "normal_max": 6.0,
+          "typical_idle_min": -3.0,
+          "typical_idle_max": 4.0,
+          "under_boost_min": -8.0,
+          "under_boost_max": 3.0,
+          "notes": "Under boost, STFT goes negative (richer) for safety. This is normal turbo behavior"
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -4.0,
+          "typical_range_max": 5.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -12.0
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 55,
+          "under_boost_max": 65,
+          "high_concern": 70,
+          "notes": "Intercooler reduces charge air temp. IAT spikes during boost are managed by intercooler"
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.5,
+          "idle_max": 3.5,
+          "cruise_60kph_min": 6.0,
+          "cruise_60kph_max": 12.0,
+          "wot_boost_min": 55.0,
+          "wot_boost_max": 80.0,
+          "notes": "Under boost, MAF exceeds what 1.0L NA would produce. Peak MAF similar to 1.5L NA under boost"
+        },
+        "oil_temp": {
+          "normal_min": 88,
+          "normal_max": 120,
+          "concern_high": 128,
+          "critical_high": 138,
+          "notes": "Turbo heat soak raises oil temp. Post-drive turbo timer function helps cool turbo bearings"
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6,
+          "smart_alternator_cruise_min": 12.6,
+          "smart_alternator_cruise_max": 13.4
+        },
+        "timing_advance": {
+          "idle_min": 3,
+          "idle_max": 12,
+          "cruise_min": 12,
+          "cruise_max": 28,
+          "notes": "Lower compression (9.5:1) allows more timing but turbo knock risk means ECU is conservative"
+        },
+        "volumetric_efficiency": {
+          "idle_min": 26,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 78,
+          "cruise_2500rpm_max": 100,
+          "wot_boost_min": 100,
+          "wot_boost_max": 130,
+          "notes": "Turbo VE exceeds 100% — boost forces more air than naturally aspirated displacement allows"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "1KR-VET-TURBO-LAG",
+          "description": "Perceptible turbo lag below 2000 RPM is normal for small turbo 3-cylinder. Not a hesitation fault",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R1", "COMB_R5"],
+          "action": "informational_note",
+          "source": "Inherent to small-displacement turbo engines; Perodua Ativa owner forums"
+        },
+        {
+          "id": "1KR-VET-BOOST-ENRICHMENT",
+          "description": "Negative STFT (-5 to -8%) during boost application is protective enrichment, not a rich fault",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2"],
+          "condition": "boost_active AND stft < -5.0",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.7,
+          "source": "Standard turbo engine fuel strategy; all OEMs"
+        },
+        {
+          "id": "1KR-VET-VE-ABOVE-100",
+          "description": "Volumetric efficiency above 100% under boost is normal for turbocharged engines. Do not flag as sensor error",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R3"],
+          "action": "widen_normal_range",
+          "source": "Fundamental turbo engine physics — forced induction exceeds atmospheric VE"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "1KR-VET-WASTEGATE-RATTLE",
+          "component": "Turbo Wastegate Actuator",
+          "typical_mileage_km_min": 60000,
+          "typical_mileage_km_max": 120000,
+          "obd_signature": {
+            "engine_load": "Inconsistent load readings under boost",
+            "short_term_fuel_trim": "STFT oscillation during acceleration"
+          },
+          "associated_dtcs": ["P0234", "P0299"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 400,
+          "repair_cost_myr_max": 1200,
+          "source": "Daihatsu Rocky/Toyota Raize owner reports; applicable to Ativa"
+        }
+      ]
+    },
+    {
+      "id": "engine-3sz-ve",
+      "family": "Toyota/Daihatsu SZ",
+      "code": "3SZ-VE",
+      "manufacturer": "Daihatsu",
+      "configuration": "inline-4",
+      "displacement_cc": 1495,
+      "bore_mm": 72.0,
+      "stroke_mm": 91.8,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_vvt-i",
+      "max_power_ps": 107,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 141,
+      "max_torque_rpm": 4400,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.5,
+      "recommended_oil_grades": ["5W-30", "5W-40"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 83,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 98,
+          "overheat_threshold": 112
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1000,
+          "cold_idle_max": 1300,
+          "warm_idle_min": 650,
+          "warm_idle_max": 780,
+          "warm_idle_ac_on_min": 700,
+          "warm_idle_ac_on_max": 850
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 18,
+          "warm_idle_no_ac_max": 30,
+          "warm_idle_ac_on_min": 25,
+          "warm_idle_ac_on_max": 42
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -5.0,
+          "normal_max": 5.0
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -3.0,
+          "typical_range_max": 4.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 2.0,
+          "idle_max": 4.5,
+          "cruise_60kph_min": 7.0,
+          "cruise_60kph_max": 13.0,
+          "wot_peak_min": 60.0,
+          "wot_peak_max": 78.0
+        },
+        "timing_advance": {
+          "idle_min": 8,
+          "idle_max": 16,
+          "cruise_min": 22,
+          "cruise_max": 38
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 38,
+          "cruise_2500rpm_min": 70,
+          "cruise_2500rpm_max": 84,
+          "wot_min": 80,
+          "wot_max": 92
+        }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "3SZ-VE-TIMING-CHAIN-STRETCH",
+          "component": "Timing Chain / Tensioner",
+          "typical_mileage_km_min": 120000,
+          "typical_mileage_km_max": 200000,
+          "obd_signature": {
+            "timing_advance": "Erratic timing readings",
+            "engine_rpm": "Slight idle instability"
+          },
+          "associated_dtcs": ["P0016", "P0017"],
+          "severity": "serious",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1500,
+          "source": "Old Perodua Alza owner reports; workshop experience with high-mileage 3SZ-VE"
+        }
+      ]
+    },
+    {
+      "id": "engine-k3-ve",
+      "family": "Daihatsu K-series",
+      "code": "K3-VE",
+      "manufacturer": "Daihatsu",
+      "configuration": "inline-4",
+      "displacement_cc": 1298,
+      "bore_mm": 72.0,
+      "stroke_mm": 79.7,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dvvt",
+      "max_power_ps": 90,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 123,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.2,
+      "recommended_oil_grades": ["5W-30", "10W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 83,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 98,
+          "overheat_threshold": 112
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1050,
+          "cold_idle_max": 1350,
+          "warm_idle_min": 680,
+          "warm_idle_max": 820,
+          "warm_idle_ac_on_min": 730,
+          "warm_idle_ac_on_max": 920
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 20,
+          "warm_idle_no_ac_max": 34,
+          "warm_idle_ac_on_min": 30,
+          "warm_idle_ac_on_max": 48
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -5.0,
+          "normal_max": 5.0
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_range_min": -4.0,
+          "typical_range_max": 5.0,
+          "concerning_lean": 10.0,
+          "concerning_rich": -10.0,
+          "notes": "Older generation — injectors age faster. LTFT +5-8% after 100k km is common"
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.5,
+          "idle_max": 3.8,
+          "cruise_60kph_min": 5.5,
+          "cruise_60kph_max": 11.0
+        },
+        "timing_advance": {
+          "idle_min": 8,
+          "idle_max": 16,
+          "cruise_min": 20,
+          "cruise_max": 36
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 68,
+          "cruise_2500rpm_max": 82,
+          "wot_min": 78,
+          "wot_max": 90
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "K3-VE-AGING-TRIMS",
+          "description": "K3-VE injectors age faster than NR-series. LTFT +5-8% after 100k km is common and not indicative of major fault",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4"],
+          "action": "widen_normal_range",
+          "source": "Workshop experience with 2005-2017 Myvi"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "K3-VE-IDLE-AIR-CONTROL",
+          "component": "Idle Air Control Valve (IACV)",
+          "typical_mileage_km_min": 60000,
+          "typical_mileage_km_max": 120000,
+          "obd_signature": {
+            "engine_rpm": "Erratic idle, stalling when coming to stop"
+          },
+          "associated_dtcs": ["P0505", "P0507"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 120,
+          "repair_cost_myr_max": 350,
+          "source": "Common issue on 1st/2nd gen Myvi; workshop experience"
+        }
+      ]
+    },
+    {
+      "id": "engine-proton-13-vvt",
+      "family": "Proton CamPro VVT",
+      "code": "VVT 1.3",
+      "manufacturer": "Proton",
+      "configuration": "inline-4",
+      "displacement_cc": 1332,
+      "bore_mm": 75.5,
+      "stroke_mm": 74.4,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_vvt",
+      "max_power_ps": 95,
+      "max_power_rpm": 5750,
+      "max_torque_nm": 120,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 3.3,
+      "recommended_oil_grades": ["5W-30", "5W-40"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 84,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 99,
+          "overheat_threshold": 112,
+          "notes": "Proton VVT cooling system is adequate but not generous. Traffic overheating possible"
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1100,
+          "cold_idle_max": 1400,
+          "warm_idle_min": 700,
+          "warm_idle_max": 850,
+          "warm_idle_ac_on_min": 750,
+          "warm_idle_ac_on_max": 950,
+          "notes": "Proton VVT idle tends to be slightly higher and rougher than Japanese equivalents"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 22,
+          "warm_idle_no_ac_max": 36,
+          "warm_idle_ac_on_min": 32,
+          "warm_idle_ac_on_max": 50
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -6.0,
+          "normal_max": 6.0,
+          "typical_idle_min": -3.0,
+          "typical_idle_max": 4.0,
+          "notes": "Proton VVT fuel management tends to have wider STFT swings than Toyota/Daihatsu equivalents"
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -10.0,
+          "normal_max": 10.0,
+          "typical_range_min": -4.0,
+          "typical_range_max": 6.0,
+          "concerning_lean": 12.0,
+          "concerning_rich": -12.0,
+          "notes": "Proton VVT engines commonly show higher LTFT than Japanese engines. +5-8% is frequent even when healthy"
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 33,
+          "normal_driving_max": 55,
+          "after_hot_soak_max": 68,
+          "high_concern": 62
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 1.5,
+          "idle_max": 4.0,
+          "cruise_60kph_min": 6.0,
+          "cruise_60kph_max": 12.0
+        },
+        "oil_temp": {
+          "normal_min": 86,
+          "normal_max": 118,
+          "concern_high": 128,
+          "critical_high": 138
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.6,
+          "engine_running_max": 14.6,
+          "concern_low_running": 13.2,
+          "notes": "Proton alternators have conventional regulation — no smart alternator"
+        },
+        "timing_advance": {
+          "idle_min": 5,
+          "idle_max": 14,
+          "cruise_min": 18,
+          "cruise_max": 35
+        },
+        "volumetric_efficiency": {
+          "idle_min": 26,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 68,
+          "cruise_2500rpm_max": 82,
+          "wot_min": 78,
+          "wot_max": 88
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "PROTON-VVT-WIDER-TRIMS",
+          "description": "Proton VVT fuel management produces wider STFT/LTFT ranges than Japanese equivalents. LTFT +5-8% is common and not necessarily a fault",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4", "FUEL_R5"],
+          "action": "widen_normal_range",
+          "source": "Workshop experience across 100+ Proton VVT vehicles; paultan.org consensus"
+        },
+        {
+          "id": "PROTON-VVT-CAN-QUIRKS",
+          "description": "Proton VVT CAN bus requires ATCAF0 (CAN Auto-Format OFF) for clone ELM327 compatibility. Data may be intermittent without this",
+          "affects_systems": ["sensors_wiring"],
+          "affects_rules": [],
+          "action": "informational_note",
+          "source": "BYKI adapter compatibility testing; vehicle_profiles.json protocol config"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "PROTON-VVT-THROTTLE-CARBON",
+          "component": "Throttle Body + ISC Valve",
+          "typical_mileage_km_min": 25000,
+          "typical_mileage_km_max": 60000,
+          "obd_signature": {
+            "engine_rpm": "Hunting idle, stalling at stops",
+            "short_term_fuel_trim": "STFT oscillation >12% peak-to-peak",
+            "engine_load": "Erratic idle load"
+          },
+          "associated_dtcs": ["P0505", "P0507"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 250,
+          "source": "Extremely common on Proton VVT in Malaysian humidity; BYKI workshop verified on 50+ vehicles"
+        },
+        {
+          "id": "PROTON-VVT-ALTERNATOR-BRUSH",
+          "component": "Alternator Brushes",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 150000,
+          "obd_signature": {
+            "battery_voltage": "Intermittent voltage drop below 13.0V at idle"
+          },
+          "associated_dtcs": [],
+          "severity": "moderate",
+          "repair_cost_myr_min": 200,
+          "repair_cost_myr_max": 500,
+          "source": "Workshop experience; Proton Saga/Persona owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-proton-16-vvt",
+      "family": "Proton CamPro VVT",
+      "code": "VVT 1.6",
+      "manufacturer": "Proton",
+      "configuration": "inline-4",
+      "displacement_cc": 1596,
+      "bore_mm": 76.0,
+      "stroke_mm": 88.0,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_vvt",
+      "max_power_ps": 109,
+      "max_power_rpm": 5750,
+      "max_torque_nm": 150,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 3.5,
+      "recommended_oil_grades": ["5W-30", "5W-40"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 84,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 99,
+          "overheat_threshold": 112
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1050,
+          "cold_idle_max": 1350,
+          "warm_idle_min": 680,
+          "warm_idle_max": 830,
+          "warm_idle_ac_on_min": 730,
+          "warm_idle_ac_on_max": 900
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 18,
+          "warm_idle_no_ac_max": 30,
+          "warm_idle_ac_on_min": 25,
+          "warm_idle_ac_on_max": 42
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -6.0,
+          "normal_max": 6.0
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -10.0,
+          "normal_max": 10.0,
+          "typical_range_min": -4.0,
+          "typical_range_max": 6.0,
+          "concerning_lean": 12.0,
+          "concerning_rich": -12.0
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 2.0,
+          "idle_max": 4.8,
+          "cruise_60kph_min": 7.0,
+          "cruise_60kph_max": 14.0
+        },
+        "oil_temp": {
+          "normal_min": 86,
+          "normal_max": 118,
+          "concern_high": 128,
+          "critical_high": 138
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.6,
+          "engine_running_max": 14.6
+        },
+        "timing_advance": {
+          "idle_min": 6,
+          "idle_max": 15,
+          "cruise_min": 20,
+          "cruise_max": 36
+        },
+        "volumetric_efficiency": {
+          "idle_min": 28,
+          "idle_max": 38,
+          "cruise_2500rpm_min": 72,
+          "cruise_2500rpm_max": 85,
+          "wot_min": 82,
+          "wot_max": 92
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "PROTON-16-VVT-WIDER-TRIMS",
+          "description": "Same wider fuel trim behavior as 1.3 VVT variant",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4"],
+          "action": "widen_normal_range",
+          "source": "Workshop experience; same fuel management platform as 1.3 VVT"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "PROTON-16-VVT-THROTTLE-CARBON",
+          "component": "Throttle Body + ISC Valve",
+          "typical_mileage_km_min": 25000,
+          "typical_mileage_km_max": 60000,
+          "obd_signature": {
+            "engine_rpm": "Stalling at idle, especially with AC on"
+          },
+          "associated_dtcs": ["P0505", "P0507"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 80,
+          "repair_cost_myr_max": 250,
+          "source": "Same issue as 1.3 VVT — Malaysian humidity + carbon buildup"
+        }
+      ]
+    },
+    {
+      "id": "engine-proton-16t",
+      "family": "Proton CamPro Turbo",
+      "code": "CFE 1.6T",
+      "manufacturer": "Proton",
+      "configuration": "inline-4",
+      "displacement_cc": 1596,
+      "bore_mm": 76.0,
+      "stroke_mm": 88.0,
+      "compression_ratio": 9.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v_vvt",
+      "max_power_ps": 140,
+      "max_power_rpm": 5000,
+      "max_torque_nm": 205,
+      "max_torque_rpm": 2000,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 3.8,
+      "recommended_oil_grades": ["5W-30", "5W-40"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 84,
+          "normal_operating_max": 107,
+          "thermostat_open_temp": 82,
+          "fan_trigger_temp": 100,
+          "overheat_threshold": 112
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1100,
+          "cold_idle_max": 1400,
+          "warm_idle_min": 700,
+          "warm_idle_max": 850,
+          "warm_idle_ac_on_min": 750,
+          "warm_idle_ac_on_max": 900
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -6.0,
+          "normal_max": 6.0,
+          "under_boost_min": -10.0,
+          "under_boost_max": 3.0
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -10.0,
+          "normal_max": 10.0,
+          "concerning_lean": 12.0,
+          "concerning_rich": -12.0
+        },
+        "oil_temp": {
+          "normal_min": 88,
+          "normal_max": 122,
+          "concern_high": 130,
+          "critical_high": 140,
+          "notes": "Turbo heat soak significant; oil degradation faster"
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.6,
+          "engine_running_max": 14.6
+        },
+        "volumetric_efficiency": {
+          "idle_min": 26,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 75,
+          "cruise_2500rpm_max": 100,
+          "wot_boost_min": 100,
+          "wot_boost_max": 125
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "CFE-BOOST-ENRICHMENT",
+          "description": "Boost enrichment produces negative STFT — normal turbo behavior",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2"],
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.7,
+          "source": "All turbocharged engine fuel strategies"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "CFE-WASTEGATE-ACTUATOR",
+          "component": "Wastegate Actuator",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 150000,
+          "obd_signature": {
+            "engine_load": "Inconsistent boost levels"
+          },
+          "associated_dtcs": ["P0234", "P0299"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1500,
+          "source": "Proton Exora Turbo owner reports; workshop experience"
+        }
+      ]
+    },
+    {
+      "id": "engine-geely-15-tgdi",
+      "family": "Geely BMA/CMA Turbo",
+      "code": "JLH-3G15TD",
+      "manufacturer": "Geely",
+      "configuration": "inline-3",
+      "displacement_cc": 1477,
+      "bore_mm": 80.5,
+      "stroke_mm": 96.6,
+      "compression_ratio": 10.5,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_12v_dual_vvt",
+      "max_power_ps": 177,
+      "max_power_rpm": 5500,
+      "max_torque_nm": 255,
+      "max_torque_rpm": 1500,
+      "redline_rpm": 6000,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 4.2,
+      "recommended_oil_grades": ["0W-30", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": {
+          "normal_operating_min": 83,
+          "normal_operating_max": 105,
+          "thermostat_open_temp": 83,
+          "fan_trigger_temp": 98,
+          "overheat_threshold": 112,
+          "notes": "Geely 1.5T cooling system is robust. Intercooled. ECT well-managed"
+        },
+        "engine_rpm": {
+          "cold_idle_min": 1000,
+          "cold_idle_max": 1350,
+          "warm_idle_min": 650,
+          "warm_idle_max": 800,
+          "warm_idle_ac_on_min": 700,
+          "warm_idle_ac_on_max": 850,
+          "notes": "3-cylinder with counterbalance shaft — smoother at idle than typical I3"
+        },
+        "engine_load": {
+          "warm_idle_no_ac_min": 16,
+          "warm_idle_no_ac_max": 28,
+          "warm_idle_ac_on_min": 22,
+          "warm_idle_ac_on_max": 38,
+          "cruise_60kph_min": 15,
+          "cruise_60kph_max": 25,
+          "notes": "Turbo 1.5L has very low cruise load due to boost efficiency"
+        },
+        "short_term_fuel_trim": {
+          "normal_min": -8.0,
+          "normal_max": 8.0,
+          "typical_idle_min": -3.0,
+          "typical_idle_max": 5.0,
+          "under_boost_min": -10.0,
+          "under_boost_max": 3.0,
+          "notes": "GDI engines have wider normal STFT range than port injection. ±8% is normal"
+        },
+        "long_term_fuel_trim": {
+          "normal_min": -10.0,
+          "normal_max": 10.0,
+          "typical_range_min": -4.0,
+          "typical_range_max": 6.0,
+          "concerning_lean": 14.0,
+          "concerning_rich": -14.0,
+          "notes": "GDI direct injection means wider LTFT acceptable range"
+        },
+        "intake_air_temp": {
+          "normal_driving_min": 32,
+          "normal_driving_max": 52,
+          "under_boost_max": 60,
+          "high_concern": 65,
+          "notes": "Air-to-air intercooler. IAT under boost typically 45-55°C in Malaysian climate"
+        },
+        "maf_grams_per_sec": {
+          "idle_min": 2.0,
+          "idle_max": 5.0,
+          "cruise_60kph_min": 8.0,
+          "cruise_60kph_max": 16.0,
+          "wot_boost_min": 80.0,
+          "wot_boost_max": 120.0,
+          "notes": "Under boost, MAF significantly higher than displacement suggests"
+        },
+        "oil_temp": {
+          "normal_min": 88,
+          "normal_max": 120,
+          "concern_high": 130,
+          "critical_high": 140,
+          "notes": "Turbo heat soak adds 5-10°C vs NA equivalent. Turbo oil feed line temperature is critical"
+        },
+        "battery_voltage": {
+          "engine_off_min": 12.2,
+          "engine_off_max": 12.8,
+          "engine_running_min": 13.8,
+          "engine_running_max": 14.6
+        },
+        "timing_advance": {
+          "idle_min": 2,
+          "idle_max": 10,
+          "cruise_min": 12,
+          "cruise_max": 25,
+          "notes": "GDI turbo runs less timing advance than port injection NA due to knock risk under boost"
+        },
+        "volumetric_efficiency": {
+          "idle_min": 26,
+          "idle_max": 36,
+          "cruise_2500rpm_min": 80,
+          "cruise_2500rpm_max": 110,
+          "wot_boost_min": 110,
+          "wot_boost_max": 145,
+          "notes": "Under boost, VE exceeds 100%. Up to 140%+ at peak boost"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "GEELY-15T-GDI-COLD-ENRICHMENT",
+          "description": "GDI cold start produces significantly richer mixtures than port injection for first 60-90 seconds. STFT -10 to -20% is normal",
+          "affects_systems": ["fuel", "emission"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "EMIS_R3"],
+          "condition": "coolant_temp < 50 AND run_time < 90",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.6,
+          "source": "GDI engine design — fuel sprayed directly onto piston crown needs more fuel for proper atomization when cold"
+        },
+        {
+          "id": "GEELY-15T-WIDER-TRIMS",
+          "description": "GDI engines inherently have wider fuel trim ranges than port injection. ±8% STFT and ±10% LTFT are within normal for GDI",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4"],
+          "action": "widen_normal_range",
+          "source": "SAE papers on GDI fuel trim behavior; industry consensus"
+        },
+        {
+          "id": "GEELY-15T-I3-VIBRATION",
+          "description": "Slight vibration from 3-cylinder at idle with counterbalance shaft. Normal operating characteristic",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R7"],
+          "action": "informational_note",
+          "source": "All inline-3 engines; Geely uses balance shaft to minimize"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "GEELY-15T-CARBON-INTAKE-VALVES",
+          "component": "Intake Valves (Carbon Buildup)",
+          "typical_mileage_km_min": 50000,
+          "typical_mileage_km_max": 100000,
+          "obd_signature": {
+            "long_term_fuel_trim": "LTFT gradually drifts positive +8 to +14%",
+            "engine_rpm": "Slight roughness at idle that develops gradually",
+            "engine_load": "Higher than expected idle load"
+          },
+          "associated_dtcs": ["P0300", "P0301", "P0302", "P0303"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 400,
+          "repair_cost_myr_max": 1200,
+          "source": "Universal GDI issue — no fuel wash over intake valves. SAE 2019-01-0299; Proton X50 owner reports"
+        },
+        {
+          "id": "GEELY-15T-HIGH-PRESSURE-FUEL-PUMP",
+          "component": "High Pressure Fuel Pump (HPFP)",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 160000,
+          "obd_signature": {
+            "short_term_fuel_trim": "Erratic STFT under load",
+            "engine_rpm": "Hesitation during acceleration"
+          },
+          "associated_dtcs": ["P0087", "P0088", "P0190"],
+          "severity": "serious",
+          "repair_cost_myr_min": 1500,
+          "repair_cost_myr_max": 4000,
+          "source": "GDI HPFP is high-stress component; Geely/Proton forum reports"
+        }
+      ]
+    },
+    {
+      "id": "engine-geely-18-tgdi",
+      "family": "Geely CMA Turbo",
+      "code": "JLH-4G18TD",
+      "manufacturer": "Geely/Volvo",
+      "configuration": "inline-4",
+      "displacement_cc": 1799,
+      "bore_mm": 82.0,
+      "stroke_mm": 85.1,
+      "compression_ratio": 9.5,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v_dual_vvt",
+      "max_power_ps": 184,
+      "max_power_rpm": 5500,
+      "max_torque_nm": 300,
+      "max_torque_rpm": 1750,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 4.5,
+      "recommended_oil_grades": ["0W-30", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 83, "normal_operating_max": 105, "thermostat_open_temp": 83, "fan_trigger_temp": 98, "overheat_threshold": 112 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 820 },
+        "engine_load": { "warm_idle_no_ac_min": 14, "warm_idle_no_ac_max": 26, "warm_idle_ac_on_min": 20, "warm_idle_ac_on_max": 35 },
+        "short_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "under_boost_min": -10.0, "under_boost_max": 3.0 },
+        "long_term_fuel_trim": { "normal_min": -10.0, "normal_max": 10.0, "concerning_lean": 14.0, "concerning_rich": -14.0 },
+        "oil_temp": { "normal_min": 88, "normal_max": 120, "concern_high": 130, "critical_high": 140 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 2, "idle_max": 10, "cruise_min": 12, "cruise_max": 25 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 82, "cruise_2500rpm_max": 110, "wot_boost_min": 110, "wot_boost_max": 140 }
+      },
+      "known_behaviors": [
+        {
+          "id": "GEELY-18T-GDI-TRAITS",
+          "description": "Same GDI traits as 1.5T — wider fuel trims, cold enrichment, intake valve carbon risk",
+          "affects_systems": ["fuel", "emission"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "FUEL_R3", "FUEL_R4"],
+          "action": "widen_normal_range",
+          "source": "GDI engine design characteristics"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "GEELY-18T-OIL-CONSUMPTION",
+          "component": "Piston Rings / Turbo Seals",
+          "typical_mileage_km_min": 60000,
+          "typical_mileage_km_max": 120000,
+          "obd_signature": {
+            "long_term_fuel_trim": "Gradual LTFT increase",
+            "oil_temp": "Oil temp may decrease (fuel dilution) or increase (low oil level)"
+          },
+          "associated_dtcs": ["P0420"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 3000,
+          "source": "Proton X70 1.8T owner reports; some oil consumption is expected for turbo GDI"
+        }
+      ]
+    },
+    {
+      "id": "engine-2nr-fe",
+      "family": "Toyota NR",
+      "code": "2NR-FE",
+      "manufacturer": "Toyota",
+      "configuration": "inline-4",
+      "displacement_cc": 1496,
+      "bore_mm": 72.5,
+      "stroke_mm": 90.6,
+      "compression_ratio": 11.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 106,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 140,
+      "max_torque_rpm": 4200,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.4,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "engine_load": { "warm_idle_no_ac_min": 18, "warm_idle_no_ac_max": 30, "warm_idle_ac_on_min": 25, "warm_idle_ac_on_max": 42 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "typical_range_min": -3.0, "typical_range_max": 4.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "maf_grams_per_sec": { "idle_min": 2.0, "idle_max": 4.5, "cruise_60kph_min": 8.0, "cruise_60kph_max": 14.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6, "notes": "Toyota Vios does NOT have smart alternator" },
+        "timing_advance": { "idle_min": 5, "idle_max": 15, "cruise_min": 20, "cruise_max": 38 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 85, "wot_min": 82, "wot_max": 92 }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "2NR-FE-INJECTOR-COKING",
+          "component": "Fuel Injectors",
+          "typical_mileage_km_min": 100000,
+          "typical_mileage_km_max": 180000,
+          "obd_signature": { "long_term_fuel_trim": "LTFT positive drift +5-10%" },
+          "associated_dtcs": ["P0171"],
+          "severity": "minor",
+          "repair_cost_myr_min": 200,
+          "repair_cost_myr_max": 600,
+          "source": "Toyota Vios high-mileage owner reports"
+        }
+      ]
+    },
+    {
+      "id": "engine-1nz-fe",
+      "family": "Toyota NZ",
+      "code": "1NZ-FE",
+      "manufacturer": "Toyota",
+      "configuration": "inline-4",
+      "displacement_cc": 1497,
+      "bore_mm": 75.0,
+      "stroke_mm": 84.7,
+      "compression_ratio": 10.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_vvt-i",
+      "max_power_ps": 109,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 141,
+      "max_torque_rpm": 4200,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.4,
+      "recommended_oil_grades": ["5W-30", "10W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 83, "normal_operating_max": 105, "thermostat_open_temp": 82, "fan_trigger_temp": 98, "overheat_threshold": 112 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 8, "idle_max": 16, "cruise_min": 22, "cruise_max": 38 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 85, "wot_min": 82, "wot_max": 92 }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "1NZ-FE-OIL-CONSUMPTION",
+          "component": "Piston Rings",
+          "typical_mileage_km_min": 150000,
+          "typical_mileage_km_max": 250000,
+          "obd_signature": { "long_term_fuel_trim": "Slight rich LTFT from oil burning", "oil_temp": "Normal but oil level drops between changes" },
+          "associated_dtcs": ["P0420"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 1500,
+          "repair_cost_myr_max": 4000,
+          "source": "Known 1NZ-FE issue; Toyota TSB; toyotanation.com forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-2ar-fe",
+      "family": "Toyota AR",
+      "code": "2AR-FE",
+      "manufacturer": "Toyota",
+      "configuration": "inline-4",
+      "displacement_cc": 2494,
+      "bore_mm": 90.0,
+      "stroke_mm": 98.0,
+      "compression_ratio": 12.7,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 178,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 231,
+      "max_torque_rpm": 4100,
+      "redline_rpm": 6300,
+      "idle_rpm_spec": 650,
+      "oil_capacity_liters": 4.4,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 100, "thermostat_open_temp": 80, "fan_trigger_temp": 95, "overheat_threshold": 108 },
+        "engine_rpm": { "cold_idle_min": 950, "cold_idle_max": 1200, "warm_idle_min": 600, "warm_idle_max": 730, "warm_idle_ac_on_min": 650, "warm_idle_ac_on_max": 780 },
+        "engine_load": { "warm_idle_no_ac_min": 14, "warm_idle_no_ac_max": 24, "warm_idle_ac_on_min": 18, "warm_idle_ac_on_max": 32, "notes": "2.5L has very low idle load due to large displacement" },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "maf_grams_per_sec": { "idle_min": 3.0, "idle_max": 6.5, "cruise_60kph_min": 10.0, "cruise_60kph_max": 20.0, "wot_peak_min": 110.0, "wot_peak_max": 145.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 112, "concern_high": 122, "critical_high": 132 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 5, "idle_max": 14, "cruise_min": 18, "cruise_max": 35 },
+        "volumetric_efficiency": { "idle_min": 30, "idle_max": 40, "cruise_2500rpm_min": 75, "cruise_2500rpm_max": 88, "wot_min": 85, "wot_max": 95 }
+      },
+      "known_behaviors": [
+        {
+          "id": "2AR-FE-COLD-KNOCK-RON92",
+          "description": "Brief knock-like noise on cold start with RON92 fuel due to high 12.7:1 compression. Not engine damage — use RON95+",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R8"],
+          "action": "informational_note",
+          "source": "Toyota Camry owner reports; 2AR-FE high compression requires quality fuel"
+        }
+      ],
+      "common_failures": []
+    },
+    {
+      "id": "engine-2zr-fe",
+      "family": "Toyota ZR",
+      "code": "2ZR-FE",
+      "manufacturer": "Toyota",
+      "configuration": "inline-4",
+      "displacement_cc": 1798,
+      "bore_mm": 80.5,
+      "stroke_mm": 88.3,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_vvt-i",
+      "max_power_ps": 140,
+      "max_power_rpm": 6400,
+      "max_torque_nm": 176,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6400,
+      "idle_rpm_spec": 680,
+      "oil_capacity_liters": 4.0,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1250, "warm_idle_min": 630, "warm_idle_max": 750, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 800 },
+        "engine_load": { "warm_idle_no_ac_min": 15, "warm_idle_no_ac_max": 25, "warm_idle_ac_on_min": 20, "warm_idle_ac_on_max": 35 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "maf_grams_per_sec": { "idle_min": 2.5, "idle_max": 5.5, "cruise_60kph_min": 9.0, "cruise_60kph_max": 17.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 6, "idle_max": 15, "cruise_min": 20, "cruise_max": 36 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 86, "wot_min": 83, "wot_max": 93 }
+      },
+      "known_behaviors": [],
+      "common_failures": []
+    },
+    {
+      "id": "engine-1gd-ftv",
+      "family": "Toyota GD Diesel",
+      "code": "1GD-FTV",
+      "manufacturer": "Toyota",
+      "configuration": "inline-4",
+      "displacement_cc": 2755,
+      "bore_mm": 92.0,
+      "stroke_mm": 103.6,
+      "compression_ratio": 15.6,
+      "fuel_system": "common_rail_direct_injection",
+      "fuel_type": "diesel",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v",
+      "max_power_ps": 177,
+      "max_power_rpm": 3400,
+      "max_torque_nm": 450,
+      "max_torque_rpm": 1600,
+      "redline_rpm": 4200,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 8.3,
+      "recommended_oil_grades": ["5W-30", "0W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 80, "normal_operating_max": 100, "thermostat_open_temp": 80, "fan_trigger_temp": 95, "overheat_threshold": 108, "notes": "Diesel runs slightly cooler than petrol equivalent" },
+        "engine_rpm": { "cold_idle_min": 850, "cold_idle_max": 1100, "warm_idle_min": 700, "warm_idle_max": 850, "warm_idle_ac_on_min": 750, "warm_idle_ac_on_max": 900, "notes": "Diesel idle RPM typically higher than petrol for NVH" },
+        "engine_load": { "warm_idle_no_ac_min": 15, "warm_idle_no_ac_max": 25, "warm_idle_ac_on_min": 20, "warm_idle_ac_on_max": 35, "notes": "2.8D has ample idle torque — low load at idle" },
+        "short_term_fuel_trim": { "notes": "Diesel typically does NOT report STFT/LTFT via standard OBD-II Mode 01. PID may return 0 or not supported" },
+        "long_term_fuel_trim": { "notes": "Diesel fuel control is via injector pulse width, not closed-loop O2 trims like petrol" },
+        "intake_air_temp": { "normal_driving_min": 32, "normal_driving_max": 50, "under_boost_max": 55, "notes": "Intercooler equipped. Charge air temp well-managed" },
+        "oil_temp": { "normal_min": 80, "normal_max": 110, "concern_high": 120, "critical_high": 130, "during_dpf_regen_max": 125, "notes": "Oil temp rises 10-15°C during DPF active regeneration — this is NORMAL" },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 30, "idle_max": 40, "cruise_2000rpm_min": 85, "cruise_2000rpm_max": 120, "wot_boost_min": 120, "wot_boost_max": 160, "notes": "Diesel turbo has very high VE under boost" }
+      },
+      "known_behaviors": [
+        {
+          "id": "1GD-FTV-DPF-REGEN",
+          "description": "DPF active regeneration raises exhaust temp to 600°C+, oil temp rises 10-15°C, RPM may increase 100-200, idle rougher. This is NORMAL maintenance behavior, not a fault. Occurs every 300-500 km",
+          "affects_systems": ["emission", "oil", "combustion"],
+          "affects_rules": ["EMIS_R1", "OIL_R1", "OIL_R5", "COMB_R1"],
+          "condition": "dpf_regen_active",
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.9,
+          "source": "Toyota diesel FSM; DPF regeneration is engineered maintenance cycle"
+        },
+        {
+          "id": "1GD-FTV-NO-FUEL-TRIMS",
+          "description": "Diesel does not report STFT/LTFT via standard OBD-II. Fuel system analysis must use other indicators (rail pressure, injector correction)",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "FUEL_R3", "FUEL_R4"],
+          "action": "skip_analysis",
+          "source": "SAE J1979 — fuel trims are petrol engine PIDs"
+        },
+        {
+          "id": "1GD-FTV-OIL-DILUTION-REGEN",
+          "description": "Post-injection during DPF regen adds small amount of diesel to oil over time. Oil level may rise slightly between changes. This is normal for diesel with DPF",
+          "affects_systems": ["oil"],
+          "affects_rules": ["OIL_R8"],
+          "action": "informational_note",
+          "source": "All DPF-equipped diesel engines; Toyota FSM"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "1GD-FTV-EGR-CARBON",
+          "component": "EGR Valve",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 150000,
+          "obd_signature": { "engine_load": "Higher than expected idle load", "engine_rpm": "Slight rough idle" },
+          "associated_dtcs": ["P0401", "P0402", "P0403"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 400,
+          "repair_cost_myr_max": 1200,
+          "source": "Universal diesel EGR issue; Toyota Hilux owner forums"
+        },
+        {
+          "id": "1GD-FTV-INJECTOR-CARBON",
+          "component": "Diesel Injectors (Carbonization)",
+          "typical_mileage_km_min": 120000,
+          "typical_mileage_km_max": 200000,
+          "obd_signature": { "engine_rpm": "Rough idle, knocking sound", "engine_load": "Uneven idle load" },
+          "associated_dtcs": ["P0263", "P0266", "P0269", "P0272"],
+          "severity": "serious",
+          "repair_cost_myr_min": 1000,
+          "repair_cost_myr_max": 4000,
+          "source": "Toyota 1GD-FTV workshop bulletins; common rail diesel injector aging"
+        }
+      ]
+    },
+    {
+      "id": "engine-honda-l15z",
+      "family": "Honda L-series",
+      "code": "L15Z",
+      "manufacturer": "Honda",
+      "configuration": "inline-4",
+      "displacement_cc": 1497,
+      "bore_mm": 73.0,
+      "stroke_mm": 89.4,
+      "compression_ratio": 10.3,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "sohc_16v_i-vtec",
+      "max_power_ps": 118,
+      "max_power_rpm": 6600,
+      "max_torque_nm": 145,
+      "max_torque_rpm": 4600,
+      "redline_rpm": 6800,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.4,
+      "recommended_oil_grades": ["0W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 80, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1350, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850, "notes": "Honda idle is typically very smooth and precise" },
+        "engine_load": { "warm_idle_no_ac_min": 18, "warm_idle_no_ac_max": 28, "warm_idle_ac_on_min": 24, "warm_idle_ac_on_max": 40 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0, "typical_idle_min": -2.0, "typical_idle_max": 2.5 },
+        "long_term_fuel_trim": { "normal_min": -7.0, "normal_max": 7.0, "typical_range_min": -3.0, "typical_range_max": 3.5, "concerning_lean": 9.0, "concerning_rich": -9.0, "notes": "Honda fuel management is precise — tighter trims than most" },
+        "maf_grams_per_sec": { "idle_min": 2.0, "idle_max": 4.0, "cruise_60kph_min": 8.0, "cruise_60kph_max": 14.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 112, "concern_high": 122, "critical_high": 132 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 8, "idle_max": 18, "cruise_min": 22, "cruise_max": 40 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 86, "wot_min": 84, "wot_max": 94 }
+      },
+      "known_behaviors": [
+        {
+          "id": "HONDA-L15Z-VTEC-TRANSITION",
+          "description": "i-VTEC cam lobe switch around 3500 RPM causes brief fuel trim excursion. Normal VTEC transition behavior",
+          "affects_systems": ["combustion", "fuel"],
+          "affects_rules": ["COMB_R1", "FUEL_R1"],
+          "action": "informational_note",
+          "source": "Honda VTEC design characteristic"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "HONDA-L15Z-AC-IDLE-DROP",
+          "component": "AC Compressor Clutch Engagement",
+          "typical_mileage_km_min": 0,
+          "typical_mileage_km_max": 999999,
+          "obd_signature": { "engine_rpm": "RPM drops 80-150 RPM momentarily when AC cycles" },
+          "associated_dtcs": [],
+          "severity": "informational",
+          "repair_cost_myr_min": 0,
+          "repair_cost_myr_max": 0,
+          "source": "Normal behavior; Honda City owner observations"
+        }
+      ]
+    },
+    {
+      "id": "engine-honda-l15b-turbo",
+      "family": "Honda L-series Turbo",
+      "code": "L15B7/L15BE",
+      "manufacturer": "Honda",
+      "configuration": "inline-4",
+      "displacement_cc": 1498,
+      "bore_mm": 73.0,
+      "stroke_mm": 89.4,
+      "compression_ratio": 10.3,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v_vtec_turbo",
+      "max_power_ps": 182,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 240,
+      "max_torque_rpm": 1700,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.7,
+      "recommended_oil_grades": ["0W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 104, "thermostat_open_temp": 80, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1350, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "engine_load": { "warm_idle_no_ac_min": 16, "warm_idle_no_ac_max": 26, "warm_idle_ac_on_min": 22, "warm_idle_ac_on_max": 36 },
+        "short_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "under_boost_min": -12.0, "under_boost_max": 3.0, "notes": "GDI turbo — wider trim range normal. Under boost, significant enrichment expected" },
+        "long_term_fuel_trim": { "normal_min": -10.0, "normal_max": 10.0, "concerning_lean": 14.0, "concerning_rich": -14.0, "notes": "GDI trims wider than Honda port injection engines" },
+        "oil_temp": { "normal_min": 85, "normal_max": 118, "concern_high": 128, "critical_high": 138, "fuel_dilution_indicator": "Oil temp consistently 5-8°C below coolant temp at operating temp may indicate fuel dilution" },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 3, "idle_max": 12, "cruise_min": 14, "cruise_max": 28 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 80, "cruise_2500rpm_max": 110, "wot_boost_min": 110, "wot_boost_max": 140 }
+      },
+      "known_behaviors": [
+        {
+          "id": "L15B-TURBO-OIL-DILUTION-RISK",
+          "description": "GDI fuel wash past piston rings during cold-start enrichment causes fuel accumulation in oil. Oil level rises, viscosity thins. Known Honda 1.5T issue. Worse with frequent short trips",
+          "affects_systems": ["oil", "fuel"],
+          "affects_rules": ["OIL_R1", "OIL_R5", "OIL_R8"],
+          "condition": "oil_temp consistently < coolant_temp - 5 at operating temp",
+          "action": "flag_known_issue",
+          "source": "Honda SB-18-097; NHTSA Campaign 18V-845; SAE 2019-01-0299"
+        },
+        {
+          "id": "L15B-TURBO-GDI-COLD-ENRICHMENT",
+          "description": "GDI cold-start produces richer mixtures for longer than port injection. STFT -10 to -20% for 60-90 seconds is normal",
+          "affects_systems": ["fuel", "emission"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2"],
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.6,
+          "source": "GDI engine design; Honda FSM"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "L15B-TURBO-OIL-DILUTION",
+          "component": "Engine Oil (Fuel Dilution)",
+          "typical_mileage_km_min": 10000,
+          "typical_mileage_km_max": 999999,
+          "obd_signature": {
+            "oil_temp": "Oil temp consistently 5-8°C below ECT at operating temperature",
+            "long_term_fuel_trim": "LTFT may show slight positive drift",
+            "short_term_fuel_trim": "Rich STFT at idle (negative)"
+          },
+          "associated_dtcs": [],
+          "severity": "serious",
+          "repair_cost_myr_min": 0,
+          "repair_cost_myr_max": 150,
+          "source": "Honda SB-18-097 ECU update; oil change resolves immediate concern"
+        },
+        {
+          "id": "L15B-TURBO-CARBON-INTAKE",
+          "component": "Intake Valves (Carbon Buildup)",
+          "typical_mileage_km_min": 50000,
+          "typical_mileage_km_max": 100000,
+          "obd_signature": {
+            "long_term_fuel_trim": "LTFT positive drift +8-14%",
+            "engine_rpm": "Gradual idle roughness"
+          },
+          "associated_dtcs": ["P0300", "P0301", "P0302", "P0303", "P0304"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1500,
+          "source": "Universal GDI issue; Honda Civic/CR-V turbo owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-honda-r18z",
+      "family": "Honda R-series",
+      "code": "R18Z",
+      "manufacturer": "Honda",
+      "configuration": "inline-4",
+      "displacement_cc": 1799,
+      "bore_mm": 81.0,
+      "stroke_mm": 87.3,
+      "compression_ratio": 10.6,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "sohc_16v_i-vtec",
+      "max_power_ps": 141,
+      "max_power_rpm": 6500,
+      "max_torque_nm": 172,
+      "max_torque_rpm": 4300,
+      "redline_rpm": 6800,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.7,
+      "recommended_oil_grades": ["0W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 80, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 760, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 820 },
+        "engine_load": { "warm_idle_no_ac_min": 15, "warm_idle_no_ac_max": 25, "warm_idle_ac_on_min": 20, "warm_idle_ac_on_max": 35 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -7.0, "normal_max": 7.0, "concerning_lean": 9.0, "concerning_rich": -9.0 },
+        "maf_grams_per_sec": { "idle_min": 2.5, "idle_max": 5.0, "cruise_60kph_min": 8.0, "cruise_60kph_max": 16.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "timing_advance": { "idle_min": 8, "idle_max": 18, "cruise_min": 22, "cruise_max": 40 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 74, "cruise_2500rpm_max": 87, "wot_min": 85, "wot_max": 95 }
+      },
+      "known_behaviors": [
+        {
+          "id": "R18Z-VTEC-NOISE",
+          "description": "i-VTEC engagement around 3500 RPM produces audible click/thunk. This is the rocker arm switching — normal VTEC behavior, not a mechanical fault",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R7"],
+          "action": "informational_note",
+          "source": "Honda VTEC design; all i-VTEC engines"
+        }
+      ],
+      "common_failures": []
+    },
+    {
+      "id": "engine-nissan-hr10det",
+      "family": "Nissan HR",
+      "code": "HR10DET",
+      "manufacturer": "Nissan",
+      "configuration": "inline-3",
+      "displacement_cc": 999,
+      "bore_mm": 73.0,
+      "stroke_mm": 79.4,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_12v",
+      "max_power_ps": 100,
+      "max_power_rpm": 5000,
+      "max_torque_nm": 152,
+      "max_torque_rpm": 2400,
+      "redline_rpm": 6000,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 3.0,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 83, "normal_operating_max": 105, "thermostat_open_temp": 82, "fan_trigger_temp": 98, "overheat_threshold": 112 },
+        "engine_rpm": { "cold_idle_min": 1100, "cold_idle_max": 1450, "warm_idle_min": 700, "warm_idle_max": 850, "warm_idle_ac_on_min": 780, "warm_idle_ac_on_max": 950 },
+        "engine_load": { "warm_idle_no_ac_min": 22, "warm_idle_no_ac_max": 36, "warm_idle_ac_on_min": 35, "warm_idle_ac_on_max": 52 },
+        "short_term_fuel_trim": { "normal_min": -6.0, "normal_max": 6.0, "under_boost_min": -8.0, "under_boost_max": 3.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "oil_temp": { "normal_min": 88, "normal_max": 120, "concern_high": 128, "critical_high": 138 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 26, "idle_max": 36, "cruise_2500rpm_min": 75, "cruise_2500rpm_max": 100, "wot_boost_min": 100, "wot_boost_max": 130 }
+      },
+      "known_behaviors": [
+        {
+          "id": "HR10DET-I3-VIBRATION",
+          "description": "3-cylinder vibration at idle is inherent. Nissan uses counterbalance shaft but some vibration remains",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R7"],
+          "action": "widen_normal_range",
+          "source": "All inline-3 engines"
+        },
+        {
+          "id": "HR10DET-TURBO-LAG",
+          "description": "Perceptible turbo lag below 2000 RPM. Normal for small turbo 3-cylinder",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R5"],
+          "action": "informational_note",
+          "source": "Nissan Almera Turbo owner experience"
+        }
+      ],
+      "common_failures": []
+    },
+    {
+      "id": "engine-nissan-qr25de",
+      "family": "Nissan QR",
+      "code": "QR25DE",
+      "manufacturer": "Nissan",
+      "configuration": "inline-4",
+      "displacement_cc": 2488,
+      "bore_mm": 89.0,
+      "stroke_mm": 100.0,
+      "compression_ratio": 9.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_cvtcs",
+      "max_power_ps": 170,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 233,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6200,
+      "idle_rpm_spec": 680,
+      "oil_capacity_liters": 4.6,
+      "recommended_oil_grades": ["5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 950, "cold_idle_max": 1200, "warm_idle_min": 630, "warm_idle_max": 750, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 800 },
+        "engine_load": { "warm_idle_no_ac_min": 14, "warm_idle_no_ac_max": 24, "warm_idle_ac_on_min": 18, "warm_idle_ac_on_max": 32 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "maf_grams_per_sec": { "idle_min": 3.0, "idle_max": 6.5, "cruise_60kph_min": 10.0, "cruise_60kph_max": 20.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 40, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 86, "wot_min": 84, "wot_max": 94 }
+      },
+      "known_behaviors": [],
+      "common_failures": []
+    },
+    {
+      "id": "engine-nissan-mr20dd",
+      "family": "Nissan MR",
+      "code": "MR20DD",
+      "manufacturer": "Nissan",
+      "configuration": "inline-4",
+      "displacement_cc": 1997,
+      "bore_mm": 84.0,
+      "stroke_mm": 90.1,
+      "compression_ratio": 11.2,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_cvtcs",
+      "max_power_ps": 150,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 200,
+      "max_torque_rpm": 4400,
+      "redline_rpm": 6300,
+      "idle_rpm_spec": 680,
+      "oil_capacity_liters": 4.1,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1250, "warm_idle_min": 630, "warm_idle_max": 750, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 800 },
+        "short_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "notes": "GDI wider trim range" },
+        "long_term_fuel_trim": { "normal_min": -10.0, "normal_max": 10.0, "concerning_lean": 14.0, "concerning_rich": -14.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 74, "cruise_2500rpm_max": 88, "wot_min": 85, "wot_max": 95 }
+      },
+      "known_behaviors": [
+        {
+          "id": "MR20DD-GDI-CARBON",
+          "description": "GDI engine susceptible to intake valve carbon buildup. LTFT drift over time is expected",
+          "affects_systems": ["fuel", "combustion"],
+          "affects_rules": ["FUEL_R3", "COMB_R1"],
+          "action": "widen_normal_range",
+          "source": "Universal GDI issue; Nissan Serena owner forums"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "MR20DD-CARBON-BUILDUP",
+          "component": "Intake Valves (Carbon)",
+          "typical_mileage_km_min": 60000,
+          "typical_mileage_km_max": 120000,
+          "obd_signature": { "long_term_fuel_trim": "LTFT positive drift +8-14%", "engine_rpm": "Gradual idle roughness" },
+          "associated_dtcs": ["P0300"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1500,
+          "source": "GDI carbon buildup; Nissan owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-hyundai-16-gdi",
+      "family": "Hyundai Gamma GDi",
+      "code": "G4FD 1.6 GDi",
+      "manufacturer": "Hyundai/Kia",
+      "configuration": "inline-4",
+      "displacement_cc": 1591,
+      "bore_mm": 77.0,
+      "stroke_mm": 85.4,
+      "compression_ratio": 11.0,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_cvvt",
+      "max_power_ps": 130,
+      "max_power_rpm": 6300,
+      "max_torque_nm": 161,
+      "max_torque_rpm": 4850,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.6,
+      "recommended_oil_grades": ["5W-30", "5W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 103, "thermostat_open_temp": 82, "fan_trigger_temp": 98, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "short_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "notes": "GDI wider trim range" },
+        "long_term_fuel_trim": { "normal_min": -10.0, "normal_max": 10.0, "concerning_lean": 14.0, "concerning_rich": -14.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 74, "cruise_2500rpm_max": 88, "wot_min": 85, "wot_max": 95 }
+      },
+      "known_behaviors": [
+        {
+          "id": "HYUNDAI-GDI-WIDER-TRIMS",
+          "description": "GDI engines have inherently wider fuel trim ranges. ±8% STFT is normal",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R3", "FUEL_R4"],
+          "action": "widen_normal_range",
+          "source": "GDI engine design characteristics"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "HYUNDAI-GDI-CARBON",
+          "component": "Intake Valves (Carbon Buildup)",
+          "typical_mileage_km_min": 40000,
+          "typical_mileage_km_max": 80000,
+          "obd_signature": { "long_term_fuel_trim": "LTFT positive drift +8-14%", "engine_rpm": "Rough idle developing gradually" },
+          "associated_dtcs": ["P0300", "P0301", "P0302", "P0303", "P0304"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1200,
+          "source": "Well-documented Hyundai/Kia GDi issue; multiple TSBs"
+        }
+      ]
+    },
+    {
+      "id": "engine-mazda-skyactiv-g-20",
+      "family": "Mazda SkyActiv-G",
+      "code": "PE-VPS",
+      "manufacturer": "Mazda",
+      "configuration": "inline-4",
+      "displacement_cc": 1998,
+      "bore_mm": 83.5,
+      "stroke_mm": 91.2,
+      "compression_ratio": 13.0,
+      "fuel_system": "direct_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_dual_s-vt",
+      "max_power_ps": 155,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 200,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 680,
+      "oil_capacity_liters": 4.2,
+      "recommended_oil_grades": ["0W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1250, "warm_idle_min": 630, "warm_idle_max": 750, "warm_idle_ac_on_min": 680, "warm_idle_ac_on_max": 800 },
+        "engine_load": { "warm_idle_no_ac_min": 14, "warm_idle_no_ac_max": 24, "warm_idle_ac_on_min": 18, "warm_idle_ac_on_max": 32 },
+        "short_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "notes": "GDI with 13:1 CR — fuel management is critical. Wider trims during transients" },
+        "long_term_fuel_trim": { "normal_min": -10.0, "normal_max": 10.0, "concerning_lean": 14.0, "concerning_rich": -14.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6, "notes": "Mazda i-ELOOP regenerative braking may show voltage spikes during deceleration" },
+        "timing_advance": { "idle_min": 3, "idle_max": 10, "cruise_min": 15, "cruise_max": 30, "notes": "13:1 CR requires RON95+ to avoid knock. Timing retards significantly with RON92" },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 75, "cruise_2500rpm_max": 90, "wot_min": 87, "wot_max": 97, "notes": "High CR + SkyActiv-G technology = excellent VE" }
+      },
+      "known_behaviors": [
+        {
+          "id": "SKYACTIV-G-HIGH-CR-KNOCK",
+          "description": "13:1 compression requires RON95 minimum. RON92 causes immediate knock sensor retard. Timing advance drops 5-15° — not a fault, but fuel quality issue",
+          "affects_systems": ["combustion"],
+          "affects_rules": ["COMB_R8"],
+          "action": "informational_note",
+          "source": "Mazda SkyActiv-G design; well-documented fuel quality sensitivity"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "SKYACTIV-G-CARBON-BUILDUP",
+          "component": "Intake Valves (Carbon)",
+          "typical_mileage_km_min": 60000,
+          "typical_mileage_km_max": 120000,
+          "obd_signature": { "long_term_fuel_trim": "LTFT positive drift", "engine_rpm": "Mild rough idle" },
+          "associated_dtcs": ["P0300"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 500,
+          "repair_cost_myr_max": 1500,
+          "source": "Universal GDI issue; Mazda owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-mitsubishi-4a91",
+      "family": "Mitsubishi 4A9",
+      "code": "4A91",
+      "manufacturer": "Mitsubishi",
+      "configuration": "inline-4",
+      "displacement_cc": 1499,
+      "bore_mm": 75.0,
+      "stroke_mm": 84.8,
+      "compression_ratio": 10.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_mivec",
+      "max_power_ps": 105,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 141,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.3,
+      "recommended_oil_grades": ["0W-20", "5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 103, "thermostat_open_temp": 82, "fan_trigger_temp": 98, "overheat_threshold": 112 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 72, "cruise_2500rpm_max": 85, "wot_min": 82, "wot_max": 92 }
+      },
+      "known_behaviors": [],
+      "common_failures": []
+    },
+    {
+      "id": "engine-mitsubishi-4n15",
+      "family": "Mitsubishi 4N1 Diesel",
+      "code": "4N15",
+      "manufacturer": "Mitsubishi",
+      "configuration": "inline-4",
+      "displacement_cc": 2442,
+      "bore_mm": 86.0,
+      "stroke_mm": 105.0,
+      "compression_ratio": 15.5,
+      "fuel_system": "common_rail_direct_injection",
+      "fuel_type": "diesel",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v",
+      "max_power_ps": 181,
+      "max_power_rpm": 3500,
+      "max_torque_nm": 430,
+      "max_torque_rpm": 2500,
+      "redline_rpm": 4200,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 8.0,
+      "recommended_oil_grades": ["5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 80, "normal_operating_max": 100, "thermostat_open_temp": 80, "fan_trigger_temp": 95, "overheat_threshold": 108 },
+        "engine_rpm": { "cold_idle_min": 850, "cold_idle_max": 1100, "warm_idle_min": 700, "warm_idle_max": 850, "warm_idle_ac_on_min": 750, "warm_idle_ac_on_max": 900 },
+        "short_term_fuel_trim": { "notes": "Diesel typically does NOT report STFT/LTFT via standard OBD-II" },
+        "long_term_fuel_trim": { "notes": "Diesel fuel control is via injector pulse width, not closed-loop O2 trims" },
+        "oil_temp": { "normal_min": 80, "normal_max": 110, "concern_high": 120, "critical_high": 130, "during_dpf_regen_max": 125 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 30, "idle_max": 40, "cruise_2000rpm_min": 85, "cruise_2000rpm_max": 120, "wot_boost_min": 120, "wot_boost_max": 160 }
+      },
+      "known_behaviors": [
+        {
+          "id": "4N15-DPF-REGEN",
+          "description": "DPF active regeneration raises oil temp, RPM, and exhaust temp. Same behavior as Toyota 1GD-FTV. Normal maintenance cycle",
+          "affects_systems": ["emission", "oil", "combustion"],
+          "affects_rules": ["EMIS_R1", "OIL_R1", "COMB_R1"],
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.9,
+          "source": "Mitsubishi diesel FSM; all DPF-equipped diesel engines"
+        },
+        {
+          "id": "4N15-NO-FUEL-TRIMS",
+          "description": "Diesel does not report STFT/LTFT via standard OBD-II",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "FUEL_R3", "FUEL_R4"],
+          "action": "skip_analysis",
+          "source": "SAE J1979 standard"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "4N15-EGR-CARBON",
+          "component": "EGR Valve",
+          "typical_mileage_km_min": 80000,
+          "typical_mileage_km_max": 150000,
+          "obd_signature": { "engine_rpm": "Rough idle" },
+          "associated_dtcs": ["P0401", "P0402"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 400,
+          "repair_cost_myr_max": 1200,
+          "source": "Universal diesel EGR issue; Mitsubishi Triton owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-ford-duratorq-22d",
+      "family": "Ford Duratorq Diesel",
+      "code": "Duratorq 2.2D",
+      "manufacturer": "Ford",
+      "configuration": "inline-4",
+      "displacement_cc": 2198,
+      "bore_mm": 86.0,
+      "stroke_mm": 94.6,
+      "compression_ratio": 15.7,
+      "fuel_system": "common_rail_direct_injection",
+      "fuel_type": "diesel",
+      "aspiration": "turbocharged",
+      "valvetrain": "dohc_16v",
+      "max_power_ps": 160,
+      "max_power_rpm": 3200,
+      "max_torque_nm": 385,
+      "max_torque_rpm": 1600,
+      "redline_rpm": 4200,
+      "idle_rpm_spec": 750,
+      "oil_capacity_liters": 7.0,
+      "recommended_oil_grades": ["5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 80, "normal_operating_max": 100, "thermostat_open_temp": 80, "fan_trigger_temp": 95, "overheat_threshold": 108 },
+        "engine_rpm": { "cold_idle_min": 850, "cold_idle_max": 1100, "warm_idle_min": 700, "warm_idle_max": 850, "warm_idle_ac_on_min": 750, "warm_idle_ac_on_max": 900 },
+        "short_term_fuel_trim": { "notes": "Diesel — no standard OBD fuel trims" },
+        "long_term_fuel_trim": { "notes": "Diesel — no standard OBD fuel trims" },
+        "oil_temp": { "normal_min": 80, "normal_max": 110, "concern_high": 120, "critical_high": 130, "during_dpf_regen_max": 125 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 30, "idle_max": 40, "cruise_2000rpm_min": 85, "cruise_2000rpm_max": 120, "wot_boost_min": 120, "wot_boost_max": 155 }
+      },
+      "known_behaviors": [
+        {
+          "id": "DURATORQ-DPF-REGEN",
+          "description": "DPF regeneration behavior same as other diesels. Oil temp, RPM, exhaust temp all rise temporarily",
+          "affects_systems": ["emission", "oil", "combustion"],
+          "affects_rules": ["EMIS_R1", "OIL_R1", "COMB_R1"],
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.9,
+          "source": "Ford diesel FSM"
+        },
+        {
+          "id": "DURATORQ-NO-FUEL-TRIMS",
+          "description": "Diesel — no standard OBD fuel trims",
+          "affects_systems": ["fuel"],
+          "affects_rules": ["FUEL_R1", "FUEL_R2", "FUEL_R3", "FUEL_R4"],
+          "action": "skip_analysis",
+          "source": "SAE J1979 standard"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "DURATORQ-DPF-CLOGGING",
+          "component": "Diesel Particulate Filter (DPF)",
+          "typical_mileage_km_min": 100000,
+          "typical_mileage_km_max": 200000,
+          "obd_signature": { "engine_load": "Elevated load as exhaust backpressure increases" },
+          "associated_dtcs": ["P2002", "P2463"],
+          "severity": "serious",
+          "repair_cost_myr_min": 2000,
+          "repair_cost_myr_max": 6000,
+          "source": "Ford Ranger owner forums; DPF failure common with frequent short trips"
+        }
+      ]
+    },
+    {
+      "id": "engine-suzuki-k14b",
+      "family": "Suzuki K-series",
+      "code": "K14B",
+      "manufacturer": "Suzuki",
+      "configuration": "inline-4",
+      "displacement_cc": 1372,
+      "bore_mm": 73.0,
+      "stroke_mm": 82.0,
+      "compression_ratio": 10.0,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_vvt",
+      "max_power_ps": 95,
+      "max_power_rpm": 6000,
+      "max_torque_nm": 130,
+      "max_torque_rpm": 4000,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 3.2,
+      "recommended_oil_grades": ["5W-30"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 103, "thermostat_open_temp": 82, "fan_trigger_temp": 98, "overheat_threshold": 112 },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 660, "warm_idle_max": 790, "warm_idle_ac_on_min": 720, "warm_idle_ac_on_max": 900 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135 },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 70, "cruise_2500rpm_max": 84, "wot_min": 80, "wot_max": 90 }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "K14B-TIMING-CHAIN-TENSIONER",
+          "component": "Timing Chain Tensioner",
+          "typical_mileage_km_min": 100000,
+          "typical_mileage_km_max": 180000,
+          "obd_signature": { "timing_advance": "Erratic timing", "engine_rpm": "Rattle noise on cold start" },
+          "associated_dtcs": ["P0016"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 400,
+          "repair_cost_myr_max": 1000,
+          "source": "Suzuki Swift owner forums"
+        }
+      ]
+    },
+    {
+      "id": "engine-subaru-fb20",
+      "family": "Subaru FB",
+      "code": "FB20",
+      "manufacturer": "Subaru",
+      "configuration": "flat-4",
+      "displacement_cc": 1995,
+      "bore_mm": 84.0,
+      "stroke_mm": 90.0,
+      "compression_ratio": 12.5,
+      "fuel_system": "port_injection",
+      "fuel_type": "petrol_ron95",
+      "aspiration": "naturally_aspirated",
+      "valvetrain": "dohc_16v_avcs",
+      "max_power_ps": 150,
+      "max_power_rpm": 6200,
+      "max_torque_nm": 196,
+      "max_torque_rpm": 4200,
+      "redline_rpm": 6500,
+      "idle_rpm_spec": 700,
+      "oil_capacity_liters": 4.4,
+      "recommended_oil_grades": ["0W-20"],
+      "pid_baselines": {
+        "engine_coolant_temp": { "normal_operating_min": 82, "normal_operating_max": 102, "thermostat_open_temp": 82, "fan_trigger_temp": 97, "overheat_threshold": 110, "notes": "Boxer engine runs slightly hotter due to horizontal cylinder orientation (heat rises toward top of engine bay)" },
+        "engine_rpm": { "cold_idle_min": 1000, "cold_idle_max": 1300, "warm_idle_min": 650, "warm_idle_max": 780, "warm_idle_ac_on_min": 700, "warm_idle_ac_on_max": 850 },
+        "engine_load": { "warm_idle_no_ac_min": 15, "warm_idle_no_ac_max": 25, "warm_idle_ac_on_min": 20, "warm_idle_ac_on_max": 35 },
+        "short_term_fuel_trim": { "normal_min": -5.0, "normal_max": 5.0 },
+        "long_term_fuel_trim": { "normal_min": -8.0, "normal_max": 8.0, "concerning_lean": 10.0, "concerning_rich": -10.0 },
+        "oil_temp": { "normal_min": 85, "normal_max": 115, "concern_high": 125, "critical_high": 135, "notes": "FB20 has documented oil consumption issue at high mileage — oil level should be checked regularly" },
+        "battery_voltage": { "engine_off_min": 12.2, "engine_off_max": 12.8, "engine_running_min": 13.8, "engine_running_max": 14.6 },
+        "volumetric_efficiency": { "idle_min": 28, "idle_max": 38, "cruise_2500rpm_min": 74, "cruise_2500rpm_max": 88, "wot_min": 85, "wot_max": 95 }
+      },
+      "known_behaviors": [
+        {
+          "id": "FB20-BOXER-THERMAL",
+          "description": "Boxer engine horizontal cylinder layout means heat tends to accumulate at top of engine bay. ECT may read 2-3°C higher than equivalent inline engine",
+          "affects_systems": ["cooling"],
+          "affects_rules": ["COOL_R1"],
+          "action": "widen_normal_range",
+          "source": "Subaru boxer engine design characteristic"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "FB20-OIL-CONSUMPTION",
+          "component": "Piston Rings",
+          "typical_mileage_km_min": 100000,
+          "typical_mileage_km_max": 200000,
+          "obd_signature": { "long_term_fuel_trim": "Slight rich drift from oil burning", "oil_temp": "Normal but oil level drops between changes" },
+          "associated_dtcs": ["P0420"],
+          "severity": "moderate",
+          "repair_cost_myr_min": 2000,
+          "repair_cost_myr_max": 5000,
+          "source": "Documented Subaru FB20 issue; NHTSA complaints; Subaru owner forums"
+        }
+      ]
+    }
+  ]
+}

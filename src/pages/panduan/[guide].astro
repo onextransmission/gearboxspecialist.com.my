@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { guidePages } from '../../data';
+
+export function getStaticPaths() {
+  return guidePages.map((page) => ({
+    params: { guide: page.slug },
+    props: page,
+  }));
+}
+
+const { title, description, content, sections, closing, faq } = Astro.props;
+
+const faqSchema = faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+
+const howToSchema = sections?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: title,
+  description: description,
+  step: sections.map((s: any, i: number) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: s.heading,
+    text: s.text,
+  })),
+} : null;
+---
+
+<Base title={`${title} — Panduan Lengkap 2026`} description={description}>
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  {howToSchema && <Schema slot="head" data={howToSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Panduan', href: '/panduan/' },
+        { label: title },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">{title}</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">{description}</p>
+
+      <!-- Intro content -->
+      <section class="mt-10">
+        <p class="text-body leading-relaxed max-w-3xl whitespace-pre-line">{content}</p>
+      </section>
+
+      <!-- Sections -->
+      {sections && sections.length > 0 && (
+        <div class="mt-10 space-y-10 max-w-3xl">
+          {sections.map((s: any) => (
+            <section>
+              <h2 class="text-heading text-lg font-semibold mb-3">{s.heading}</h2>
+              <p class="text-body text-sm leading-relaxed">{s.text}</p>
+            </section>
+          ))}
+        </div>
+      )}
+
+      <!-- Closing -->
+      {closing && (
+        <section class="mt-10 p-6 bg-accent/5 border border-accent/20 max-w-3xl">
+          <p class="text-body leading-relaxed font-medium">{closing}</p>
+        </section>
+      )}
+
+      <!-- Contextual ecosystem links -->
+      {(Astro.params.guide?.includes('minyak') || Astro.params.guide === 'bila-tukar-minyak-gearbox') && (
+        <section class="mt-8 p-5 bg-surface border border-line max-w-3xl">
+          <p class="text-sm text-body leading-relaxed">Nak tukar minyak gearbox dengan mudah? Tempah <a href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package" class="text-accent hover:underline">Pakej ATF Service</a> online — termasuk fluid original dan upah kerja. Kami guna minyak dari <a href="https://lubrimaxx.com.my" rel="nofollow" class="text-accent hover:underline">Lubrimaxx</a>, pembekal minyak gearbox dipercayai.</p>
+        </section>
+      )}
+      {Astro.params.guide === 'beza-cvt-dan-at' && (
+        <section class="mt-8 max-w-3xl">
+          <p class="text-sm text-muted leading-relaxed">Baca lebih lanjut tentang CVT di <a href="https://gearboxcvt.com" rel="nofollow" class="text-accent hover:underline">GearboxCVT.com</a> — portal maklumat CVT Malaysia.</p>
+        </section>
+      )}
+      {Astro.params.guide === 'pilih-bengkel-gearbox' && (
+        <section class="mt-8 max-w-3xl">
+          <p class="text-sm text-body leading-relaxed">Untuk kemudahan, anda juga boleh <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book servis secara online</a> atau lihat <a href="https://www.onextransmission.com/ms/packages" class="text-accent hover:underline">pakej servis lengkap</a> yang ditawarkan oleh OneX Transmission.</p>
+        </section>
+      )}
+      {Astro.params.guide === 'tanda-gearbox-rosak' && (
+        <section class="mt-8 max-w-3xl">
+          <p class="text-sm text-body leading-relaxed">Nak diagnosis awal sebelum ke bengkel? Guna <a href="https://www.bykiofficial.com" rel="nofollow" class="text-accent hover:underline">Byki OBD2 Scanner</a> untuk scan error code gearbox dari telefon anda.</p>
+        </section>
+      )}
+
+      <!-- FAQ -->
+      {faq && faq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {faq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Other guides -->
+      <section class="mt-12">
+        <h2 class="text-heading text-lg font-semibold mb-4">Panduan Lain</h2>
+        <div class="divide-y divide-line">
+          {guidePages.filter((g: any) => g.slug !== Astro.params.guide).map((g: any) => (
+            <a href={`/panduan/${g.slug}/`} class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <span class="text-heading font-medium group-hover:text-accent transition-colors">{g.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Perlukan bantuan dengan gearbox anda?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk diagnosis atau quotation percuma.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20saya%20baca%20panduan%20${encodeURIComponent(title)}%20dan%20nak%20tanya%20lanjut.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

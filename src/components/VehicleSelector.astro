@@ -1,0 +1,105 @@
+---
+import { brands } from '../data';
+
+function slugify(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+---
+
+<section id="kereta" class="py-16 md:py-24 px-5">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Perpustakaan Gearbox</h2>
+    <p class="text-muted mt-2 text-sm">Pilih jenama &mdash; lihat data gearbox setiap model.</p>
+
+    <!-- Brand tabs -->
+    <div class="flex flex-wrap gap-1 mt-8 border-b border-line pb-3" id="brand-tabs">
+      {brands.map((brand: any, i: number) => (
+        <button
+          data-brand={brand.id}
+          class:list={[
+            'brand-tab px-4 py-2 text-sm transition-colors',
+            i === 0 ? 'bg-surface-alt text-heading' : 'text-muted hover:text-heading',
+          ]}
+        >
+          {brand.name}
+        </button>
+      ))}
+    </div>
+
+    <!-- Brand content panels -->
+    {brands.map((brand: any, i: number) => (
+      <div
+        data-brand-panel={brand.id}
+        class:list={['brand-panel mt-6', i !== 0 && 'hidden']}
+      >
+        {brand.models.map((model: any) =>
+          model.variants.length > 0 ? (
+            <div class="mb-10">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-heading font-semibold">{brand.name} {model.name}</h3>
+                <a href={`/kereta/${brand.id}/${slugify(model.name)}/`} class="text-xs text-accent hover:text-accent/80 transition-colors">Lihat lanjut &rarr;</a>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[600px]">
+                  <thead>
+                    <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                      <th class="pb-2 pr-6 font-medium">Varian</th>
+                      <th class="pb-2 pr-6 font-medium">Gearbox</th>
+                      <th class="pb-2 pr-6 font-medium">Minyak</th>
+                      <th class="pb-2 font-medium">Isu</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {model.variants.map((v: any) => (
+                      <tr class="border-b border-line/40 hover:bg-surface/50 transition-colors">
+                        <td class="py-3 pr-6 font-mono text-heading text-xs">{v.label}</td>
+                        <td class="py-3 pr-6 text-body">{v.gearboxFamily}</td>
+                        <td class="py-3 pr-6">
+                          <span class="text-body">{v.fluid}</span>
+                          {v.neverUse.length > 0 && (
+                            <span class="block text-xs text-danger mt-0.5">
+                              Jangan guna: {v.neverUse[0]}
+                            </span>
+                          )}
+                        </td>
+                        <td class="py-3">
+                          {v.issueCount > 0 ? (
+                            <span class="font-mono text-warm">{v.issueCount}</span>
+                          ) : (
+                            <span class="text-muted">&mdash;</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : null
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.brand-tab');
+  const panels = document.querySelectorAll<HTMLElement>('.brand-panel');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.brand;
+
+      tabs.forEach((t) => {
+        const active = t.dataset.brand === id;
+        t.classList.toggle('bg-surface-alt', active);
+        t.classList.toggle('text-heading', active);
+        t.classList.toggle('text-muted', !active);
+      });
+
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.dataset.brandPanel !== id);
+      });
+    });
+  });
+</script>

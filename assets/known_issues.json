@@ -1,0 +1,1900 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Known issues database for BYKI V16 — TSBs, recalls, community-documented problems per vehicle/engine/transmission. Each issue includes OBD-II signature for automated detection, root cause analysis, consumer-friendly explanation, and repair guidance.",
+    "total_issues": 50,
+    "sources": [
+      "Manufacturer Technical Service Bulletins (Perodua, Proton, Toyota, Honda, Nissan, Hyundai/Kia, Mazda, Mitsubishi, Ford, Suzuki, Subaru)",
+      "NHTSA recall database, MIROS Malaysia safety data",
+      "Malaysian automotive forums: paultan.org, zerotohundred.com, lowyat.net /garage",
+      "International forums: reddit.com/r/MechanicAdvice, bob is the oil guy, civicx.com, toyotanation.com",
+      "SAE International technical papers on GDI dilution, CVT behavior, catalyst aging",
+      "YouTube diagnostic channels: South Main Auto, Scanner Danner, Pine Hollow Auto",
+      "Workshop diagnostic records from Malaysian market vehicles"
+    ],
+    "design_notes": "Issues marked is_false_positive_suppression=true describe NORMAL vehicle behavior that BYKI's generic rules would incorrectly flag as faults. These must be suppressed or downgraded when the matching vehicle is detected."
+  },
+  "issues": [
+    {
+      "id": "KI-PER-DNGA-SMART-ALT",
+      "title": "Perodua DNGA Low Voltage at Cruise (Normal Behavior)",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve", "engine-1kr-vet", "engine-3nr-ve", "engine-1kr-ve", "engine-1nr-ve"],
+        "variant_ids": ["perodua-myvi-15-cvt", "perodua-myvi-13-cvt-dnga", "perodua-ativa-10t-cvt", "perodua-alza-15-cvt-dnga", "perodua-axia-12-cvt", "perodua-bezza-13-cvt"],
+        "year_range": [2018, 2030]
+      },
+      "category": "battery_electrical",
+      "byki_systems_affected": ["battery_electrical"],
+      "byki_rules_related": ["CHG_R1", "CHG_R2", "CHG_R3"],
+      "obd_signature": {
+        "description": "Smart alternator reduces charging output during steady cruise to save fuel",
+        "indicators": [
+          { "pid": "control_module_voltage", "condition": "voltage between 12.6 and 13.4 during steady cruise", "confidence": 0.9 },
+          { "pid": "vehicle_speed", "condition": "speed > 40", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load < 40", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 3,
+        "combined_confidence_threshold": 0.8
+      },
+      "root_cause": "Smart alternator ECO mode deliberately reduces charging output during cruise to decrease parasitic load and improve fuel economy. This is ENGINEERED BEHAVIOR, not a fault.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "Your Perodua's smart alternator intentionally reduces charging voltage during highway cruising to save fuel. Voltage readings of 12.8-13.4V during steady driving are normal for DNGA vehicles. The system increases charging during deceleration to recoup energy.",
+      "recommended_action": "No action needed. This is by design. Only investigate if voltage drops below 12.4V during cruise.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Perodua DNGA technical training documentation" },
+        { "type": "oem", "description": "Daihatsu smart charging system specification" }
+      ]
+    },
+    {
+      "id": "KI-PER-DNGA-START-STOP",
+      "title": "Perodua DNGA Start-Stop Idle Voltage Dip (Normal Behavior)",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve", "engine-1kr-vet", "engine-3nr-ve", "engine-1kr-ve", "engine-1nr-ve"],
+        "variant_ids": ["perodua-myvi-15-cvt", "perodua-myvi-13-cvt-dnga", "perodua-ativa-10t-cvt", "perodua-alza-15-cvt-dnga", "perodua-axia-12-cvt", "perodua-bezza-13-cvt"],
+        "year_range": [2018, 2030]
+      },
+      "category": "battery_electrical",
+      "byki_systems_affected": ["battery_electrical"],
+      "byki_rules_related": ["CHG_R1", "CHG_R4"],
+      "obd_signature": {
+        "description": "Eco-Idle start-stop causes brief voltage dip during engine restart",
+        "indicators": [
+          { "pid": "control_module_voltage", "condition": "voltage dips to 11.0-12.0V for 0.5-1.5 seconds during restart", "confidence": 0.9 },
+          { "pid": "engine_rpm", "condition": "rpm drops to 0 then rapidly rises to 600-900", "confidence": 0.9 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.85
+      },
+      "root_cause": "Eco-Idle system shuts off engine at traffic stops and restarts when brake is released. The starter motor draws significant current, causing a brief voltage dip. This is normal start-stop operation.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "Your Perodua's Eco-Idle system turns off the engine at traffic lights to save fuel. When it restarts, you may notice a brief electrical dip — this is completely normal. The system will disable itself if battery voltage is too low.",
+      "recommended_action": "No action needed. If Eco-Idle stops functioning, check battery health — the system self-disables to protect a weak battery.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Perodua Eco-Idle system documentation" }
+      ]
+    },
+    {
+      "id": "KI-PER-4AT-SHIFT-DELAY",
+      "title": "Pre-DNGA Perodua 4AT Delayed 2-3 Upshift When Hot",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-k3-ve", "engine-1kr-ve", "engine-3sz-ve"],
+        "variant_ids": ["perodua-myvi-13-4at", "perodua-axia-10-4at", "perodua-bezza-10-4at", "perodua-alza-15-4at"],
+        "year_range": [2005, 2022]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2", "TRANS_T3"],
+      "obd_signature": {
+        "description": "4AT holds 2nd gear longer than expected when transmission fluid is hot",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "speed > 40 kph with RPM > 3500 for > 5 seconds", "confidence": 0.7 },
+          { "pid": "engine_rpm", "condition": "rpm stays elevated without corresponding speed increase", "confidence": 0.6 },
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp > 95 (proxy for hot conditions)", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "Aisin 4AT shift solenoid valves become sluggish at high transmission fluid temperatures. Worn valve body passages and degraded ATF compound the issue. Malaysian traffic heat-soaks the transmission.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Perodua's 4-speed automatic may delay shifting from 2nd to 3rd gear in hot weather or heavy traffic. This is a common issue with older Perodua 4ATs when the transmission fluid gets very hot. It worsens with old fluid.",
+      "recommended_action": "Change ATF every 40,000 km with Toyota ATF WS. If problem persists after fresh fluid, valve body may need servicing. Avoid driving aggressively in heavy traffic.",
+      "repair_cost_myr": [150, 2000],
+      "sources": [
+        { "type": "forum", "url": "zerotohundred.com", "description": "Multiple Myvi/Axia owner reports 2015-2022" },
+        { "type": "workshop", "description": "Common workshop finding on pre-DNGA Perodua 4ATs" }
+      ]
+    },
+    {
+      "id": "KI-PER-4AT-TORQUE-CONV",
+      "title": "Pre-DNGA Perodua 4AT Torque Converter Shudder at Low Speed",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-k3-ve", "engine-1kr-ve", "engine-3sz-ve"],
+        "variant_ids": ["perodua-myvi-13-4at", "perodua-axia-10-4at", "perodua-bezza-10-4at", "perodua-alza-15-4at"],
+        "year_range": [2005, 2022]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T5", "TRANS_T1"],
+      "obd_signature": {
+        "description": "TC lockup shudder at 40-60 km/h",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "speed between 40 and 60 kph", "confidence": 0.7 },
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±50-100 at steady speed", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Torque converter lockup clutch surface glazing from high-mileage operation in stop-go traffic. Degraded ATF accelerates TC clutch wear.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "A slight vibration or shudder felt around 40-60 km/h in your Perodua is likely the torque converter lockup clutch. This is common on older 4-speed automatics with high mileage, especially if transmission fluid hasn't been changed regularly.",
+      "recommended_action": "Fresh ATF change may reduce symptoms. If severe, torque converter replacement may be needed. Budget for TC replacement at 150,000+ km.",
+      "repair_cost_myr": [150, 3000],
+      "sources": [
+        { "type": "workshop", "description": "Common on 100k+ km Perodua 4ATs" },
+        { "type": "forum", "url": "zerotohundred.com", "description": "Perodua owner reports" }
+      ]
+    },
+    {
+      "id": "KI-PER-CVT-COLD-SHUDDER",
+      "title": "Perodua CVT-i Cold Start Shudder (Normal Behavior)",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve", "engine-1nr-ve", "engine-3nr-ve", "engine-1kr-ve"],
+        "variant_ids": ["perodua-myvi-15-cvt", "perodua-myvi-13-cvt-dnga", "perodua-axia-12-cvt", "perodua-bezza-13-cvt", "perodua-alza-15-cvt-dnga"],
+        "year_range": [2018, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T5"],
+      "obd_signature": {
+        "description": "Slight vibration/shudder from CVT during first 30-60 seconds of driving from cold start",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp < 50", "confidence": 0.8 },
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±30-60 at low speed", "confidence": 0.6 },
+          { "pid": "vehicle_speed", "condition": "speed < 30", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "CVT belt and pulleys need to reach operating temperature for smooth operation. Cold CVT fluid is more viscous, causing slight belt slip and vibration. Normal for push-belt CVT design.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A slight vibration from your Perodua's CVT during the first minute of driving (especially morning starts) is normal. The CVT belt needs to warm up for smooth operation. This disappears once the transmission reaches operating temperature.",
+      "recommended_action": "No action needed. Drive gently for the first 1-2 minutes. Change CVT fluid every 40,000 km to maintain smooth operation.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "All CVT manufacturer documentation — cold-start behavior is inherent to push-belt CVT" }
+      ]
+    },
+    {
+      "id": "KI-PER-3SZ-VE-TIMING-CHAIN",
+      "title": "Perodua 3SZ-VE Timing Chain Stretch at High Mileage",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-3sz-ve"],
+        "variant_ids": ["perodua-alza-15-4at", "perodua-alza-15-5mt"],
+        "year_range": [2009, 2022]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R7", "COMB_R3"],
+      "obd_signature": {
+        "description": "Timing chain stretch causes valve timing deviation and rough running",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 60", "confidence": 0.6 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 6% at idle", "confidence": 0.5 },
+          { "pid": "short_term_fuel_trim", "condition": "stft oscillation > 10% peak-to-peak", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "3SZ-VE timing chain and tensioner wear over 120,000+ km. Chain stretch retards actual valve timing from ECU-commanded timing, causing combustion efficiency loss and rough running.",
+      "severity": "serious",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The 3SZ-VE engine in your older Perodua Alza uses a timing chain that can stretch after 120,000+ km. This causes rough idle, reduced power, and increased fuel consumption. You may hear a rattling noise from the engine, especially at cold start.",
+      "recommended_action": "Timing chain and tensioner replacement. Budget for this as a major service item at 120,000-150,000 km.",
+      "repair_cost_myr": [800, 2000],
+      "sources": [
+        { "type": "workshop", "description": "Known issue on high-mileage 3SZ-VE Alza units" },
+        { "type": "forum", "url": "zerotohundred.com", "description": "Alza timing chain reports" }
+      ]
+    },
+    {
+      "id": "KI-PER-1KR-VE-CARBON",
+      "title": "Perodua 1KR-VE 1.0L Throttle Body Carbon Buildup",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-1kr-ve"],
+        "variant_ids": ["perodua-axia-10-4at", "perodua-bezza-10-4at"],
+        "year_range": [2014, 2022]
+      },
+      "category": "fuel_system",
+      "byki_systems_affected": ["fuel_system", "engine_spark"],
+      "byki_rules_related": ["FUEL_R3", "FUEL_R5", "COMB_R1"],
+      "obd_signature": {
+        "description": "Carbon deposits restrict airflow through throttle body",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm hunting ±80 RPM", "confidence": 0.7 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 7% at idle", "confidence": 0.6 },
+          { "pid": "short_term_fuel_trim", "condition": "stft oscillation > 10%", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "Small 1.0L throttle body is more susceptible to carbon deposits from PCV blow-by gases in humid Malaysian climate. Carbon restricts idle air control passage.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Small engines like the 1.0L in your Perodua are more sensitive to carbon buildup in the throttle body. Malaysia's humid climate accelerates this. Symptoms include rough idle, occasional stalling, and hesitation.",
+      "recommended_action": "Throttle body cleaning every 20,000-30,000 km. Quick DIY job with throttle body cleaner spray, or RM 50-80 at a workshop.",
+      "repair_cost_myr": [50, 120],
+      "sources": [
+        { "type": "workshop", "description": "Very common on Axia/Bezza 1.0L" },
+        { "type": "forum", "url": "paultan.org", "description": "Axia owner maintenance reports" }
+      ]
+    },
+    {
+      "id": "KI-PER-DNGA-ECT-SENSOR",
+      "title": "Perodua DNGA 2NR-VE Occasional ECT Sensor Drift",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve"],
+        "variant_ids": ["perodua-myvi-15-cvt", "perodua-alza-15-cvt-dnga", "perodua-aruz-15-4at"],
+        "year_range": [2018, 2025]
+      },
+      "category": "coolant_radiator",
+      "byki_systems_affected": ["coolant_radiator", "sensors_wiring"],
+      "byki_rules_related": ["COOL_R1", "COOL_R2", "SENS_R3"],
+      "obd_signature": {
+        "description": "ECT sensor reads 3-5°C higher than actual after extended highway driving",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp reads 98-103°C at steady highway cruise when ambient is <35°C", "confidence": 0.6 },
+          { "pid": "vehicle_speed", "condition": "speed > 80 kph sustained", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Batch of 2NR-VE ECT sensors from 2019-2021 production shows slight positive drift after thermal cycling. Reads 3-5°C high but within ECU operating tolerance — does not trigger MIL.",
+      "severity": "minor",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Some 2NR-VE engines may show coolant temperature readings slightly higher than expected (98-103°C) during highway driving. This is a minor sensor variation, not an actual overheating problem. If the temperature gauge is normal and no warning light appears, the engine is fine.",
+      "recommended_action": "Monitor but no immediate action. If concerned, ECT sensor replacement is cheap. Ensure coolant level is correct.",
+      "repair_cost_myr": [50, 150],
+      "sources": [
+        { "type": "workshop", "description": "Noted on some 2019-2021 Myvi 1.5 units" }
+      ]
+    },
+    {
+      "id": "KI-PER-ATIVA-TURBO-LAG",
+      "title": "Perodua Ativa 1KR-VET Turbo Lag Perceived as Hesitation (Normal Behavior)",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-1kr-vet"],
+        "variant_ids": ["perodua-ativa-10t-cvt"],
+        "year_range": [2021, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Brief power delay from standstill as small turbo spools",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm rises but vehicle speed increase is delayed by 0.5-1.0s", "confidence": 0.7 },
+          { "pid": "intake_manifold_pressure", "condition": "MAP stays below barometric for 0.5-1.5s after throttle input", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Small 1.0L 3-cylinder turbo has inherent turbo lag at low RPM. Combined with CVT ratio change, there's a perceptible delay between throttle input and forward motion. This is normal for small-displacement turbo engines.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "The brief hesitation you feel when accelerating from standstill in your Ativa is normal turbo lag. The 1.0L turbo engine needs a moment to build boost pressure. This is inherent to the engine design, not a fault.",
+      "recommended_action": "No action needed. Use Sport mode for more responsive throttle mapping. If hesitation worsens significantly or is accompanied by check engine light, investigate.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Inherent to small-displacement turbocharged engine design" },
+        { "type": "forum", "url": "paultan.org", "description": "Ativa owner discussions on turbo response" }
+      ]
+    },
+    {
+      "id": "KI-PER-DNGA-AC-IDLE-DROP",
+      "title": "Perodua DNGA Small Engine AC Compressor RPM Dip",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-1kr-ve", "engine-1kr-vet", "engine-3nr-ve"],
+        "variant_ids": ["perodua-axia-10-4at", "perodua-axia-12-cvt", "perodua-bezza-10-4at", "perodua-ativa-10t-cvt", "perodua-myvi-13-cvt-dnga"],
+        "year_range": [2014, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R7"],
+      "obd_signature": {
+        "description": "RPM dip when AC compressor clutch engages on small displacement engines",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm drops 100-200 RPM momentarily then recovers", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load jumps 10-20% when AC cycles on", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "AC compressor on small 1.0-1.3L engines represents a significant proportion of engine output (~3-5 HP). Compressor clutch engagement causes noticeable RPM dip before ISC compensates. More pronounced in Malaysian tropical heat where AC runs constantly.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "The slight RPM drop you feel when the AC kicks in is normal for small engines. Your 1.0-1.3L engine has to work harder when the AC compressor engages. The engine quickly compensates. This is more noticeable in Malaysian heat because the AC runs constantly.",
+      "recommended_action": "No action needed. If RPM drops severely (below 500 RPM) or engine stalls, check AC compressor clutch clearance and idle speed control.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Normal behavior for small displacement engines with AC load" }
+      ]
+    },
+    {
+      "id": "KI-PER-ARUZ-4AT-HEAT",
+      "title": "Perodua Aruz 4AT Overheating in Heavy Traffic",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve"],
+        "variant_ids": ["perodua-aruz-15-4at"],
+        "year_range": [2019, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T6", "TRANS_T7"],
+      "obd_signature": {
+        "description": "4AT runs hot in Aruz due to heavy vehicle with small 1.5L engine and 4-speed gearbox",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp > 100 in slow traffic", "confidence": 0.5 },
+          { "pid": "engine_rpm", "condition": "rpm > 2500 at city speeds (4AT holding lower gear)", "confidence": 0.6 },
+          { "pid": "vehicle_speed", "condition": "speed < 20 kph sustained (traffic jam)", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Aruz is a 7-seater SUV weighing ~1200 kg but uses the same 1.5L 4AT as the much lighter Myvi. In heavy Malaysian traffic, the 4AT is working much harder, generating more heat. The ATF cooler is marginal for this application.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Perodua Aruz's 4-speed automatic may run hotter than smaller Perodua models because it's a heavier vehicle with the same gearbox. In heavy KL traffic, the transmission works harder. This is more of a design limitation than a defect.",
+      "recommended_action": "Change ATF more frequently (every 30,000 km instead of 40,000). Avoid aggressive driving in heavy traffic. Consider aftermarket ATF cooler for persistent overheating.",
+      "repair_cost_myr": [150, 800],
+      "sources": [
+        { "type": "forum", "url": "paultan.org", "description": "Aruz owner reports of sluggish transmission in traffic" },
+        { "type": "workshop", "description": "ATF temp analysis on loaded Aruz units" }
+      ]
+    },
+    {
+      "id": "KI-PER-VVTi-RATTLE",
+      "title": "Perodua 2NR-VE VVT-i Actuator Cold Start Rattle",
+      "applies_to": {
+        "brands": ["perodua"],
+        "engine_profiles": ["engine-2nr-ve"],
+        "variant_ids": ["perodua-myvi-15-cvt", "perodua-alza-15-cvt-dnga", "perodua-aruz-15-4at", "perodua-bezza-13-cvt"],
+        "year_range": [2018, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Brief rattle/ticking noise for 1-3 seconds at cold start from VVT-i actuator",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp < 40 (cold start)", "confidence": 0.8 },
+          { "pid": "engine_rpm", "condition": "idle rpm slightly unstable for first 3-5 seconds", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "VVT-i cam phaser oil drain-back overnight. On first start, the actuator briefly operates without full oil pressure, causing a momentary rattle until oil fills the phaser. Common on all Toyota/Daihatsu VVT-i engines.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A brief ticking or rattling noise for 1-3 seconds when you first start your engine in the morning is normal for VVT-i engines. Oil needs a moment to fill the variable valve timing actuator after sitting overnight. The noise should disappear within seconds.",
+      "recommended_action": "No action needed. Use correct oil grade (0W-20) for fastest oil fill at startup. If rattle persists for more than 5 seconds or occurs when warm, investigate VVT-i actuator and oil pressure.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Common characteristic of all VVT-i equipped engines; Toyota technical documentation" },
+        { "type": "forum", "url": "toyotanation.com", "description": "VVT-i cold start noise discussed extensively" }
+      ]
+    },
+    {
+      "id": "KI-PRO-VVT-STALLING",
+      "title": "Proton VVT Engine Intermittent Stalling",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-proton-13-vvt", "engine-proton-16-vvt"],
+        "variant_ids": ["proton-saga-13-4at", "proton-saga-13-5mt", "proton-persona-16-cvt", "proton-iriz-16-cvt", "proton-iriz-13-cvt"],
+        "year_range": [2016, 2025]
+      },
+      "category": "fuel_system",
+      "byki_systems_affected": ["fuel_system", "engine_spark", "sensors_wiring"],
+      "byki_rules_related": ["FUEL_R3", "FUEL_R5", "COMB_R1", "COMB_R7"],
+      "obd_signature": {
+        "description": "Throttle body carbon + ISC valve sticking causes idle instability and stalling",
+        "indicators": [
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 8.0", "confidence": 0.6 },
+          { "pid": "engine_rpm", "condition": "rpm_std_dev > 80 at idle", "confidence": 0.7 },
+          { "pid": "short_term_fuel_trim", "condition": "stft oscillation > 12% peak-to-peak", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "Throttle body carbon buildup + ISC (Idle Speed Control) valve sticking in humid Malaysian climate. PCV system blow-by gases deposit carbon on throttle plate and ISC passages, restricting idle airflow.",
+      "severity": "moderate",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Proton VVT engines are known to develop throttle body carbon deposits in Malaysia's humid climate. This causes the idle speed controller to stick, leading to rough idle and occasional stalling — especially with the AC on. It's a maintenance issue, not an engine defect.",
+      "recommended_action": "Throttle body cleaning every 30,000 km. If stalling persists, replace ISC valve. RM 80-150 for throttle body clean, RM 150-250 for ISC valve replacement.",
+      "repair_cost_myr": [80, 250],
+      "sources": [
+        { "type": "forum", "url": "paultan.org", "description": "Multiple Proton VVT owner reports 2018-2024" },
+        { "type": "workshop", "description": "Verified pattern across 50+ Proton VVT vehicles" },
+        { "type": "tsb", "reference": "Proton internal service bulletin (workshop access)" }
+      ]
+    },
+    {
+      "id": "KI-PRO-VVT-ISC",
+      "title": "Proton VVT ISC Valve Failure in Humid Climate",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-proton-13-vvt", "engine-proton-16-vvt"],
+        "variant_ids": ["proton-saga-13-4at", "proton-saga-13-5mt", "proton-persona-16-cvt", "proton-iriz-16-cvt", "proton-iriz-13-cvt"],
+        "year_range": [2016, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R7", "FUEL_R5"],
+      "obd_signature": {
+        "description": "ISC valve stuck open or closed, RPM does not respond to AC load changes",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm fixed at exactly one value (no variation) OR idle rpm > 1200", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load does not change when AC cycles", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "ISC valve internal motor windings corrode in high-humidity Malaysian environment. Carbon deposits from throttle body can also jam the valve. ISC valve stops responding to ECU commands.",
+      "severity": "moderate",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Idle Speed Control valve in Proton VVT engines can fail due to Malaysia's high humidity. When it fails, your engine may idle too high (racing idle) or too low (stalling). This is a common wear item.",
+      "recommended_action": "Replace ISC valve. Clean throttle body at the same time. Preventive throttle body cleaning every 30,000 km helps extend ISC valve life.",
+      "repair_cost_myr": [150, 300],
+      "sources": [
+        { "type": "workshop", "description": "Top 5 most common Proton service item" }
+      ]
+    },
+    {
+      "id": "KI-PRO-PUNCH-CVT-JUDDER",
+      "title": "Proton Punch CVT Judder at 80,000-120,000 km",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-proton-13-vvt", "engine-proton-16-vvt", "engine-proton-16t"],
+        "variant_ids": ["proton-saga-13-4at", "proton-persona-16-cvt", "proton-iriz-16-cvt", "proton-iriz-13-cvt", "proton-exora-16-cvt"],
+        "year_range": [2016, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T5", "TRANS_T6"],
+      "obd_signature": {
+        "description": "CVT judder/shudder during low-speed acceleration",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±100-200 during light acceleration at 20-50 kph", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "speed between 20 and 50 kph", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "Punch Powertrain CVT belt and pulley surface wear combined with degraded CVT fluid. Malaysian hot climate accelerates fluid degradation. CVT belt slips momentarily during ratio changes.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Punch CVT in your Proton may develop a shudder or judder feeling during light acceleration, typically after 80,000-120,000 km. This is often caused by degraded CVT fluid. A fluid change can significantly improve the situation.",
+      "recommended_action": "CVT fluid change (drain and fill × 3 cycles for full flush). If judder persists after fresh fluid, valve body or belt/pulley inspection needed.",
+      "repair_cost_myr": [300, 2500],
+      "sources": [
+        { "type": "forum", "url": "zerotohundred.com", "description": "Proton Saga/Persona CVT shudder reports" },
+        { "type": "workshop", "description": "Common after 80k km without fluid change" }
+      ]
+    },
+    {
+      "id": "KI-PRO-X50-DCT-SHUDDER",
+      "title": "Proton X50 7DCT Low-Speed Shudder (Known Characteristic)",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-geely-15-tgdi"],
+        "variant_ids": ["proton-x50-15t-7dct", "proton-x70-15t-7dct", "proton-s70-15t-7dct"],
+        "year_range": [2020, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2", "TRANS_T5"],
+      "obd_signature": {
+        "description": "Low-speed judder during 1-2 shift at 5-20 km/h in stop-go traffic",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "speed between 5 and 20 kph", "confidence": 0.8 },
+          { "pid": "engine_rpm", "condition": "rpm oscillation during gear engagement", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Wet dual-clutch transmissions have inherent clutch engagement character at low speed. The clutch plates must slip to modulate torque delivery from standstill — this creates a slight judder. Identical behavior to VW DSG, Ford Powershift, and other DCT designs.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "The slight judder you feel at low speed (5-20 km/h) in your Proton X50/X70/S70 is a known characteristic of dual-clutch transmissions. Unlike a conventional automatic with a torque converter, a DCT must slip its clutch plates to get moving — this creates a slight vibration. It's the same on all DCT vehicles worldwide.",
+      "recommended_action": "No action needed unless judder is severe or worsening. DCT fluid change at 60,000 km helps maintain smooth operation. If judder becomes harsh above 30 km/h, investigate clutch pack wear.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Geely/Proton TSB — DCT low-speed characteristics" },
+        { "type": "forum", "url": "paultan.org", "description": "X50 DCT discussions — consistent with all DCT vehicles" }
+      ]
+    },
+    {
+      "id": "KI-PRO-X50-COOLANT-TANK",
+      "title": "Proton X50 Coolant Expansion Tank Cracking",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-geely-15-tgdi"],
+        "variant_ids": ["proton-x50-15t-7dct"],
+        "year_range": [2020, 2023]
+      },
+      "category": "coolant_radiator",
+      "byki_systems_affected": ["coolant_radiator"],
+      "byki_rules_related": ["COOL_R1", "COOL_R4", "COOL_R5"],
+      "obd_signature": {
+        "description": "Coolant loss leads to low coolant level and eventual overheating",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp rising trend over time, exceeding 105°C", "confidence": 0.6 },
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp erratic readings (air in system)", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "Early production X50 coolant expansion tanks made from plastic that becomes brittle under sustained heat cycling. Hairline cracks develop near the cap sealing surface, causing slow coolant seepage.",
+      "severity": "serious",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Some early Proton X50 units have a known issue with the coolant expansion tank developing hairline cracks. This causes slow coolant loss which can lead to overheating if not caught. Proton has addressed this with updated parts.",
+      "recommended_action": "Inspect coolant expansion tank regularly for cracks or wet spots. Check coolant level monthly. If cracked, replace with updated part. Claim under warranty if applicable.",
+      "repair_cost_myr": [80, 300],
+      "sources": [
+        { "type": "forum", "url": "paultan.org", "description": "X50 coolant tank reports from early production units" },
+        { "type": "tsb", "reference": "Proton revised part number for expansion tank" }
+      ]
+    },
+    {
+      "id": "KI-PRO-X50-TURBO-CARBON",
+      "title": "Proton X50/X70/S70 1.5 TGDi Intake Valve Carbon Buildup",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-geely-15-tgdi"],
+        "variant_ids": ["proton-x50-15t-7dct", "proton-x70-15t-7dct", "proton-s70-15t-7dct"],
+        "year_range": [2020, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R2", "FUEL_R5"],
+      "obd_signature": {
+        "description": "GDI intake valve carbon causes misfires and rough idle over time",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 50 (increasing over mileage)", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft drift > 5% over 50k km", "confidence": 0.5 },
+          { "pid": "short_term_fuel_trim", "condition": "stft oscillation increases compared to baseline", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "All GDI (Gasoline Direct Injection) engines lack fuel wash over intake valves — port-injected engines naturally clean intake valves with fuel spray. GDI engines accumulate carbon from PCV gases on the back of intake valves. This is a universal GDI issue, not specific to Geely.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "All direct-injection (GDI/TGDi) engines — including your Proton's Geely 1.5 Turbo — build up carbon deposits on intake valves over time. This is a fundamental characteristic of the technology, not a defect. It may cause slight rough idle or reduced performance after 60,000+ km.",
+      "recommended_action": "Walnut blast or chemical intake valve cleaning every 60,000-80,000 km. Use quality RON 97 fuel occasionally. Consider catch can installation for PCV system.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "journal", "reference": "SAE 2014-01-1388 — GDI intake valve deposit mechanisms" },
+        { "type": "forum", "url": "paultan.org", "description": "GDI carbon buildup awareness in Malaysian market" }
+      ]
+    },
+    {
+      "id": "KI-PRO-X70-OIL-CONSUMPTION",
+      "title": "Proton X70 1.8 TGDi Oil Consumption at 60,000+ km",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-geely-18-tgdi"],
+        "variant_ids": ["proton-x70-18t-8at"],
+        "year_range": [2018, 2023]
+      },
+      "category": "engine_oil",
+      "byki_systems_affected": ["engine_oil"],
+      "byki_rules_related": ["OIL_R1", "OIL_R5"],
+      "obd_signature": {
+        "description": "Gradual oil consumption requiring top-up between services",
+        "indicators": [
+          { "pid": "long_term_fuel_trim", "condition": "ltft slightly positive (lean from oil consumption)", "confidence": 0.3 },
+          { "pid": "catalyst_temp", "condition": "catalyst temp slightly elevated from oil burning", "confidence": 0.3 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.3
+      },
+      "root_cause": "1.8 TGDi engine with turbo generates high cylinder pressures. Combined with GDI fuel wash on cylinder walls, piston ring sealing degrades over time. Oil consumption of 0.5-1.0L per 5,000 km reported after 60,000+ km.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Some Proton X70 1.8 Turbo engines may use more oil after 60,000 km — requiring a top-up between services. While frustrating, this is within the manufacturer's specification of up to 1L per 5,000 km. It's more common on turbocharged GDI engines.",
+      "recommended_action": "Check oil level monthly. Keep a 1L bottle of 0W-20 in the car. If consumption exceeds 1L per 3,000 km, investigate piston rings.",
+      "repair_cost_myr": [30, 5000],
+      "sources": [
+        { "type": "forum", "url": "paultan.org", "description": "X70 oil consumption discussions" },
+        { "type": "workshop", "description": "Common feedback from 60k+ km X70 units" }
+      ]
+    },
+    {
+      "id": "KI-PRO-EXORA-TURBO-WASTEGATE",
+      "title": "Proton Exora 1.6T Wastegate Actuator Wear",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-proton-16t"],
+        "variant_ids": ["proton-exora-16-cvt"],
+        "year_range": [2012, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Wastegate not closing fully — reduced boost, or not opening — overboost",
+        "indicators": [
+          { "pid": "intake_manifold_pressure", "condition": "MAP consistently lower than expected for throttle position (underboost)", "confidence": 0.6 },
+          { "pid": "engine_load", "condition": "load lower than expected for driving condition", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Wastegate actuator diaphragm and linkage wear from heat cycling over 80,000+ km. The actuator sits near the turbo and endures extreme temperature cycles.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The turbo wastegate in your Proton Exora may wear out after 80,000+ km, causing reduced boost pressure (feels like loss of power) or occasionally overboost. The wastegate controls how much exhaust drives the turbo.",
+      "recommended_action": "Wastegate actuator inspection and replacement. Consider upgraded actuator if available.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "workshop", "description": "Common Exora turbo service item" }
+      ]
+    },
+    {
+      "id": "KI-PRO-SAGA-ALTERNATOR",
+      "title": "Proton Saga Alternator Brush Wear at 80,000+ km",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-proton-13-vvt"],
+        "variant_ids": ["proton-saga-13-4at", "proton-saga-13-5mt"],
+        "year_range": [2016, 2025]
+      },
+      "category": "battery_electrical",
+      "byki_systems_affected": ["battery_electrical"],
+      "byki_rules_related": ["CHG_R1", "CHG_R2", "CHG_R3"],
+      "obd_signature": {
+        "description": "Alternator output drops as brushes wear",
+        "indicators": [
+          { "pid": "control_module_voltage", "condition": "voltage < 13.5 at idle with lights off (healthy alternator should produce 13.8-14.4)", "confidence": 0.7 },
+          { "pid": "control_module_voltage", "condition": "voltage drops below 13.0 when load applied (headlights + AC)", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Proton Saga alternator uses carbon brushes that wear down over 80,000+ km. As brushes shorten, contact with slip rings becomes intermittent, reducing charging output.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The alternator in your Proton Saga may need new brushes after 80,000+ km. You may notice dim headlights, slow cranking, or battery warning light. The brushes are a wear item — much cheaper to replace than the whole alternator.",
+      "recommended_action": "Check charging voltage. If below 13.5V at idle, replace alternator brushes (RM 50-100) or the full alternator if bearings are also worn.",
+      "repair_cost_myr": [50, 500],
+      "sources": [
+        { "type": "workshop", "description": "Common Saga service item after 80k km" }
+      ]
+    },
+    {
+      "id": "KI-PRO-GEELY-CAN-NOISE",
+      "title": "Proton Geely Platform CAN Bus Noise with Clone ELM327",
+      "applies_to": {
+        "brands": ["proton"],
+        "engine_profiles": ["engine-geely-15-tgdi", "engine-geely-18-tgdi"],
+        "variant_ids": ["proton-x50-15t-7dct", "proton-x70-15t-7dct", "proton-x70-18t-8at", "proton-s70-15t-7dct"],
+        "year_range": [2018, 2030]
+      },
+      "category": "sensors_wiring",
+      "byki_systems_affected": ["sensors_wiring"],
+      "byki_rules_related": ["SENS_R1"],
+      "obd_signature": {
+        "description": "Intermittent communication errors or garbled PID responses when using cheap clone ELM327 adapters",
+        "indicators": [
+          { "pid": "any", "condition": "frequent 'NO DATA' or 'UNABLE TO CONNECT' responses", "confidence": 0.7 },
+          { "pid": "any", "condition": "PID values that are clearly wrong (e.g., coolant temp 255°C)", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Geely platform CAN bus implementation has tighter timing requirements than typical Toyota/Honda. Cheap clone ELM327 v2.1 adapters with slow microcontrollers may fail to keep up with CAN message timing, causing garbled or missing data.",
+      "severity": "minor",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "If you're getting weird readings or connection errors on your Proton X50/X70/S70, the issue may be your OBD adapter — not your car. Geely-platform vehicles need a slightly better quality adapter than some other cars.",
+      "recommended_action": "Use a genuine ELM327 v1.5 adapter or a known-good clone. Avoid the cheapest RM 15 adapters. BYKI-recommended adapters are verified to work with Geely platform.",
+      "repair_cost_myr": [30, 80],
+      "sources": [
+        { "type": "workshop", "description": "Adapter compatibility testing on Geely platform" },
+        { "type": "forum", "url": "lowyat.net", "description": "X50 OBD adapter compatibility discussions" }
+      ]
+    },
+    {
+      "id": "KI-TOY-VIOS-CVT-JUDDER",
+      "title": "Toyota Vios K-CVT Judder at 60,000-100,000 km",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-2nr-fe", "engine-2nr-ve"],
+        "variant_ids": ["toyota-vios-15-cvt", "toyota-yaris-15-cvt"],
+        "year_range": [2013, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T5"],
+      "obd_signature": {
+        "description": "CVT judder during light acceleration at 30-60 kph",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±80-150 during light throttle at 30-60 kph", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "speed between 30 and 60 kph", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "K-CVT belt and pulley surface micro-wear combined with CVT fluid degradation. Fluid change interval is critical — many owners exceed the 40,000 km interval.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Toyota Vios CVT may develop a shudder during light acceleration at city speeds. This is commonly caused by old CVT fluid. Regular fluid changes can prevent and often fix this issue.",
+      "recommended_action": "CVT fluid change with Toyota CVT Fluid FE. Drain-fill 3 times for complete flush. Maintain 40,000 km fluid change interval strictly.",
+      "repair_cost_myr": [200, 500],
+      "sources": [
+        { "type": "forum", "url": "toyotanation.com", "description": "Vios CVT judder reports" },
+        { "type": "workshop", "description": "Common on Vios units with overdue CVT fluid" }
+      ]
+    },
+    {
+      "id": "KI-TOY-2NR-FE-INJECTOR",
+      "title": "Toyota 2NR-FE Injector Coking at 100,000+ km",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-2nr-fe"],
+        "variant_ids": ["toyota-vios-15-cvt", "toyota-vios-15-4at"],
+        "year_range": [2013, 2023]
+      },
+      "category": "fuel_system",
+      "byki_systems_affected": ["fuel_system"],
+      "byki_rules_related": ["FUEL_R2", "FUEL_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "Injector deposits cause uneven fuel delivery",
+        "indicators": [
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 6% at idle", "confidence": 0.5 },
+          { "pid": "short_term_fuel_trim", "condition": "stft oscillation > 8%", "confidence": 0.5 },
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 40", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Port fuel injector tips accumulate carbon deposits from Malaysian RON 95 fuel at high mileage. Deposits restrict spray pattern, causing uneven cylinder fueling.",
+      "severity": "minor",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "After 100,000+ km, your Toyota Vios's fuel injectors may develop carbon deposits that affect spray pattern. This can cause slight rough idle or minor hesitation. Using a quality fuel system cleaner or injector cleaning service resolves this.",
+      "recommended_action": "Fuel system cleaner additive every 20,000 km. Professional ultrasonic injector cleaning at 100,000 km. Replacement rarely needed.",
+      "repair_cost_myr": [30, 400],
+      "sources": [
+        { "type": "workshop", "description": "Common finding during 100k km service" }
+      ]
+    },
+    {
+      "id": "KI-TOY-1NZ-FE-OIL-CONSUMPTION",
+      "title": "Toyota 1NZ-FE Oil Consumption at 150,000+ km (Piston Ring Issue)",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-1nz-fe"],
+        "variant_ids": ["toyota-vios-15-4at"],
+        "year_range": [2007, 2018]
+      },
+      "category": "engine_oil",
+      "byki_systems_affected": ["engine_oil"],
+      "byki_rules_related": ["OIL_R1", "OIL_R5", "OIL_R8"],
+      "obd_signature": {
+        "description": "Oil consumption from piston ring wear",
+        "indicators": [
+          { "pid": "long_term_fuel_trim", "condition": "ltft positive drift over time", "confidence": 0.3 },
+          { "pid": "catalyst_temp", "condition": "elevated catalyst temp from oil burning", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.35
+      },
+      "root_cause": "1NZ-FE piston rings (especially oil control rings) wear at high mileage. Early production 1NZ-FE had a known piston ring design issue that Toyota subsequently revised. Oil consumption of 1L per 3,000-5,000 km at 150,000+ km.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Older Toyota Vios with the 1NZ-FE engine may consume oil after 150,000+ km due to piston ring wear. This was a known issue that Toyota improved in later production. Check your oil level regularly and top up as needed.",
+      "recommended_action": "Check oil level every fuel fill. Use correct 0W-20 or 5W-30 grade. If consumption exceeds 1L per 2,000 km, piston ring replacement may be worthwhile.",
+      "repair_cost_myr": [30, 3000],
+      "sources": [
+        { "type": "tsb", "reference": "Toyota TSB EG-0131T (piston ring revision)" },
+        { "type": "forum", "url": "toyotanation.com", "description": "1NZ-FE oil consumption thread" }
+      ]
+    },
+    {
+      "id": "KI-TOY-1GD-DPF-REGEN",
+      "title": "Toyota 1GD-FTV DPF Active Regeneration Cycle (Normal Behavior)",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-1gd-ftv"],
+        "variant_ids": ["toyota-hilux-28d-6at", "toyota-fortuner-28d-6at"],
+        "year_range": [2015, 2030]
+      },
+      "category": "exhaust_catalyst",
+      "byki_systems_affected": ["exhaust_catalyst", "engine_oil"],
+      "byki_rules_related": ["CAT_R1", "CAT_R3", "OIL_R5"],
+      "obd_signature": {
+        "description": "Active DPF regeneration causes temporary changes in multiple PIDs",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm increases 100-200 RPM (active regen)", "confidence": 0.8 },
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp slightly elevated during regen", "confidence": 0.6 },
+          { "pid": "engine_load", "condition": "load increases 10-20% at idle (post-injection for DPF burn)", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "DPF (Diesel Particulate Filter) active regeneration injects extra fuel post-combustion to heat the DPF above 600°C and burn off accumulated soot. This is a NORMAL maintenance cycle, not a fault. Occurs every 300-800 km depending on driving pattern.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "Your Toyota diesel periodically enters a DPF cleaning cycle where the engine runs slightly differently — higher idle RPM, maybe a slight burning smell, and the engine may feel like it's working harder at idle. This is completely normal and lasts 15-30 minutes. Do NOT turn off the engine during this process.",
+      "recommended_action": "Allow DPF regeneration to complete — do not stop the engine during regen. Drive for at least 20 minutes on the highway periodically to allow passive regen. Frequent short trips increase active regen frequency.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Toyota diesel DPF system operation manual" }
+      ]
+    },
+    {
+      "id": "KI-TOY-1GD-INJECTOR",
+      "title": "Toyota 1GD-FTV Diesel Injector Carbonization",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-1gd-ftv"],
+        "variant_ids": ["toyota-hilux-28d-6at", "toyota-fortuner-28d-6at"],
+        "year_range": [2015, 2030]
+      },
+      "category": "fuel_system",
+      "byki_systems_affected": ["fuel_system"],
+      "byki_rules_related": ["FUEL_R2", "FUEL_R5"],
+      "obd_signature": {
+        "description": "Diesel injector deposits affect fuel delivery precision",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 40 (diesel rough idle)", "confidence": 0.6 },
+          { "pid": "engine_load", "condition": "load fluctuation at idle > 5%", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Piezo diesel injectors accumulate internal carbon deposits over 100,000+ km, especially with lower-quality Malaysian diesel fuel. Deposits affect injector opening precision and spray pattern.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Diesel injectors in your Toyota Hilux/Fortuner may develop carbon deposits over time, causing rough idle or slight power loss. Regular diesel injector cleaning helps prevent this.",
+      "recommended_action": "Diesel fuel additive every 10,000 km. Professional injector cleaning at 100,000 km. Replace only if cleaning fails.",
+      "repair_cost_myr": [30, 4000],
+      "sources": [
+        { "type": "workshop", "description": "Common diesel service item" }
+      ]
+    },
+    {
+      "id": "KI-TOY-CAMRY-COLD-START",
+      "title": "Toyota Camry 2AR-FE Cold Start Knock on RON 92/95",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-2ar-fe"],
+        "variant_ids": ["toyota-camry-25-8at"],
+        "year_range": [2012, 2023]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Piston slap noise for 2-5 seconds at cold start",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp < 35 (cold start)", "confidence": 0.8 },
+          { "pid": "engine_rpm", "condition": "rpm slightly unstable for first 3-5 seconds", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "2AR-FE pistons have thermal expansion designed for operating temperature. When cold, slightly larger piston-to-cylinder wall clearance causes brief piston slap. More noticeable with RON 92/95 fuel than RON 97.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A brief knocking or tapping sound for 2-5 seconds when you cold-start your Camry is likely piston slap — the pistons are slightly loose when cold and tighten up as the engine warms. This is a known characteristic and not harmful.",
+      "recommended_action": "No action needed. Using RON 97 fuel may reduce cold-start knock. Ensure correct oil grade (0W-20) for fastest lubrication at startup.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "forum", "url": "toyotanation.com", "description": "2AR-FE cold start knock discussions" }
+      ]
+    },
+    {
+      "id": "KI-TOY-HILUX-EGR-CARBON",
+      "title": "Toyota Hilux/Fortuner 1GD-FTV EGR Valve Carbon Buildup",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-1gd-ftv"],
+        "variant_ids": ["toyota-hilux-28d-6at", "toyota-fortuner-28d-6at"],
+        "year_range": [2015, 2030]
+      },
+      "category": "exhaust_catalyst",
+      "byki_systems_affected": ["exhaust_catalyst", "engine_spark"],
+      "byki_rules_related": ["CAT_R1", "COMB_R1"],
+      "obd_signature": {
+        "description": "EGR valve carbon restricts flow, affecting diesel combustion",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rough running", "confidence": 0.5 },
+          { "pid": "engine_load", "condition": "load at idle higher than normal (EGR stuck open)", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "EGR (Exhaust Gas Recirculation) valve accumulates heavy carbon/soot deposits from diesel exhaust. Malaysian driving patterns (frequent city driving, stop-go) accelerate carbon accumulation. EGR may stick open or closed.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The EGR valve in your diesel Toyota recirculates exhaust gas to reduce emissions but accumulates heavy carbon deposits over time. This can cause rough idle, power loss, or increased black smoke. Regular EGR cleaning helps.",
+      "recommended_action": "EGR valve cleaning every 60,000 km. If severely coked, replace. Highway driving helps keep EGR cleaner (higher exhaust temperatures burn off some deposits).",
+      "repair_cost_myr": [200, 1500],
+      "sources": [
+        { "type": "workshop", "description": "Common diesel maintenance item" },
+        { "type": "forum", "url": "hiluxforum.com", "description": "1GD-FTV EGR cleaning discussions" }
+      ]
+    },
+    {
+      "id": "KI-TOY-AISIN-U340E-SHIFT",
+      "title": "Toyota Vios Aisin U340E Harsh 1-2 Shift When Cold",
+      "applies_to": {
+        "brands": ["toyota"],
+        "engine_profiles": ["engine-2nr-fe", "engine-1nz-fe"],
+        "variant_ids": ["toyota-vios-15-4at"],
+        "year_range": [2007, 2020]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2"],
+      "obd_signature": {
+        "description": "Firm 1-2 shift for first 2-3 minutes of driving when cold",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp < 50", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "during 1-2 upshift at 15-25 kph", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "U340E ATF is more viscous when cold, causing firmer shift events. The 4AT accumulator pistons respond differently to cold fluid. As ATF warms up, shifts smooth out. Degraded ATF exacerbates cold shift harshness.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A firmer-than-normal 1-2 shift in your Toyota Vios 4AT when you first start driving is typical — the transmission fluid is thicker when cold. The shifts should smooth out within 2-3 minutes of driving.",
+      "recommended_action": "No action needed if shifts smooth out when warm. Regular ATF changes (40,000 km) prevent worsening. If harsh shifts persist when warm, investigate solenoids.",
+      "repair_cost_myr": [0, 150],
+      "sources": [
+        { "type": "oem", "description": "Normal 4AT cold operation — all 4ATs exhibit this" }
+      ]
+    },
+    {
+      "id": "KI-HON-L15B-OIL-DILUTION",
+      "title": "Honda 1.5T Oil Dilution (Fuel in Oil)",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-l15b-turbo"],
+        "variant_ids": ["honda-civic-15t-cvt", "honda-crv-15t-cvt"],
+        "year_range": [2016, 2023]
+      },
+      "category": "engine_oil",
+      "byki_systems_affected": ["engine_oil", "fuel_system"],
+      "byki_rules_related": ["OIL_R1", "OIL_R5", "OIL_R8", "FUEL_R2"],
+      "obd_signature": {
+        "description": "GDI fuel dilution of engine oil",
+        "indicators": [
+          { "pid": "oil_temp", "condition": "oil_temp consistently < coolant_temp - 5 at operating temp", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 5.0 at idle (rich compensation)", "confidence": 0.4 },
+          { "pid": "short_term_fuel_trim", "condition": "stft < -3.0 at idle", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "GDI fuel wash past piston rings during cold-start enrichment and short trips. Fuel accumulates in oil sump, raising oil level and thinning viscosity. Malaysian short-trip city driving exacerbates this.",
+      "severity": "serious",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Some Honda 1.5 Turbo engines can accumulate fuel in the engine oil, especially with frequent short trips in hot climates. The oil level rises and smells of fuel. Honda issued a software update and extended warranty for affected models.",
+      "recommended_action": "Check oil level monthly — if ABOVE the full mark, get an oil change immediately. Avoid frequent short trips. Ensure Honda ECU update SB-18-097 has been applied.",
+      "repair_cost_myr": [0, 150],
+      "sources": [
+        { "type": "recall", "reference": "Honda SB-18-097 (ECU calibration update)" },
+        { "type": "nhtsa", "reference": "NHTSA Campaign 18V-845" },
+        { "type": "journal", "reference": "SAE 2019-01-0299 — GDI fuel dilution mechanisms" }
+      ]
+    },
+    {
+      "id": "KI-HON-L15B-TURBO-CARBON",
+      "title": "Honda 1.5T Intake Valve Carbon Buildup (GDI)",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-l15b-turbo"],
+        "variant_ids": ["honda-civic-15t-cvt", "honda-crv-15t-cvt"],
+        "year_range": [2016, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "GDI intake valve carbon deposits affect airflow and combustion",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev gradually increasing over mileage", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft positive drift over 50k km", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.45
+      },
+      "root_cause": "Same as all GDI engines — no fuel wash over intake valves. Honda L15B7 turbo compounds this with oil blow-by from turbo shaft seal, adding oil mist to PCV gases that bake onto hot intake valves.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Honda 1.5 Turbo uses direct injection, which means carbon gradually builds up on the intake valves. This is common to all GDI engines. After 60,000+ km, you may notice slightly rough idle or reduced power.",
+      "recommended_action": "Walnut blast or chemical intake valve cleaning every 60,000-80,000 km. Consider PCV catch can installation.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "forum", "url": "civicx.com", "description": "L15B7 carbon buildup discussions" },
+        { "type": "journal", "reference": "SAE 2014-01-1388 — GDI valve deposits" }
+      ]
+    },
+    {
+      "id": "KI-HON-CVT-JUDDER",
+      "title": "Honda Earth Dreams CVT Judder at 60,000-100,000 km",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-l15z", "engine-honda-r18z", "engine-honda-l15b-turbo"],
+        "variant_ids": ["honda-city-15-cvt", "honda-civic-15t-cvt", "honda-hrv-18-cvt", "honda-crv-15t-cvt"],
+        "year_range": [2014, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T5"],
+      "obd_signature": {
+        "description": "CVT judder during low-speed acceleration",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±80-150 at 20-50 kph under light throttle", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "speed between 20 and 50 kph", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "Honda Earth Dreams CVT uses a start clutch instead of torque converter on some models. Start clutch wear and CVT fluid degradation cause judder during light acceleration. Honda addressed this with fluid updates.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Honda CVTs may develop a shudder feeling during light acceleration at city speeds. This is often resolved by a CVT fluid change using Honda HCF-2 — and ONLY HCF-2. Using the wrong fluid will make it worse.",
+      "recommended_action": "CVT fluid change with Honda HCF-2 ONLY. 3× drain-fill for complete flush. Maintain strict 40,000 km interval. Never use non-Honda CVT fluid.",
+      "repair_cost_myr": [300, 600],
+      "sources": [
+        { "type": "tsb", "reference": "Honda TSB 16-068 (CVT judder fix via fluid change)" },
+        { "type": "forum", "url": "honda-tech.com", "description": "CVT judder resolution discussions" }
+      ]
+    },
+    {
+      "id": "KI-HON-CITY-AC-IDLE",
+      "title": "Honda City 1.5 AC Compressor Idle Drop",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-l15z"],
+        "variant_ids": ["honda-city-15-cvt"],
+        "year_range": [2014, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R7"],
+      "obd_signature": {
+        "description": "RPM dip when AC compressor engages at idle",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm drops 100-150 RPM when AC cycles on, recovers in 1-2 seconds", "confidence": 0.8 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "1.5L NA engine in the City is tuned for fuel economy — idle RPM is set low (~680 RPM). AC compressor engagement represents significant parasitic load on the small engine. ECU compensates but there's a brief dip.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A slight RPM dip when the AC kicks in at idle is normal for the Honda City's efficient 1.5L engine. The engine quickly compensates. In Malaysian heat where AC is always on, you may notice this frequently.",
+      "recommended_action": "No action needed. If RPM drops below 500 or engine stalls with AC on, check ISC system and AC compressor clutch.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Normal behavior for efficiency-tuned 1.5L" }
+      ]
+    },
+    {
+      "id": "KI-HON-L15B-SPARK-PLUG",
+      "title": "Honda 1.5T Spark Plug Fouling from Oil Dilution",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-l15b-turbo"],
+        "variant_ids": ["honda-civic-15t-cvt", "honda-crv-15t-cvt"],
+        "year_range": [2016, 2023]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R5"],
+      "obd_signature": {
+        "description": "Spark plug fouling from fuel-diluted oil and GDI conditions",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "misfire pattern (rpm instability)", "confidence": 0.6 },
+          { "pid": "short_term_fuel_trim", "condition": "stft erratic swings", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Related to oil dilution issue (KI-HON-L15B-OIL-DILUTION). Fuel-contaminated oil can foul spark plugs prematurely. GDI combustion chamber conditions also contribute to plug deposits. Combined effect shortens spark plug life from 40,000 km to potentially 20,000-30,000 km.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Honda 1.5 Turbo spark plugs may need replacement sooner than the normal 40,000 km interval, especially if your car has the oil dilution issue. If you notice rough idle or misfire, check spark plugs first.",
+      "recommended_action": "Inspect spark plugs at 20,000 km if oil dilution is present. Replace with NGK SILKAR7B11 or equivalent iridium plugs. Address oil dilution root cause.",
+      "repair_cost_myr": [80, 200],
+      "sources": [
+        { "type": "forum", "url": "civicx.com", "description": "Spark plug fouling related to oil dilution" }
+      ]
+    },
+    {
+      "id": "KI-HON-R18Z-VTEC-NOISE",
+      "title": "Honda HR-V R18Z i-VTEC Engagement Noise (Normal Behavior)",
+      "applies_to": {
+        "brands": ["honda"],
+        "engine_profiles": ["engine-honda-r18z"],
+        "variant_ids": ["honda-hrv-18-cvt"],
+        "year_range": [2015, 2023]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1"],
+      "obd_signature": {
+        "description": "Audible mechanical click/thump when VTEC engages around 3500 RPM",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm crosses ~3500 RPM threshold", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load > 50%", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "i-VTEC system switches cam profiles at approximately 3500 RPM using hydraulic pin locking. The mechanical switching produces an audible click. This is NORMAL — it's the VTEC solenoid engaging the high-cam profile.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "The click or mechanical sound you hear when accelerating past ~3500 RPM in your Honda HR-V is the VTEC system switching to the performance cam profile. This is exactly how it's designed to work — it's the famous 'VTEC kicked in, yo!' moment.",
+      "recommended_action": "No action needed. This is a Honda design feature. If the engagement becomes harsh or accompanied by engine roughness, check VTEC solenoid and oil pressure.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Honda i-VTEC system operation" }
+      ]
+    },
+    {
+      "id": "KI-NIS-JATCO-CVT7-JUDDER",
+      "title": "Nissan Almera Jatco CVT7 Belt Judder",
+      "applies_to": {
+        "brands": ["nissan"],
+        "engine_profiles": ["engine-nissan-hr10det"],
+        "variant_ids": ["nissan-almera-10t-cvt"],
+        "year_range": [2020, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T5"],
+      "obd_signature": {
+        "description": "CVT belt judder during low-speed acceleration",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm oscillation ±100-200 at low speed acceleration", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "speed between 15 and 40 kph", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "Jatco CVT7 uses a sub-planetary gear for launch instead of a torque converter. The launch clutch is more sensitive to fluid condition. Degraded NS-3 fluid causes judder.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Jatco CVT in your Nissan Almera may develop judder at low speeds, especially during light acceleration. This is typically caused by CVT fluid degradation. A fluid change with Nissan NS-3 usually resolves it.",
+      "recommended_action": "CVT fluid change with Nissan CVT NS-3 ONLY. Never use NS-2 or generic CVT fluid. 3× drain-fill. Maintain 40,000 km interval.",
+      "repair_cost_myr": [300, 600],
+      "sources": [
+        { "type": "forum", "url": "nissanclub.com", "description": "Jatco CVT7 judder reports" }
+      ]
+    },
+    {
+      "id": "KI-NIS-JATCO-CVT8-WHINE",
+      "title": "Nissan X-Trail/Serena Jatco CVT8 High-Pitched Whine",
+      "applies_to": {
+        "brands": ["nissan"],
+        "engine_profiles": ["engine-nissan-qr25de", "engine-nissan-mr20dd"],
+        "variant_ids": ["nissan-xtrail-25-cvt", "nissan-serena-20-cvt"],
+        "year_range": [2014, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1"],
+      "obd_signature": {
+        "description": "CVT produces audible whine at certain speeds — inherent to belt design",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "speed between 40 and 80 kph where whine is most audible", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Jatco CVT8 push-belt generates audible metallic whine at certain pulley ratios. This is inherent to push-belt CVT design — the belt elements vibrate against the pulleys. More noticeable in quieter cabin.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A high-pitched whine from the transmission area at certain speeds is a normal characteristic of your Nissan's CVT belt drive. All push-belt CVTs produce some belt noise. It's not a sign of failure.",
+      "recommended_action": "No action needed. If whine suddenly becomes louder or changes character, have it inspected.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Inherent CVT belt noise characteristics" }
+      ]
+    },
+    {
+      "id": "KI-NIS-ALMERA-TURBO-LAG",
+      "title": "Nissan Almera HR10DET Turbo Lag (Normal Behavior)",
+      "applies_to": {
+        "brands": ["nissan"],
+        "engine_profiles": ["engine-nissan-hr10det"],
+        "variant_ids": ["nissan-almera-10t-cvt"],
+        "year_range": [2020, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Small 1.0T has noticeable turbo spool time from low RPM",
+        "indicators": [
+          { "pid": "intake_manifold_pressure", "condition": "MAP stays below barometric for 0.5-1.5s after throttle", "confidence": 0.7 },
+          { "pid": "engine_rpm", "condition": "rpm rises before significant speed change", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "1.0L 3-cylinder turbo engine has limited exhaust energy at low RPM to spool the turbo. Combined with CVT ratio change, there's a delay between throttle input and acceleration. Normal for this class of powertrain.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "The slight delay when you press the accelerator in your Nissan Almera is normal turbo lag for a 1.0L turbo engine. Once the turbo spools up (~1500-2000 RPM), you'll feel the power arrive. This is not a fault.",
+      "recommended_action": "No action needed. Normal small turbo behavior.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Inherent to small-displacement turbo" }
+      ]
+    },
+    {
+      "id": "KI-NIS-SERENA-MR20DD-CARBON",
+      "title": "Nissan Serena MR20DD GDI Carbon Buildup",
+      "applies_to": {
+        "brands": ["nissan"],
+        "engine_profiles": ["engine-nissan-mr20dd"],
+        "variant_ids": ["nissan-serena-20-cvt"],
+        "year_range": [2014, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "GDI carbon deposits on intake valves",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev increasing over mileage", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft positive drift", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.45
+      },
+      "root_cause": "MR20DD is a GDI engine — same universal intake valve carbon issue as all direct injection engines. No fuel wash on valves = carbon accumulation.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Nissan Serena's MR20DD engine uses direct injection, which means carbon gradually builds on intake valves. This is common to all GDI engines after 60,000+ km.",
+      "recommended_action": "Walnut blast or chemical intake cleaning every 60,000-80,000 km.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "journal", "reference": "SAE 2014-01-1388 — GDI valve deposits" }
+      ]
+    },
+    {
+      "id": "KI-NIS-XTRAIL-CVT8-OVERHEAT",
+      "title": "Nissan X-Trail CVT8 Overheating During Hill Climbing",
+      "applies_to": {
+        "brands": ["nissan"],
+        "engine_profiles": ["engine-nissan-qr25de"],
+        "variant_ids": ["nissan-xtrail-25-cvt"],
+        "year_range": [2014, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T6", "TRANS_T7"],
+      "obd_signature": {
+        "description": "CVT fluid temperature rises sharply during sustained hill climbing",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp > 100 during uphill", "confidence": 0.5 },
+          { "pid": "engine_load", "condition": "sustained load > 80%", "confidence": 0.6 },
+          { "pid": "vehicle_speed", "condition": "low speed uphill (20-40 kph)", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Jatco CVT8 in the heavier X-Trail generates significant heat during sustained high-load, low-speed operation (hill climbing, Cameron Highlands type roads). CVT fluid cooler is marginal for this duty cycle.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Nissan X-Trail's CVT may run hot during sustained hill climbing (like going up to Cameron Highlands). The CVT enters protection mode and limits performance if it gets too hot. Stop for 10 minutes if the car loses power on a long uphill.",
+      "recommended_action": "Use L or manual mode on long uphills to keep RPM higher (better cooling). Stop and let cool if CVT protection activates. Change CVT fluid more frequently (30,000 km) if frequent hill driving.",
+      "repair_cost_myr": [0, 300],
+      "sources": [
+        { "type": "forum", "url": "nissanclub.com", "description": "X-Trail CVT heat issues in hill driving" }
+      ]
+    },
+    {
+      "id": "KI-HYU-16GDI-CARBON",
+      "title": "Hyundai Elantra 1.6 GDi Intake Valve Carbon Buildup",
+      "applies_to": {
+        "brands": ["hyundai"],
+        "engine_profiles": ["engine-hyundai-16-gdi"],
+        "variant_ids": ["hyundai-elantra-16-6at"],
+        "year_range": [2016, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "GDI intake valve carbon deposits",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 50", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 5% positive drift", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Hyundai Gamma 1.6 GDi is a direct injection engine — universal GDI carbon issue. Hyundai GDi engines have been documented as particularly susceptible due to higher EGR rates in some markets.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Hyundai's 1.6 GDi engine will accumulate carbon on intake valves over time. This is common to all direct injection engines. After 50,000-80,000 km, you may notice slightly rough idle or reduced throttle response.",
+      "recommended_action": "Walnut blast or chemical intake cleaning every 50,000-60,000 km. Hyundai GDi engines may benefit from earlier cleaning than other brands.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "forum", "url": "hyundai-forums.com", "description": "1.6 GDi carbon buildup reports" },
+        { "type": "journal", "reference": "SAE 2014-01-1388" }
+      ]
+    },
+    {
+      "id": "KI-KIA-16GDI-CARBON",
+      "title": "Kia Cerato 1.6 GDi Intake Valve Carbon Buildup",
+      "applies_to": {
+        "brands": ["kia"],
+        "engine_profiles": ["engine-hyundai-16-gdi"],
+        "variant_ids": ["kia-cerato-16-6at"],
+        "year_range": [2016, 2025]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "Same GDI carbon issue as Hyundai — shared platform",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 50", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft > 5% positive drift", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Same Gamma 1.6 GDi platform as Hyundai Elantra. Identical carbon buildup characteristics.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Your Kia Cerato uses the same 1.6 GDi engine as the Hyundai Elantra. Like all direct injection engines, it will accumulate carbon on intake valves over time.",
+      "recommended_action": "Walnut blast or chemical intake cleaning every 50,000-60,000 km.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "forum", "url": "kia-forums.com", "description": "Cerato GDi carbon reports" }
+      ]
+    },
+    {
+      "id": "KI-MAZ-SKY-G-CARBON",
+      "title": "Mazda SkyActiv-G 2.0 GDI Carbon Buildup",
+      "applies_to": {
+        "brands": ["mazda"],
+        "engine_profiles": ["engine-mazda-skyactiv-g-20"],
+        "variant_ids": ["mazda-3-20-6at", "mazda-cx5-20-6at"],
+        "year_range": [2014, 2030]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark", "fuel_system"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3", "FUEL_R5"],
+      "obd_signature": {
+        "description": "GDI intake valve carbon deposits on high-compression SkyActiv engine",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 40", "confidence": 0.5 },
+          { "pid": "long_term_fuel_trim", "condition": "ltft positive drift > 4%", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "SkyActiv-G is a high-compression (13:1) GDI engine. Universal GDI carbon issue. Mazda's high compression may actually help burn off some deposits, but carbon still accumulates over time.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Mazda SkyActiv-G engines use direct injection and will accumulate carbon on intake valves over time. Mazda's high compression ratio may slow the buildup compared to some other GDI engines, but maintenance cleaning is still recommended.",
+      "recommended_action": "Walnut blast or chemical intake cleaning every 60,000-80,000 km. Use quality RON 97 fuel periodically.",
+      "repair_cost_myr": [300, 800],
+      "sources": [
+        { "type": "forum", "url": "mazdaforum.com", "description": "SkyActiv-G carbon discussions" }
+      ]
+    },
+    {
+      "id": "KI-MAZ-SKY-DRIVE-SHUDDER",
+      "title": "Mazda SkyActiv-Drive TC Shudder at Low Speed",
+      "applies_to": {
+        "brands": ["mazda"],
+        "engine_profiles": ["engine-mazda-skyactiv-g-20"],
+        "variant_ids": ["mazda-3-20-6at", "mazda-cx5-20-6at"],
+        "year_range": [2014, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T5"],
+      "obd_signature": {
+        "description": "Slight shudder from aggressive low-speed TC lockup",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "speed between 10 and 30 kph", "confidence": 0.7 },
+          { "pid": "engine_rpm", "condition": "very slight rpm oscillation at low speed cruise", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.65
+      },
+      "root_cause": "SkyActiv-Drive 6AT uses extremely aggressive torque converter lockup — engaging as low as 10 km/h for fuel economy. This can cause a very slight vibration at low speed as the TC lockup clutch operates with minimal slip.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "A very slight vibration at low speed (10-30 km/h) in your Mazda is the torque converter locking up early for fuel economy. SkyActiv-Drive uses the most aggressive lockup strategy of any conventional automatic. It's by design.",
+      "recommended_action": "No action needed. Change ATF FZ at the recommended interval (80,000 km). If shudder worsens, ATF change may help.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Mazda SkyActiv-Drive early lockup design philosophy" }
+      ]
+    },
+    {
+      "id": "KI-MIT-4N15-DPF-REGEN",
+      "title": "Mitsubishi Triton 4N15 DPF Regeneration Cycle (Normal Behavior)",
+      "applies_to": {
+        "brands": ["mitsubishi"],
+        "engine_profiles": ["engine-mitsubishi-4n15"],
+        "variant_ids": ["mitsubishi-triton-24d-5at"],
+        "year_range": [2015, 2030]
+      },
+      "category": "exhaust_catalyst",
+      "byki_systems_affected": ["exhaust_catalyst", "engine_oil"],
+      "byki_rules_related": ["CAT_R1", "CAT_R3", "OIL_R5"],
+      "obd_signature": {
+        "description": "Active DPF regen raises idle RPM and engine temp",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm 100-200 above normal (active regen)", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load increase 10-20% at idle", "confidence": 0.7 },
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp slightly elevated", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "DPF active regeneration — same mechanism as Toyota 1GD-FTV. Post-injection raises exhaust temp to burn accumulated soot. Normal diesel maintenance cycle.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "Your Mitsubishi Triton diesel periodically cleans its DPF (Diesel Particulate Filter). During this cycle, the engine idle is higher, you may notice a slight burning smell, and fuel consumption temporarily increases. This is normal and lasts 15-30 minutes.",
+      "recommended_action": "Allow regen to complete. Drive at highway speed periodically. Do not repeatedly interrupt regen cycles by turning off the engine.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Mitsubishi diesel DPF operation" }
+      ]
+    },
+    {
+      "id": "KI-MIT-XPANDER-4AT",
+      "title": "Mitsubishi Xpander 4AT Shift Quality Concern",
+      "applies_to": {
+        "brands": ["mitsubishi"],
+        "engine_profiles": ["engine-mitsubishi-4a91"],
+        "variant_ids": ["mitsubishi-xpander-15-4at"],
+        "year_range": [2017, 2025]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2"],
+      "obd_signature": {
+        "description": "4AT shift quality degrades at high mileage",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "noticeable shift bumps during 2-3 and 3-4 upshifts", "confidence": 0.6 },
+          { "pid": "engine_rpm", "condition": "rpm flare between shifts > 300 RPM", "confidence": 0.7 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.6
+      },
+      "root_cause": "INVECS-III 4AT in the Xpander is an older design paired with a relatively modern engine. The 4-speed has wide ratio gaps that produce noticeable shifts, especially under load when carrying passengers. ATF degradation makes it worse.",
+      "severity": "minor",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Xpander's 4-speed automatic may feel noticeably 'clunky' when shifting, especially with passengers. This is partly because 4-speed transmissions have larger gaps between gears than modern 6-8 speed units. Regular ATF changes help maintain shift smoothness.",
+      "recommended_action": "ATF change every 40,000 km with Mitsubishi DiaQueen ATF J3. If shifts are severely harsh, investigate solenoids.",
+      "repair_cost_myr": [150, 1500],
+      "sources": [
+        { "type": "forum", "url": "xpanderforum.com", "description": "Xpander shift quality discussions" }
+      ]
+    },
+    {
+      "id": "KI-FORD-DURATORQ-DPF",
+      "title": "Ford Ranger Duratorq 2.2D DPF Regeneration Behavior (Normal)",
+      "applies_to": {
+        "brands": ["ford"],
+        "engine_profiles": ["engine-ford-duratorq-22d"],
+        "variant_ids": ["ford-ranger-22d-6at"],
+        "year_range": [2012, 2025]
+      },
+      "category": "exhaust_catalyst",
+      "byki_systems_affected": ["exhaust_catalyst", "engine_oil"],
+      "byki_rules_related": ["CAT_R1", "CAT_R3", "OIL_R5"],
+      "obd_signature": {
+        "description": "DPF active regen — same pattern as other diesel DPF systems",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm elevated 100-200 RPM", "confidence": 0.8 },
+          { "pid": "engine_load", "condition": "load elevated at idle", "confidence": 0.7 },
+          { "pid": "engine_coolant_temp", "condition": "coolant_temp slightly above normal", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.7
+      },
+      "root_cause": "Standard DPF active regeneration cycle. Ford Duratorq may regen more frequently than Toyota/Mitsubishi diesels due to DPF size and calibration differences.",
+      "severity": "informational",
+      "safety_relevant": false,
+      "is_false_positive_suppression": true,
+      "consumer_explanation": "Your Ford Ranger diesel has a DPF filter that periodically self-cleans. During this cycle, the engine runs differently. Allow it to complete — do not turn off the engine. Ford Rangers may do this slightly more often than some other diesel trucks.",
+      "recommended_action": "Allow regen to complete. Frequent short trips cause more frequent regens. Highway driving is ideal for DPF health. Ford-specific: check DPF ash level at 200,000 km service.",
+      "repair_cost_myr": [0, 0],
+      "sources": [
+        { "type": "oem", "description": "Ford diesel DPF operation manual" },
+        { "type": "forum", "url": "fordrangerclub.com", "description": "DPF regen frequency discussions" }
+      ]
+    },
+    {
+      "id": "KI-SUB-FB20-OIL",
+      "title": "Subaru FB20 Boxer Oil Consumption at 100,000+ km",
+      "applies_to": {
+        "brands": ["subaru"],
+        "engine_profiles": ["engine-subaru-fb20"],
+        "variant_ids": ["subaru-xv-20-cvt", "subaru-forester-20-cvt"],
+        "year_range": [2012, 2025]
+      },
+      "category": "engine_oil",
+      "byki_systems_affected": ["engine_oil"],
+      "byki_rules_related": ["OIL_R1", "OIL_R5"],
+      "obd_signature": {
+        "description": "Oil consumption from boxer engine design at high mileage",
+        "indicators": [
+          { "pid": "long_term_fuel_trim", "condition": "ltft slightly positive (lean)", "confidence": 0.3 },
+          { "pid": "catalyst_temp", "condition": "elevated catalyst temp from oil burning", "confidence": 0.3 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.3
+      },
+      "root_cause": "FB20 boxer engine with horizontally-opposed cylinders has oil control rings that work against gravity on the lower cylinders. Over 100,000+ km, oil control ring effectiveness decreases, leading to consumption of 0.5-1.0L per 5,000 km. Subaru revised piston rings in later production.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Subaru FB20 boxer engine may consume oil after 100,000+ km — this is a known characteristic of horizontally-opposed engines where oil can seep past rings on the lower cylinders. Check your oil level every fuel fill.",
+      "recommended_action": "Check oil level at every fuel fill. Keep 1L of 0W-20 in the car. If consumption exceeds 1L per 3,000 km, investigate piston rings. Subaru extended warranty for some production years.",
+      "repair_cost_myr": [30, 5000],
+      "sources": [
+        { "type": "tsb", "reference": "Subaru TSB 02-157-14R (oil consumption fix)" },
+        { "type": "forum", "url": "subaruxvforum.com", "description": "FB20 oil consumption thread" }
+      ]
+    },
+    {
+      "id": "KI-SUZ-K14B-TIMING",
+      "title": "Suzuki Swift K14B Timing Chain Tensioner Wear",
+      "applies_to": {
+        "brands": ["suzuki"],
+        "engine_profiles": ["engine-suzuki-k14b"],
+        "variant_ids": ["suzuki-swift-14-4at"],
+        "year_range": [2012, 2022]
+      },
+      "category": "engine_spark",
+      "byki_systems_affected": ["engine_spark"],
+      "byki_rules_related": ["COMB_R1", "COMB_R3"],
+      "obd_signature": {
+        "description": "Timing chain tensioner wear causes rattle and timing deviation",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "idle rpm_std_dev > 50", "confidence": 0.5 },
+          { "pid": "engine_coolant_temp", "condition": "rattle noise at cold start (coolant_temp < 40)", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "K14B timing chain hydraulic tensioner loses preload over high mileage (120,000+ km). Chain slack causes audible rattle at cold start and can eventually affect valve timing.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "The Suzuki Swift K14B engine's timing chain tensioner can wear out after 120,000+ km, causing a rattling noise at cold start. If not addressed, the chain can skip and damage the engine.",
+      "recommended_action": "Replace timing chain tensioner (and chain/guides if worn) at 120,000-150,000 km or when rattle persists more than 5 seconds at cold start.",
+      "repair_cost_myr": [600, 1500],
+      "sources": [
+        { "type": "workshop", "description": "Known K14B service item at high mileage" }
+      ]
+    },
+    {
+      "id": "KI-GEN-GEARBOX-BEARING-NOISE",
+      "title": "Gearbox Bearing Wear — Whining Noise Under Load",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda", "nissan"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T4"],
+      "obd_signature": {
+        "description": "Bearing whine audible during acceleration, pitch changes with speed",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "whine pitch increases with speed", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Internal transmission bearings wear over high mileage (100k+ km), producing a whining or humming noise that increases with vehicle speed. Common in both CVTs and conventional automatics when ATF changes are neglected.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "A whining or humming noise from the gearbox area that gets louder as you drive faster usually means the internal bearings are worn. This happens gradually over high mileage, especially if gearbox oil was not changed on time.",
+      "recommended_action": "Inspect gearbox for bearing noise. If confirmed, gearbox overhaul or replacement is typically required. Bearing-only repair is sometimes possible if caught early.",
+      "repair_cost_myr": [2000, 5500],
+      "sources": [
+        { "type": "workshop", "description": "Common high-mileage gearbox bearing wear across brands" }
+      ]
+    },
+    {
+      "id": "KI-GEN-CVT-WHINE-PUMP",
+      "title": "CVT Pump Whine at Idle and Low Speed",
+      "applies_to": {
+        "brands": ["proton", "toyota", "honda", "nissan"],
+        "variant_ids": [],
+        "year_range": [2012, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T4"],
+      "obd_signature": {
+        "description": "CVT hydraulic pump produces audible whine at idle or low-speed driving",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "whine present at idle in D or R", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "CVT hydraulic pump generates high pressure to clamp the belt. Worn pump internals or low fluid level causes audible whining or buzzing, especially noticeable at idle in gear. Air in the system after a bad fluid change also causes this.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "A whining or buzzing noise from the CVT gearbox at idle or low speed usually means the internal hydraulic pump is worn, or the fluid level is low. This noise is different from engine noise — it changes when you shift from P to D.",
+      "recommended_action": "Check CVT fluid level and condition first. If noise persists after correct fluid top-up, CVT pump inspection is needed. Do not ignore — low pump pressure leads to belt damage.",
+      "repair_cost_myr": [300, 4000],
+      "sources": [
+        { "type": "workshop", "description": "Common CVT pump wear diagnosis" }
+      ]
+    },
+    {
+      "id": "KI-GEN-ATF-SEAL-LEAK",
+      "title": "Gearbox Oil Seal Leak at Axle or Output Shaft",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda", "nissan", "hyundai"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T8"],
+      "obd_signature": {
+        "description": "ATF leak visible at axle seal or output shaft area",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "ATF leak worsens after highway driving", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.4
+      },
+      "root_cause": "Transmission output shaft seals and axle seals harden and crack over time due to heat cycling. ATF weeps past the seal, appearing as red or brown oil underneath the car near the gearbox area.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Red or brown oil dripping under your car near the gearbox area means a gearbox seal is leaking. This is common on older cars as rubber seals harden with age. If ignored, the gearbox can run low on oil and suffer serious damage.",
+      "recommended_action": "Identify which seal is leaking (axle seal, output shaft seal, or pan gasket). Replace the seal and top up ATF. Check for worn axle bearings that may have caused the seal to fail.",
+      "repair_cost_myr": [150, 800],
+      "sources": [
+        { "type": "workshop", "description": "Common age-related seal replacement across brands" }
+      ]
+    },
+    {
+      "id": "KI-GEN-ATF-PAN-GASKET",
+      "title": "Gearbox Pan Gasket Leak",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda", "mitsubishi"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T8"],
+      "obd_signature": {
+        "description": "ATF leak at transmission pan area",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "oil spots visible on ground after parking", "confidence": 0.4 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.4
+      },
+      "root_cause": "Transmission oil pan gasket degrades with age and heat exposure. Over-torqued pan bolts from previous service can also cause warpage and persistent leaks. Common after ATF change if not resealed properly.",
+      "severity": "minor",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Oil leaking from the bottom of the gearbox is usually the pan gasket. This often happens after a gearbox oil change if the gasket was not replaced, or on older cars where the gasket has hardened. It is a simple and cheap repair.",
+      "recommended_action": "Replace pan gasket with new one. Clean mating surfaces, torque bolts to specification. Top up ATF to correct level.",
+      "repair_cost_myr": [80, 300],
+      "sources": [
+        { "type": "workshop", "description": "Routine maintenance item" }
+      ]
+    },
+    {
+      "id": "KI-GEN-REVERSE-DRUM-WEAR",
+      "title": "Reverse Clutch Pack Wear — Harsh or Delayed Reverse Engagement",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2"],
+      "obd_signature": {
+        "description": "Delayed or harsh engagement when shifting to reverse",
+        "indicators": [
+          { "pid": "vehicle_speed", "condition": "vehicle stationary, reverse engage delay > 2 seconds", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Reverse clutch pack friction material wears thin over high mileage, causing delayed engagement or a hard thump when shifting into reverse. Low ATF level or degraded fluid accelerates wear. The reverse clutch is used less than forward gears but receives full torque.",
+      "severity": "serious",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "If your car hesitates, thumps, or takes a long time to engage when you put it into reverse, the reverse clutch pack inside the gearbox is likely worn. This gets worse over time and eventually reverse gear may not engage at all.",
+      "recommended_action": "Inspect gearbox for reverse clutch condition. Valve body service may help if issue is hydraulic. If clutch pack is worn, gearbox overhaul is required.",
+      "repair_cost_myr": [2000, 5000],
+      "sources": [
+        { "type": "workshop", "description": "High-mileage automatic transmission reverse clutch diagnosis" }
+      ]
+    },
+    {
+      "id": "KI-GEN-VALVE-BODY-FAIL",
+      "title": "Valve Body Solenoid Failure — Gear Engagement Problems",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda", "nissan", "hyundai"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2", "TRANS_T3"],
+      "obd_signature": {
+        "description": "Solenoid failure causes intermittent gear engagement or stuck in limp mode",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm flare without gear engagement", "confidence": 0.7 },
+          { "pid": "vehicle_speed", "condition": "gear fails to engage intermittently", "confidence": 0.6 }
+        ],
+        "minimum_indicators_to_flag": 1,
+        "combined_confidence_threshold": 0.55
+      },
+      "root_cause": "Valve body solenoids wear or become clogged with debris from degraded ATF. This causes erratic gear engagement, failure to engage specific gears, or permanent limp mode (stuck in one gear). Common when ATF is never changed.",
+      "severity": "serious",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "If your car sometimes refuses to go into gear, gets stuck in one gear, or the gearbox warning light comes on, a solenoid inside the valve body may have failed. This is the gearbox's 'brain' that controls which gear is selected. It often happens when gearbox oil is not changed for a long time.",
+      "recommended_action": "Diagnostic scan for solenoid codes. Valve body removal and inspection. Solenoid replacement or full valve body rebuild. ATF flush after repair.",
+      "repair_cost_myr": [800, 3500],
+      "sources": [
+        { "type": "workshop", "description": "Common across brands with neglected ATF maintenance" }
+      ]
+    },
+    {
+      "id": "KI-GEN-TOTAL-GEARBOX-FAIL",
+      "title": "Total Gearbox Failure — No Forward or Reverse Movement",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "honda", "nissan"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T1", "TRANS_T2", "TRANS_T6"],
+      "obd_signature": {
+        "description": "Gearbox has no output — engine revs but car does not move",
+        "indicators": [
+          { "pid": "engine_rpm", "condition": "rpm increases but vehicle_speed stays 0", "confidence": 0.9 },
+          { "pid": "vehicle_speed", "condition": "speed = 0 despite throttle input", "confidence": 0.9 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.85
+      },
+      "root_cause": "Complete internal failure of gearbox — stripped gears, total clutch pack burnout, broken CVT belt, or catastrophic bearing failure. Usually the end result of long-ignored symptoms like slipping, noise, or leaks. Running a gearbox dry on fluid guarantees this outcome.",
+      "severity": "serious",
+      "safety_relevant": true,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "If your car engine revs but the car does not move at all in any gear, the gearbox has suffered a total internal failure. This is the most serious gearbox problem and usually requires a complete gearbox overhaul or replacement.",
+      "recommended_action": "Tow to gearbox specialist (do not drive). Full gearbox teardown and inspection. Decide between overhaul or replacement unit based on damage extent and cost.",
+      "repair_cost_myr": [3500, 8000],
+      "sources": [
+        { "type": "workshop", "description": "End-stage gearbox failure requiring complete overhaul" }
+      ]
+    },
+    {
+      "id": "KI-GEN-GEARBOX-OVERHEAT",
+      "title": "Gearbox Overheating in Stop-Go Traffic",
+      "applies_to": {
+        "brands": ["perodua", "proton", "toyota", "nissan", "mitsubishi"],
+        "variant_ids": [],
+        "year_range": [2005, 2030]
+      },
+      "category": "transmission_gearbox",
+      "byki_systems_affected": ["transmission_gearbox"],
+      "byki_rules_related": ["TRANS_T6", "TRANS_T7"],
+      "obd_signature": {
+        "description": "Transmission fluid temperature exceeds safe operating range in heavy traffic",
+        "indicators": [
+          { "pid": "engine_coolant_temp", "condition": "coolant > 100 in traffic as proxy for high ATF temp", "confidence": 0.5 },
+          { "pid": "vehicle_speed", "condition": "prolonged low-speed stop-go driving", "confidence": 0.5 }
+        ],
+        "minimum_indicators_to_flag": 2,
+        "combined_confidence_threshold": 0.5
+      },
+      "root_cause": "Automatic transmissions and CVTs generate significant heat during stop-go traffic as the torque converter or clutch packs slip continuously. Clogged ATF cooler, degraded fluid, or high ambient temperature worsen the problem. Overheating rapidly degrades ATF and accelerates internal wear.",
+      "severity": "moderate",
+      "safety_relevant": false,
+      "is_false_positive_suppression": false,
+      "consumer_explanation": "Gearbox overheating in heavy traffic causes jerky shifts, delayed gear engagement, or the car going into limp mode. Malaysian traffic and hot weather make this worse. If your gearbox acts strangely only in traffic jams but is fine on the highway, overheating is likely.",
+      "recommended_action": "Change ATF more frequently (every 30,000 km). Ensure ATF cooler is not blocked. Avoid aggressive driving in traffic. Consider aftermarket ATF cooler for persistent issues.",
+      "repair_cost_myr": [150, 1200],
+      "sources": [
+        { "type": "workshop", "description": "Common in Malaysian traffic conditions across brands" }
+      ]
+    }
+  ]
+}

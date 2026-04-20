@@ -1,0 +1,33 @@
+---
+import { fluidWarnings } from '../data';
+---
+
+<section class="py-16 md:py-24 px-5 bg-surface">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Minyak yang salah = gearbox musnah</h2>
+    <p class="text-muted mt-2 text-sm">
+      Guna minyak ATF biasa dalam gearbox CVT boleh rosakkan belt dan pulley dalam beberapa minggu sahaja.
+    </p>
+
+    <div class="overflow-x-auto mt-10">
+      <table class="w-full text-sm min-w-[540px]">
+        <thead>
+          <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+            <th class="pb-2 pr-6 font-medium">Jenama / Jenis</th>
+            <th class="pb-2 pr-6 font-medium">Minyak yang betul</th>
+            <th class="pb-2 font-medium">Jangan sekali-kali guna</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fluidWarnings.map((w: any) => (
+            <tr class="border-b border-line/40">
+              <td class="py-3 pr-6 text-heading">{w.brand} {w.gearboxType}</td>
+              <td class="py-3 pr-6 font-mono text-accent text-xs">{w.correct}</td>
+              <td class="py-3 text-danger text-xs">{w.neverUse.join(' · ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

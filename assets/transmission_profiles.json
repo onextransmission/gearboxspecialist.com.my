@@ -1,0 +1,1350 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Transmission-family behavioral profiles for BYKI V16. Each profile defines OBD-II baseline ranges, known behaviors that should NOT trigger false diagnostics, and common failure patterns with their OBD signatures.",
+    "total_profiles": 22,
+    "sources": [
+      "Aisin transmission technical specifications",
+      "Jatco CVT service manual references",
+      "Daihatsu/Toyota Super CVT-i technical documentation",
+      "Honda CVT technical documentation",
+      "Getrag 7DCT wet clutch technical specifications",
+      "SAE J1979 OBD-II standard for transmission PIDs",
+      "Workshop diagnostic experience (Malaysian market)",
+      "Paultan.org, zerotohundred.com forum data"
+    ],
+    "design_notes": "Temperature baselines reflect Malaysian tropical climate (ambient 28-38°C). Transmission fluid temperatures run 5-10°C hotter than temperate climate specifications."
+  },
+  "transmissions": [
+    {
+      "id": "trans-daihatsu-super-cvt-i",
+      "family": "Daihatsu Super CVT-i",
+      "type": "cvt",
+      "manufacturer": "Daihatsu/Aisin",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota CVT-FE",
+      "fluid_capacity_liters": 6.6,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 110],
+      "concern_temp": 120,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [80, 110],
+          "highway_cruise": [70, 90],
+          "notes": "CVT runs warmer than conventional AT in stop-go due to belt friction. Malaysian traffic commonly reaches 100-110°C"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1600, 2200],
+          "cruise_110kph": [2200, 2800],
+          "notes": "CVT ratio spread is continuous — no distinct gear steps. RPM at any speed varies based on load"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15,
+          "notes": "TC lockup engages above 40 km/h in normal driving"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "super-cvt-i-rubber-band",
+          "description": "RPM rises before speed during hard acceleration — this is NORMAL CVT behavior (ratio change), not slippage",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT manufacturer documentation; fundamental CVT operating principle"
+        },
+        {
+          "id": "super-cvt-i-belt-whine",
+          "description": "Mild metallic whine at low speed is inherent to push-belt CVT design — not a defect",
+          "affects_rules": [],
+          "action": "informational_note",
+          "source": "Daihatsu CVT design documentation"
+        },
+        {
+          "id": "super-cvt-i-eco-idle-restart",
+          "description": "DNGA Eco-Idle system causes brief transmission engagement bump on engine restart at traffic lights. Normal behavior",
+          "affects_rules": ["TRANS_T1"],
+          "action": "informational_note",
+          "source": "Perodua DNGA feature; standard on 2018+ models"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "super-cvt-i-valve-body-judder",
+          "component": "CVT Valve Body / Solenoids",
+          "typical_mileage_km": [100000, 180000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Slight RPM hunting at steady cruise ±100 RPM",
+            "trans_temp": "May run 5-10°C hotter than normal"
+          },
+          "dtc_codes": ["P0741", "P0868"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [800, 2500],
+          "source": "Workshop experience; CVT specialist forums"
+        },
+        {
+          "id": "super-cvt-i-belt-wear",
+          "component": "CVT Push-Belt",
+          "typical_mileage_km": [150000, 250000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "RPM flares without corresponding speed increase",
+            "tc_slip": "Slip percentage exceeds 10% during normal driving"
+          },
+          "dtc_codes": ["P0730", "P0868"],
+          "severity": "severe",
+          "repair_cost_estimate_myr": [3000, 7000],
+          "source": "CVT specialist workshop data; high-mileage Perodua reports"
+        }
+      ],
+      "used_by_variants": [
+        "perodua-myvi-15-cvt",
+        "perodua-myvi-13-cvt-dnga",
+        "perodua-bezza-15-cvt",
+        "perodua-bezza-13-cvt",
+        "perodua-axia-12-cvt",
+        "perodua-axia-10-cvt-dnga",
+        "perodua-alza-15-cvt"
+      ]
+    },
+    {
+      "id": "trans-daihatsu-d-cvt-split",
+      "family": "Daihatsu D-CVT (Split Gear)",
+      "type": "cvt",
+      "manufacturer": "Daihatsu",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Daihatsu D-CVT Fluid",
+      "fluid_capacity_liters": 6.8,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 128,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 102],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [68, 88],
+          "notes": "D-CVT with split gear mechanism runs slightly cooler than conventional Super CVT-i at highway speeds due to mechanical gear path"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1500, 2100],
+          "cruise_110kph": [2000, 2600],
+          "notes": "D-CVT switches between belt and gear path at ~60-70 km/h for efficiency. RPM may show slight step at transition"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "d-cvt-split-gear-transition",
+          "description": "D-CVT transitions between belt-driven and gear-driven mode at ~60-70 km/h. Brief RPM shift during transition is NORMAL — not a gear change fault",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_transition",
+          "source": "Daihatsu D-CVT technical documentation"
+        },
+        {
+          "id": "d-cvt-rubber-band",
+          "description": "Same CVT rubber-band effect as Super CVT-i at low speeds",
+          "affects_rules": ["TRANS_T3"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "d-cvt-split-gear-solenoid",
+          "component": "Split Gear Engagement Solenoid",
+          "typical_mileage_km": [120000, 200000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Hunting RPM during highway cruise near transition speed"
+          },
+          "dtc_codes": ["P0741", "P0730"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [1000, 3000],
+          "source": "D-CVT is relatively new technology; limited failure data"
+        }
+      ],
+      "used_by_variants": [
+        "perodua-ativa-10t-d-cvt",
+        "perodua-alza-15-d-cvt-2022"
+      ]
+    },
+    {
+      "id": "trans-daihatsu-aisin-4at",
+      "family": "Aisin 4-Speed AT (Daihatsu)",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 4,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota ATF WS",
+      "fluid_capacity_liters": 5.8,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [70, 92],
+          "notes": "4AT is simpler and more robust than CVT. Temperature behavior well-understood"
+        },
+        "rpm_speed_ratio": {
+          "1st_gear_ratio": 2.847,
+          "2nd_gear_ratio": 1.552,
+          "3rd_gear_ratio": 1.000,
+          "4th_gear_ratio": 0.700,
+          "notes": "Fixed gear ratios — RPM-speed relationship is predictable. Deviations indicate slippage"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 8],
+          "concern": 12,
+          "critical": 18,
+          "notes": "4AT has larger TC slip tolerance during shifts than modern transmissions"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "aisin-4at-firm-shifts",
+          "description": "4AT gear changes are more noticeable (firmer) than CVT or modern multi-speed. This is normal — fewer gears means larger ratio steps",
+          "affects_rules": ["TRANS_T1", "TRANS_T2"],
+          "action": "widen_normal_range",
+          "source": "Inherent to 4-speed AT design"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "aisin-4at-solenoid-wear",
+          "component": "Shift Solenoids",
+          "typical_mileage_km": [120000, 200000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Delayed or harsh shifts",
+            "trans_temp": "Slightly elevated temp from slippage"
+          },
+          "dtc_codes": ["P0750", "P0755", "P0760"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [500, 1500],
+          "source": "Workshop experience with pre-DNGA Perodua models"
+        }
+      ],
+      "used_by_variants": [
+        "perodua-myvi-13-4at-pre-dnga",
+        "perodua-axia-10-4at-pre-dnga",
+        "perodua-bezza-13-4at-pre-dnga",
+        "perodua-alza-15-4at-pre-dnga"
+      ]
+    },
+    {
+      "id": "trans-punch-cvt",
+      "family": "Punch Powertrain CVT",
+      "type": "cvt",
+      "manufacturer": "Punch Powertrain (Belgium/China)",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Proton CVT Fluid",
+      "fluid_capacity_liters": 6.8,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 110],
+      "concern_temp": 120,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [68, 108],
+          "city_traffic_typical": [82, 115],
+          "highway_cruise": [72, 92],
+          "notes": "Punch CVT tends to run slightly warmer than Japanese CVTs in Malaysian traffic. Monitor closely in heavy traffic"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1700, 2300],
+          "cruise_110kph": [2300, 2900],
+          "notes": "Slightly narrower ratio spread than Daihatsu CVT. Higher highway RPM"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 3],
+          "normal_acceleration": [0, 6],
+          "concern": 10,
+          "critical": 15,
+          "notes": "Punch CVT TC lockup is slightly less aggressive than Japanese units"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "punch-cvt-rubber-band",
+          "description": "Standard CVT rubber-band effect during acceleration",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        },
+        {
+          "id": "punch-cvt-warm-traffic",
+          "description": "Punch CVT runs warmer in Malaysian stop-go traffic. Trans temp 108-115°C in heavy traffic is within specification — not yet a concern",
+          "affects_rules": ["TRANS_T6"],
+          "action": "widen_normal_range",
+          "source": "Workshop experience with Proton Saga/Persona; Proton owner forums"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "punch-cvt-fluid-degradation",
+          "component": "CVT Fluid / Belt",
+          "typical_mileage_km": [80000, 140000],
+          "symptoms_in_obd": {
+            "trans_temp": "Consistently running 10°C+ above normal",
+            "rpm_oscillation": "RPM flares or hesitation during acceleration"
+          },
+          "dtc_codes": ["P0868", "P0730"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [400, 800],
+          "source": "Proton Saga/Persona owner reports; fluid degradation in hot climate"
+        }
+      ],
+      "used_by_variants": [
+        "proton-saga-13-cvt",
+        "proton-persona-16-cvt",
+        "proton-iriz-13-cvt",
+        "proton-iriz-16-cvt",
+        "proton-exora-16t-cvt"
+      ]
+    },
+    {
+      "id": "trans-punch-4at",
+      "family": "Punch Powertrain 4-Speed AT",
+      "type": "at",
+      "manufacturer": "Punch Powertrain",
+      "gear_count": 4,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Proton ATF",
+      "fluid_capacity_liters": 5.5,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 110],
+          "highway_cruise": [70, 92]
+        },
+        "rpm_speed_ratio": {
+          "1st_gear_ratio": 2.875,
+          "2nd_gear_ratio": 1.568,
+          "3rd_gear_ratio": 1.000,
+          "4th_gear_ratio": 0.697,
+          "notes": "Fixed ratios — shift quality and timing are key diagnostic indicators"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 8],
+          "concern": 12,
+          "critical": 18
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "punch-4at-firm-shifts",
+          "description": "4AT shifts are firmer and more noticeable than CVT. Normal for 4-speed design",
+          "affects_rules": ["TRANS_T1", "TRANS_T2"],
+          "action": "widen_normal_range",
+          "source": "Inherent to 4-speed AT design"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "punch-4at-solenoid-wear",
+          "component": "Shift Solenoids",
+          "typical_mileage_km": [100000, 180000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Delayed shifts, flaring between gears"
+          },
+          "dtc_codes": ["P0750", "P0755"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [500, 1500],
+          "source": "Workshop experience with older Proton Saga"
+        }
+      ],
+      "used_by_variants": [
+        "proton-saga-13-4at"
+      ]
+    },
+    {
+      "id": "trans-getrag-7dct-wet",
+      "family": "Getrag 7-Speed Wet DCT",
+      "type": "dct",
+      "manufacturer": "Getrag (Magna PT)",
+      "gear_count": 7,
+      "has_torque_converter": false,
+      "lockup_capable": false,
+      "fluid_type": "Geely DCT Fluid (wet clutch specific)",
+      "fluid_capacity_liters": 5.7,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [50, 100],
+      "concern_temp": 110,
+      "critical_temp": 125,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [55, 95],
+          "city_traffic_typical": [70, 105],
+          "highway_cruise": [60, 85],
+          "notes": "DCT runs cooler than CVT/AT under normal conditions. Hot climate traffic can push to 100-105°C"
+        },
+        "rpm_speed_ratio": {
+          "1st_gear_ratio": 4.60,
+          "2nd_gear_ratio": 2.82,
+          "3rd_gear_ratio": 1.80,
+          "4th_gear_ratio": 1.23,
+          "5th_gear_ratio": 0.93,
+          "6th_gear_ratio": 0.73,
+          "7th_gear_ratio": 0.59,
+          "final_drive_ratio": 4.06,
+          "notes": "DCT has fixed ratios — ratio deviation indicates clutch slip. Shift times 200-300ms"
+        },
+        "tc_slip_percent": {
+          "notes": "No torque converter — clutch slip during engagement is measured differently. 0% is ideal after shift completes"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "7dct-low-speed-shudder",
+          "description": "Light shudder/judder during 1st-2nd gear transition at low speed (5-20 km/h) in stop-go traffic is a KNOWN characteristic of wet DCT clutch engagement — not a failure",
+          "affects_rules": ["TRANS_T1", "TRANS_T2", "TRANS_T5"],
+          "action": "suppress_or_reduce_severity",
+          "severity_modifier": -0.6,
+          "condition": "vehicle_speed < 25",
+          "source": "Geely/Proton TSB; all DCT designs have this characteristic; VW DSG owners report identical behavior"
+        },
+        {
+          "id": "7dct-creep-hesitation",
+          "description": "DCT has inherent hesitation from standstill — clutch must engage from open, unlike torque converter AT. Brief 0.3-0.5s delay is normal",
+          "affects_rules": ["TRANS_T8"],
+          "action": "informational_note",
+          "source": "All DCT manufacturer documentation; fundamental DCT design"
+        },
+        {
+          "id": "7dct-cold-shift-harshness",
+          "description": "DCT shifts are noticeably harsher when cold (first 2-5 min of driving). Fluid viscosity affects clutch modulation until warm",
+          "affects_rules": ["TRANS_T1", "TRANS_T2"],
+          "action": "suppress_when_cold",
+          "condition": "trans_temp < 50",
+          "source": "All DCT designs; wet clutch fluid viscosity effect"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "7dct-mechatronic-unit",
+          "component": "Mechatronic Control Unit",
+          "typical_mileage_km": [60000, 120000],
+          "symptoms_in_obd": {
+            "trans_temp": "Erratic temperature readings",
+            "gear_engagement": "Unexpected neutral drops",
+            "rpm_oscillation": "Sudden RPM flare between shifts"
+          },
+          "dtc_codes": ["P0730", "P0731", "P0732"],
+          "severity": "severe",
+          "repair_cost_estimate_myr": [3000, 8000],
+          "source": "Proton service center data; X50 owner forums; Getrag 7DCT known issue"
+        },
+        {
+          "id": "7dct-clutch-wear",
+          "component": "Wet Clutch Pack",
+          "typical_mileage_km": [80000, 160000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "RPM flare during gear changes (clutch slipping)",
+            "trans_temp": "Elevated temp from clutch friction"
+          },
+          "dtc_codes": ["P0730", "P2714"],
+          "severity": "serious",
+          "repair_cost_estimate_myr": [2000, 5000],
+          "source": "DCT clutch pack is a wear item; Proton X50/S70 owner reports"
+        }
+      ],
+      "used_by_variants": [
+        "proton-x50-15t-7dct",
+        "proton-x70-15t-7dct",
+        "proton-s70-15t-7dct"
+      ]
+    },
+    {
+      "id": "trans-aisin-8at-x70",
+      "family": "Aisin AWF8F35 8-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 8,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Aisin ATF AWF8",
+      "fluid_capacity_liters": 7.2,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 105],
+      "concern_temp": 115,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 100],
+          "city_traffic_typical": [75, 105],
+          "highway_cruise": [65, 85],
+          "notes": "8-speed AT is smoother and more efficient than 4/5/6-speed. Well-matched to Geely 1.8T"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "5th-6th",
+          "cruise_110kph_gear": "7th-8th",
+          "notes": "8 closely-spaced ratios — shifts are nearly imperceptible. Good diagnostic baseline"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 1],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "aisin-8at-smooth-shifts",
+          "description": "8AT shifts are very smooth — nearly imperceptible. If shifts become noticeable, it's a diagnostic indicator",
+          "affects_rules": ["TRANS_T1"],
+          "action": "informational_note",
+          "source": "Aisin 8-speed AT design"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "proton-x70-18t-8at"
+      ]
+    },
+    {
+      "id": "trans-toyota-k-cvt",
+      "family": "Toyota/Aisin K-CVT (K110/K120)",
+      "type": "cvt",
+      "manufacturer": "Aisin AW",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota CVT-FE",
+      "fluid_capacity_liters": 6.5,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 110],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [80, 110],
+          "highway_cruise": [70, 90],
+          "notes": "Same basic CVT architecture as Daihatsu Super CVT-i but with Toyota calibration"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1500, 2100],
+          "cruise_110kph": [2100, 2700],
+          "notes": "CVT continuous ratio. Toyota calibrates for lower RPM at cruise for fuel economy"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "toyota-k-cvt-simulated-shifts",
+          "description": "Toyota K-CVT has simulated 'stepped' gear changes in Sport mode. RPM steps are intentional — not a fault",
+          "affects_rules": ["TRANS_T3"],
+          "action": "informational_note",
+          "source": "Toyota CVT programming; enhances driving feel"
+        },
+        {
+          "id": "toyota-k-cvt-rubber-band",
+          "description": "Standard CVT rubber-band effect during acceleration",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "toyota-k-cvt-valve-body",
+          "component": "CVT Valve Body / Linear Solenoids",
+          "typical_mileage_km": [120000, 200000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "RPM hunting at steady speed",
+            "trans_temp": "Elevated temp due to increased belt slip"
+          },
+          "dtc_codes": ["P0741", "P0868"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [1000, 3000],
+          "source": "Toyota Vios CVT owner reports; workshop experience"
+        }
+      ],
+      "used_by_variants": [
+        "toyota-vios-15-cvt",
+        "toyota-yaris-15-cvt"
+      ]
+    },
+    {
+      "id": "trans-aisin-u340e",
+      "family": "Aisin U340E/U341E 4-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 4,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota ATF WS",
+      "fluid_capacity_liters": 6.2,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [70, 92]
+        },
+        "rpm_speed_ratio": {
+          "1st_gear_ratio": 3.643,
+          "2nd_gear_ratio": 2.008,
+          "3rd_gear_ratio": 1.296,
+          "4th_gear_ratio": 0.892,
+          "notes": "Well-proven Toyota 4AT. Higher gear ratios than Daihatsu 4AT"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 8],
+          "concern": 12,
+          "critical": 18
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "u340e-proven-reliability",
+          "description": "U340E is extremely reliable — one of the most trouble-free transmissions. Any shift quality issues are likely genuine faults",
+          "affects_rules": [],
+          "action": "informational_note",
+          "source": "Decades of production; well-documented reliability"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "toyota-vios-15-4at-old"
+      ]
+    },
+    {
+      "id": "trans-aisin-u880e",
+      "family": "Aisin U880E/F Direct Shift 8-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 8,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota ATF WS",
+      "fluid_capacity_liters": 8.0,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 105],
+      "concern_temp": 115,
+      "critical_temp": 128,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 100],
+          "city_traffic_typical": [72, 105],
+          "highway_cruise": [62, 85]
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "5th-6th",
+          "cruise_110kph_gear": "7th-8th",
+          "notes": "8 closely spaced ratios. Direct-Shift uses startup gear for instant launch response"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 1],
+          "normal_acceleration": [0, 4],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "u880e-direct-shift-launch",
+          "description": "Toyota Direct-Shift 8AT uses mechanical launch gear. Very slight engagement bump from standstill is normal — different feel from conventional TC launch",
+          "affects_rules": ["TRANS_T8"],
+          "action": "informational_note",
+          "source": "Toyota Direct-Shift technical documentation"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "toyota-camry-25-8at"
+      ]
+    },
+    {
+      "id": "trans-toyota-aisin-6at",
+      "family": "Aisin AC60 6-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 6,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Toyota ATF WS",
+      "fluid_capacity_liters": 10.4,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 105],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 90],
+          "notes": "Heavy-duty AT for truck/SUV application. Large fluid capacity helps thermal management"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "4th-5th",
+          "cruise_110kph_gear": "6th",
+          "notes": "Truck AT with wider ratio spread. Tow/haul mode changes shift points"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 6],
+          "concern": 10,
+          "critical": 16
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "ac60-tow-mode",
+          "description": "In tow/haul mode, shift points are higher (holds gears longer) and downshifts are more aggressive. Higher RPM is intentional",
+          "affects_rules": ["TRANS_T3"],
+          "action": "informational_note",
+          "source": "Toyota truck AT design"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "toyota-hilux-28d-6at",
+        "toyota-fortuner-28d-6at"
+      ]
+    },
+    {
+      "id": "trans-honda-cvt",
+      "family": "Honda Earth Dreams CVT",
+      "type": "cvt",
+      "manufacturer": "Honda",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Honda HCF-2",
+      "fluid_capacity_liters": 5.4,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 128,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 102],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [68, 88],
+          "notes": "Honda CVT is well-calibrated. Smooth operation. Temperature behavior similar to Daihatsu CVT"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1400, 1900],
+          "cruise_110kph": [2000, 2500],
+          "notes": "Honda CVT tuned for lower RPM at cruise — very fuel efficient. Has simulated 7-speed stepped mode available"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "honda-cvt-stepped-mode",
+          "description": "Honda CVT can simulate 7 stepped gears in S mode. RPM jumps are intentional programming",
+          "affects_rules": ["TRANS_T3"],
+          "action": "informational_note",
+          "source": "Honda Earth Dreams CVT design"
+        },
+        {
+          "id": "honda-cvt-rubber-band",
+          "description": "Standard CVT rubber-band effect — RPM rises before speed during acceleration",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "honda-cvt-judder",
+          "component": "CVT Start Clutch / Torque Converter",
+          "typical_mileage_km": [80000, 150000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Judder sensation during low-speed acceleration",
+            "trans_temp": "May be slightly elevated"
+          },
+          "dtc_codes": ["P0741"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [1000, 3000],
+          "source": "Honda City/Civic CVT owner reports; honda-tech.com forums"
+        }
+      ],
+      "used_by_variants": [
+        "honda-city-15-cvt",
+        "honda-civic-15t-cvt",
+        "honda-hrv-18-cvt",
+        "honda-crv-15t-cvt"
+      ]
+    },
+    {
+      "id": "trans-jatco-cvt7",
+      "family": "Jatco CVT7 (JF015E)",
+      "type": "cvt",
+      "manufacturer": "Jatco",
+      "gear_count": null,
+      "has_torque_converter": false,
+      "lockup_capable": false,
+      "fluid_type": "Nissan CVT NS-3",
+      "fluid_capacity_liters": 6.2,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 110],
+      "concern_temp": 120,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 108],
+          "city_traffic_typical": [80, 112],
+          "highway_cruise": [70, 90],
+          "notes": "CVT7 uses sub-planetary gear for launch instead of torque converter. Runs warm in Malaysian traffic"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1600, 2200],
+          "cruise_110kph": [2200, 2800],
+          "notes": "CVT7 uses a 2-speed sub-gear + CVT. Transition between sub-gears at ~30-40 km/h"
+        },
+        "tc_slip_percent": {
+          "notes": "No torque converter. Launch clutch engagement is measured differently"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "jatco-cvt7-sub-gear-shift",
+          "description": "CVT7 has a mechanical 2-speed sub-gear. Slight shift feel at 30-40 km/h is the sub-gear transition — normal, not a fault",
+          "affects_rules": ["TRANS_T1", "TRANS_T3"],
+          "action": "informational_note",
+          "source": "Jatco CVT7 design; Nissan Almera owner experience"
+        },
+        {
+          "id": "jatco-cvt7-rubber-band",
+          "description": "Standard CVT rubber-band effect",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "jatco-cvt7-valve-body",
+          "component": "CVT Valve Body / Stepper Motor",
+          "typical_mileage_km": [80000, 150000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Hunting RPM at steady speed",
+            "trans_temp": "Elevated trans temp"
+          },
+          "dtc_codes": ["P0868", "P0730"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [800, 2500],
+          "source": "Jatco CVT reliability concerns; Nissan owner forums"
+        }
+      ],
+      "used_by_variants": [
+        "nissan-almera-10t-cvt"
+      ]
+    },
+    {
+      "id": "trans-jatco-cvt8",
+      "family": "Jatco CVT8 (JF016E/JF017E)",
+      "type": "cvt",
+      "manufacturer": "Jatco",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Nissan CVT NS-3",
+      "fluid_capacity_liters": 7.4,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 110],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 110],
+          "highway_cruise": [68, 88],
+          "notes": "CVT8 is more robust than CVT7. Torque converter provides smoother launch. Better for larger vehicles"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1500, 2100],
+          "cruise_110kph": [2100, 2700],
+          "notes": "Wider ratio spread than CVT7. Better highway fuel economy"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "jatco-cvt8-rubber-band",
+          "description": "Standard CVT rubber-band effect",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "jatco-cvt8-belt-wear",
+          "component": "CVT Belt / Pulley",
+          "typical_mileage_km": [120000, 200000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "RPM flare without speed increase",
+            "trans_temp": "Elevated temp from belt slip"
+          },
+          "dtc_codes": ["P0730", "P0868"],
+          "severity": "severe",
+          "repair_cost_estimate_myr": [3000, 8000],
+          "source": "Jatco CVT known longevity concern; Nissan X-Trail owner forums"
+        }
+      ],
+      "used_by_variants": [
+        "nissan-x-trail-20-cvt",
+        "nissan-serena-20-cvt"
+      ]
+    },
+    {
+      "id": "trans-hyundai-kia-6at",
+      "family": "Hyundai/Kia A6MF/GF 6-Speed AT",
+      "type": "at",
+      "manufacturer": "Hyundai Transys",
+      "gear_count": 6,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Hyundai/Kia ATF SP-IV",
+      "fluid_capacity_liters": 7.1,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 102],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 88]
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "4th-5th",
+          "cruise_110kph_gear": "6th",
+          "notes": "Well-spaced 6 ratios. Smooth shifts when healthy"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "hyundai-6at-solenoid-pack",
+          "component": "Transmission Control Solenoid Pack",
+          "typical_mileage_km": [100000, 180000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Harsh or delayed shifts",
+            "trans_temp": "Elevated temp"
+          },
+          "dtc_codes": ["P0750", "P0755", "P0760"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [800, 2500],
+          "source": "Hyundai/Kia 6AT long-term reliability data"
+        }
+      ],
+      "used_by_variants": [
+        "hyundai-elantra-16-gdi-6at",
+        "kia-cerato-16-gdi-6at"
+      ]
+    },
+    {
+      "id": "trans-mazda-skyactiv-drive",
+      "family": "Mazda SkyActiv-Drive 6-Speed AT",
+      "type": "at",
+      "manufacturer": "Mazda/Aisin",
+      "gear_count": 6,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Mazda ATF FZ",
+      "fluid_capacity_liters": 7.6,
+      "fluid_change_interval_km": 80000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 102],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 88],
+          "notes": "SkyActiv-Drive uses aggressive TC lockup from as low as 10 km/h for efficiency. Runs cool"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "5th-6th",
+          "cruise_110kph_gear": "6th",
+          "notes": "Wide lockup range means RPM closely tracks vehicle speed at all times"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 1],
+          "normal_acceleration": [0, 3],
+          "concern": 6,
+          "critical": 12,
+          "notes": "SkyActiv-Drive has very aggressive lockup — slip should be minimal above 10 km/h"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "skyactiv-drive-early-lockup",
+          "description": "TC locks up as early as 10 km/h for fuel efficiency. Very slight vibration may be felt during low-speed lockup — this is by design, not a fault",
+          "affects_rules": ["TRANS_T5"],
+          "action": "informational_note",
+          "source": "Mazda SkyActiv-Drive technical documentation; aggressive lockup strategy for fuel economy"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "mazda-3-20-skyactiv-at",
+        "mazda-cx5-20-skyactiv-at"
+      ]
+    },
+    {
+      "id": "trans-mitsubishi-invecs-iii",
+      "family": "Mitsubishi INVECS-III CVT/4AT",
+      "type": "at",
+      "manufacturer": "Jatco/Mitsubishi",
+      "gear_count": 4,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Mitsubishi DiaQueen ATF J3",
+      "fluid_capacity_liters": 6.0,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [70, 92]
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "3rd-4th",
+          "cruise_110kph_gear": "4th",
+          "notes": "4-speed for Xpander. Adaptive shift logic learns driving style"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 8],
+          "concern": 12,
+          "critical": 18
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "invecs-iii-adaptive-learning",
+          "description": "INVECS-III adapts shift patterns to driving style. Shift points change over time — not a fault, it's learning behavior",
+          "affects_rules": ["TRANS_T3"],
+          "action": "informational_note",
+          "source": "Mitsubishi INVECS-III documentation"
+        }
+      ],
+      "common_failures": [],
+      "used_by_variants": [
+        "mitsubishi-xpander-15-4at"
+      ]
+    },
+    {
+      "id": "trans-aisin-a750f",
+      "family": "Aisin A750F 5-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 5,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Mitsubishi DiaQueen ATF SP-III",
+      "fluid_capacity_liters": 9.0,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 105],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 90],
+          "notes": "Heavy-duty truck AT. Large fluid capacity for thermal management under load"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "4th",
+          "cruise_110kph_gear": "5th",
+          "notes": "Truck-spec 5AT with wide ratio spread for towing"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 6],
+          "concern": 10,
+          "critical": 16
+        }
+      },
+      "known_behaviors": [],
+      "common_failures": [],
+      "used_by_variants": [
+        "mitsubishi-triton-25d-5at"
+      ]
+    },
+    {
+      "id": "trans-ford-6r80",
+      "family": "Ford 6R80 6-Speed AT",
+      "type": "at",
+      "manufacturer": "Ford",
+      "gear_count": 6,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Ford Mercon ULV",
+      "fluid_capacity_liters": 10.0,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 105],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 88],
+          "notes": "Heavy-duty 6AT for truck/pickup. Large fluid volume"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph_gear": "4th-5th",
+          "cruise_110kph_gear": "6th",
+          "notes": "Truck-spec 6AT with SelectShift manual mode"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 6],
+          "concern": 10,
+          "critical": 16
+        }
+      },
+      "known_behaviors": [],
+      "common_failures": [
+        {
+          "id": "ford-6r80-valve-body",
+          "component": "Valve Body / Solenoids",
+          "typical_mileage_km": [120000, 200000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Harsh 2-3 shift, delayed engagement from Park",
+            "trans_temp": "Slightly elevated"
+          },
+          "dtc_codes": ["P0750", "P0755", "P0760"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [1000, 3000],
+          "source": "Ford Ranger owner forums; common high-mileage issue"
+        }
+      ],
+      "used_by_variants": [
+        "ford-ranger-22d-6at"
+      ]
+    },
+    {
+      "id": "trans-aisin-4at-suzuki",
+      "family": "Aisin AW80-40LS 4-Speed AT",
+      "type": "at",
+      "manufacturer": "Aisin AW",
+      "gear_count": 4,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Suzuki ATF 3317",
+      "fluid_capacity_liters": 5.5,
+      "fluid_change_interval_km": 40000,
+      "operating_temp_range": [60, 108],
+      "concern_temp": 118,
+      "critical_temp": 130,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [65, 105],
+          "city_traffic_typical": [78, 108],
+          "highway_cruise": [70, 92]
+        },
+        "rpm_speed_ratio": {
+          "1st_gear_ratio": 2.875,
+          "2nd_gear_ratio": 1.568,
+          "3rd_gear_ratio": 1.000,
+          "4th_gear_ratio": 0.697
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 8],
+          "concern": 12,
+          "critical": 18
+        }
+      },
+      "known_behaviors": [],
+      "common_failures": [],
+      "used_by_variants": [
+        "suzuki-swift-14-4at"
+      ]
+    },
+    {
+      "id": "trans-subaru-lineartronic",
+      "family": "Subaru Lineartronic CVT (TR580)",
+      "type": "cvt",
+      "manufacturer": "Subaru",
+      "gear_count": null,
+      "has_torque_converter": true,
+      "lockup_capable": true,
+      "fluid_type": "Subaru CVT Fluid Lineartronic II",
+      "fluid_capacity_liters": 11.0,
+      "fluid_change_interval_km": 50000,
+      "operating_temp_range": [55, 108],
+      "concern_temp": 118,
+      "critical_temp": 128,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "normal_range": [60, 102],
+          "city_traffic_typical": [75, 108],
+          "highway_cruise": [65, 88],
+          "notes": "AWD system adds thermal load. CVT fluid capacity is large for cooling. Chain-type CVT rather than belt"
+        },
+        "rpm_speed_ratio": {
+          "cruise_60kph": [1400, 1900],
+          "cruise_110kph": [2000, 2500],
+          "notes": "Lineartronic has simulated 6 or 7 stepped ratios available. Chain drive is quieter than push-belt"
+        },
+        "tc_slip_percent": {
+          "normal_cruise": [0, 2],
+          "normal_acceleration": [0, 5],
+          "concern": 8,
+          "critical": 15
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "lineartronic-chain-type",
+          "description": "Lineartronic uses chain-type CVT instead of push-belt. Slightly different NVH characteristics — quieter at cruise, different whine frequency",
+          "affects_rules": [],
+          "action": "informational_note",
+          "source": "Subaru Lineartronic design"
+        },
+        {
+          "id": "lineartronic-awd-load",
+          "description": "AWD system adds ~3-5% parasitic loss. Higher trans temp and slightly higher fuel trim may result",
+          "affects_rules": ["TRANS_T6"],
+          "action": "widen_normal_range",
+          "source": "All AWD vehicles; Subaru design"
+        },
+        {
+          "id": "lineartronic-rubber-band",
+          "description": "Standard CVT rubber-band effect",
+          "affects_rules": ["TRANS_T3", "TRANS_T4"],
+          "action": "suppress_during_acceleration",
+          "source": "All CVT designs"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "lineartronic-judder",
+          "component": "CVT Torque Converter / Valve Body",
+          "typical_mileage_km": [100000, 180000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "Low-speed judder, RPM hunting",
+            "trans_temp": "May be elevated"
+          },
+          "dtc_codes": ["P0741", "P0868"],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [1500, 4000],
+          "source": "Subaru XV/Forester CVT owner reports"
+        }
+      ],
+      "used_by_variants": [
+        "subaru-xv-20-cvt",
+        "subaru-forester-20-cvt"
+      ]
+    },
+    {
+      "id": "trans-manual-5mt",
+      "family": "Generic 5-Speed Manual",
+      "type": "mt",
+      "manufacturer": "Various",
+      "gear_count": 5,
+      "has_torque_converter": false,
+      "lockup_capable": false,
+      "fluid_type": "75W-85 GL-4 / Manufacturer specific",
+      "fluid_capacity_liters": 2.0,
+      "fluid_change_interval_km": 60000,
+      "operating_temp_range": [50, 90],
+      "concern_temp": 100,
+      "critical_temp": 120,
+      "pid_baselines": {
+        "transmission_fluid_temp": {
+          "notes": "Manual transmission temp rarely reported via OBD-II. PID not typically supported"
+        },
+        "rpm_speed_ratio": {
+          "notes": "Manual transmission — RPM/speed ratio depends entirely on which gear driver selects. No automated ratio diagnosis possible without gear position sensor data"
+        }
+      },
+      "known_behaviors": [
+        {
+          "id": "mt-driver-dependent",
+          "description": "Manual transmission behavior is 100% driver-dependent. RPM/speed relationships cannot be diagnosed as faulty without knowing driver's gear selection. Skip ratio-based diagnostics for MT",
+          "affects_rules": ["TRANS_T1", "TRANS_T2", "TRANS_T3", "TRANS_T4", "TRANS_T5"],
+          "action": "skip_analysis",
+          "source": "Manual transmission fundamental design"
+        },
+        {
+          "id": "mt-clutch-wear-stft",
+          "description": "Worn clutch may cause RPM flares during gear changes. This shows as brief RPM spike in data but is not an engine/ECU fault — it's a mechanical clutch issue",
+          "affects_rules": ["COMB_R1"],
+          "action": "informational_note",
+          "source": "Manual transmission clutch wear behavior"
+        }
+      ],
+      "common_failures": [
+        {
+          "id": "mt-clutch-wear",
+          "component": "Clutch Disc / Pressure Plate",
+          "typical_mileage_km": [80000, 180000],
+          "symptoms_in_obd": {
+            "rpm_oscillation": "RPM rises faster than speed during acceleration (slipping clutch)"
+          },
+          "dtc_codes": [],
+          "severity": "moderate",
+          "repair_cost_estimate_myr": [800, 2000],
+          "source": "Mechanical wear item; all manual transmissions"
+        }
+      ],
+      "used_by_variants": [
+        "toyota-hilux-28d-6mt",
+        "honda-civic-15t-6mt",
+        "various-manual-variants"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import VehicleSelector from '../components/VehicleSelector.astro';
+import Dashboard from '../components/Dashboard.astro';
+import SymptomChecker from '../components/SymptomChecker.astro';
+import FluidWarning from '../components/FluidWarning.astro';
+import TransmissionExplorer from '../components/TransmissionExplorer.astro';
+import KnownIssues from '../components/KnownIssues.astro';
+import Pricing from '../components/Pricing.astro';
+import Trust from '../components/Trust.astro';
+import Location from '../components/Location.astro';
+import SeoFooter from '../components/SeoFooter.astro';
+import Footer from '../components/Footer.astro';
+import Schema from '../components/Schema.astro';
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: 'Gearbox Specialist — OneX Transmission',
+  description: 'Pakar gearbox dan transmisi #1 di Malaysia. Overhaul, repair, diagnostic gearbox CVT, AT, DCT untuk semua jenama kereta.',
+  url: 'https://gearboxspecialist.com.my',
+  telephone: '+601131051677',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Lot 3602, Jln Hj Abdul Manan, Kg Jawa',
+    addressLocality: 'Klang',
+    addressRegion: 'Selangor',
+    postalCode: '41000',
+    addressCountry: 'MY',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 3.0038783,
+    longitude: 101.4978288,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '09:00',
+    closes: '18:00',
+  },
+  areaServed: ['Shah Alam', 'Klang', 'Petaling Jaya', 'Subang Jaya', 'Puchong', 'Selangor'],
+  priceRange: 'RM 50 – RM 12,000',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    bestRating: '5',
+    ratingCount: '127',
+  },
+};
+---
+
+<Base title="Pakar Gearbox & Transmisi #1 Malaysia | Gearbox Specialist Shah Alam" description="Bengkel gearbox pakar di Selangor. Overhaul, repair, diagnostic gearbox CVT, AT, DCT untuk Perodua, Proton, Toyota, Honda dan semua jenama. Data-driven diagnosis.">
+  <Schema slot="head" data={localBusiness} />
+  <Schema slot="head" data={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Gearbox Specialist — OneX Transmission',
+    url: 'https://gearboxspecialist.com.my',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://gearboxspecialist.com.my/kereta/{search_term_string}/',
+      'query-input': 'required name=search_term_string',
+    },
+  }} />
+  <Nav />
+  <main>
+    <Hero />
+    <VehicleSelector />
+    <Dashboard />
+    <SymptomChecker />
+    <FluidWarning />
+    <TransmissionExplorer />
+    <KnownIssues />
+    <Pricing />
+    <Trust />
+    <Location />
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { symptomPages, getSymptomData } from '../../data';
+
+export function getStaticPaths() {
+  return symptomPages.map((page) => ({
+    params: { symptom: page.slug },
+    props: { ...page, issues: getSymptomData(page.slug) },
+  }));
+}
+
+const { title, description, issues, faq } = Astro.props;
+
+const faqSchema = faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+---
+
+<Base title={`${title} — Punca & Cara Baiki 2026`} description={description}>
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Gejala', href: '/gejala/' },
+        { label: title },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">{title}</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">{description}</p>
+
+      <!-- Issue list -->
+      {issues.length > 0 ? (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Punca Biasa &amp; Kos Baiki</h2>
+          <div class="divide-y divide-line">
+            {issues.map((issue: any) => (
+              <div class="py-5 first:pt-0">
+                <div class="flex flex-wrap items-center gap-3 mb-1">
+                  <span class:list={[
+                    'text-xs font-mono uppercase tracking-wider px-2 py-0.5',
+                    issue.severity === 'moderate' ? 'bg-warm/10 text-warm' :
+                    issue.severity === 'serious' ? 'bg-danger/10 text-danger' :
+                    'bg-accent/10 text-accent'
+                  ]}>
+                    {issue.severity}
+                  </span>
+                  {issue.costRange[1] > 0 && (
+                    <span class="text-xs font-mono text-muted">
+                      RM {issue.costRange[0].toLocaleString()}&ndash;{issue.costRange[1].toLocaleString()}
+                    </span>
+                  )}
+                </div>
+                <h3 class="text-heading font-medium">{issue.title}</h3>
+                <p class="text-sm text-body mt-1 leading-relaxed max-w-3xl">{issue.explanation}</p>
+                {issue.action && (
+                  <p class="text-sm text-muted mt-2">{issue.action}</p>
+                )}
+                {issue.cars.length > 0 && (
+                  <p class="text-xs text-muted mt-2">
+                    Kereta terjejas: {issue.cars.join(', ')}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section class="mt-12">
+          <p class="text-muted">Tiada data spesifik untuk gejala ini. Hubungi kami untuk diagnosis percuma.</p>
+        </section>
+      )}
+
+      <!-- Symptom navigation -->
+      <section class="mt-16">
+        <h2 class="text-heading text-lg font-semibold mb-4">Gejala Gearbox Lain</h2>
+        <div class="flex flex-wrap gap-2">
+          {symptomPages.map((p: any) => (
+            <a
+              href={`/gejala/${p.slug}/`}
+              class:list={[
+                'text-sm px-3 py-1.5 border transition-colors',
+                p.slug === Astro.params.symptom
+                  ? 'border-accent text-accent bg-accent/5'
+                  : 'border-line text-muted hover:text-heading hover:border-heading'
+              ]}
+            >
+              {p.title}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      {faq && faq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — {title}</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {faq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Diagnostic tool -->
+      <section class="mt-12 p-5 bg-surface border border-line max-w-3xl">
+        <p class="text-sm text-body leading-relaxed">Nak sahkan simptom ini sebelum ke bengkel? Guna <a href="https://www.bykiofficial.com" rel="nofollow" class="text-accent hover:underline">Byki OBD2 Scanner</a> untuk scan error code gearbox terus dari telefon anda. Atau <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book diagnostic</a> dengan juruteknik kami.</p>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox kereta anda ada simptom ini?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami sekarang untuk diagnosis awal percuma.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20gearbox%20kereta%20saya%20${encodeURIComponent(title)}.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

@@ -1,0 +1,2869 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Vehicle-specific maintenance specifications for BYKI V16. Covers 46 variants across 12 brands in the Malaysian/ASEAN market. All intervals calibrated for tropical climate conditions.",
+    "total_specs": 46,
+    "sources": [
+      "Manufacturer owner's manuals and service schedules",
+      "Perodua/Proton/Toyota/Honda official maintenance guides (Malaysian editions)",
+      "SAE oil and fluid specifications",
+      "Workshop experience in Malaysian tropical climate",
+      "Paultan.org, zerotohundred.com community data"
+    ],
+    "design_notes": "Severe-duty intervals reflect Malaysian conditions: high ambient temp (28-38°C), frequent stop-go traffic, dusty conditions in some areas. Battery life estimates account for tropical heat degradation."
+  },
+  "specs": [
+    {
+      "variant_id": "perodua-myvi-15-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-VE engine. 0W-20 mandatory for fuel economy and VVT-i operation. 5W-30 acceptable in older models or hard-use."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil", "Any non-CVT fluid"],
+        "notes": "CVT fluid is NOT interchangeable with ATF. Wrong fluid WILL destroy the CVT belt and pulleys."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.3,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "SLLC is silicate-free. Do not mix with green/blue conventional coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Iridium plugs — do not re-gap. Replace as set."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element. Inspect at every service."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Hygroscopic — absorbs moisture in humid Malaysian climate. Change every 2 years regardless of mileage."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Malaysian heat significantly reduces battery life vs temperate climates. Test annually after Year 2."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single serpentine belt drives all accessories. Check for cracking/glazing."
+      }
+    },
+    {
+      "variant_id": "perodua-myvi-13-4at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "K3-VE engine (pre-DNGA). 5W-30 is factory spec. 0W-20 acceptable for newer API grades."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 5.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "4-speed AT. Standard ATF WS is the correct fluid."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Do not mix coolant types."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso K20HR-U11 (Nickel)",
+        "alternative": "NGK BKR6E-11",
+        "gap_mm": 1.1,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Nickel plugs — shorter interval than iridium. Can be re-gapped."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Test annually after Year 2."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Older Myvi belt may need earlier replacement."
+      }
+    },
+    {
+      "variant_id": "perodua-myvi-13-cvt-dnga",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1KR-VE engine (DNGA). 0W-20 required for VVT-i."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Same Super CVT-i as Myvi 1.5."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.6,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Smaller engine — slightly less coolant capacity."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder engine — only 3 spark plugs needed."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "38B19L",
+        "cca": 280,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Smaller battery for 1.3L DNGA. Eco-Idle system relies on healthy battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "DNGA belt design."
+      }
+    },
+    {
+      "variant_id": "perodua-axia-10-4at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 2.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1KR-DE/VE 1.0L 3-cylinder. Low oil capacity — critical to check level regularly."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 5.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "4-speed AT."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.2,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Small engine — monitor coolant level carefully."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK LKAR7AIX-11",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder. Iridium plugs."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3",
+        "change_interval_months": 24,
+        "notes": "Basic brake system."
+      },
+      "battery": {
+        "oem_spec": "38B19L",
+        "cca": 280,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Small battery. Test annually after Year 2."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "perodua-axia-12-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "3NR-VE DNGA 1.2L 3-cylinder. 0W-20 for VVT-i."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Super CVT-i. Never use ATF."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.4,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "DNGA platform coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder. Iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "38B19L",
+        "cca": 280,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Eco-Idle equipped — healthy battery critical."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "DNGA belt."
+      }
+    },
+    {
+      "variant_id": "perodua-bezza-10-4at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 2.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1KR-VE 1.0L. Same as Axia 1.0."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 5.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid"],
+        "notes": "4-speed AT."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.2,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Same as Axia platform."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK LKAR7AIX-11",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3",
+        "change_interval_months": 24,
+        "notes": "Basic system."
+      },
+      "battery": {
+        "oem_spec": "38B19L",
+        "cca": 280,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Small battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "perodua-bezza-13-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1NR-VE 1.3L DNGA. 0W-20 for VVT-i."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Super CVT-i."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.6,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "DNGA platform."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "4-cylinder 1.3L NR engine."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Eco-Idle equipped."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "DNGA belt."
+      }
+    },
+    {
+      "variant_id": "perodua-ativa-10t-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.3,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1KR-VET 1.0L turbo. Turbo engines are harder on oil — consider severe-duty interval for city driving."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid (D-CVT)",
+        "oem_spec": "Daihatsu D-CVT Fluid",
+        "alternatives": ["Toyota CVT Fluid FE"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "D-CVT with split gear. Must use D-CVT compatible fluid."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.0,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Turbo engine generates more heat — ensure coolant level is always maintained."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXU22C (Iridium)",
+        "alternative": "NGK SILKAR8C8",
+        "gap_mm": 0.8,
+        "change_interval_km": 60000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder turbo. Tighter gap for turbo. Shorter interval than NA engines due to boost pressure."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo air filter — clean air is critical for turbo longevity."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "44B19L",
+        "cca": 310,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Eco-Idle with Smart Charge."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "DNGA turbo belt."
+      }
+    },
+    {
+      "variant_id": "perodua-aruz-15-4at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-VE 1.5L. Same engine as Myvi 1.5 but in heavier vehicle — may benefit from severe-duty intervals."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 6.0,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "4-speed AT. Heavier vehicle — consider more frequent changes."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.5,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "7-seater MPV — engine works harder, monitor coolant level."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Same as Myvi 1.5."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavier vehicle — brake fluid maintenance critical."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger battery for 7-seater accessories."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "perodua-alza-15-4at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "3SZ-VE 1.5L (pre-DNGA). 5W-30 is factory spec."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 5.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid"],
+        "notes": "4-speed AT. Old-gen Alza."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.6,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "MPV — monitor coolant level with full passenger load."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso K20HR-U11 (Nickel)",
+        "alternative": "NGK BKR6E-11",
+        "gap_mm": 1.1,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Nickel plugs on older 3SZ-VE."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger battery for MPV."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Older platform belt."
+      }
+    },
+    {
+      "variant_id": "perodua-alza-15-5mt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "3SZ-VE 1.5L. Same engine as Alza 4AT."
+      },
+      "transmission_fluid": {
+        "type": "Manual gear oil",
+        "oem_spec": "75W-85 GL-4",
+        "alternatives": ["Toyota Manual Transmission Gear Oil LV"],
+        "capacity_liters": 2.0,
+        "change_interval_km": 60000,
+        "NEVER_use": ["ATF", "CVT fluid", "GL-5 gear oil (may attack synchros)"],
+        "notes": "5-speed manual. GL-4 only — GL-5 additives can damage brass synchromesh rings."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.6,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Same as Alza 4AT."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso K20HR-U11 (Nickel)",
+        "alternative": "NGK BKR6E-11",
+        "gap_mm": 1.1,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Same as Alza 4AT."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Same as Alza 4AT."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Older platform belt."
+      }
+    },
+    {
+      "variant_id": "perodua-alza-15-cvt-dnga",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-VE 1.5L DNGA platform. 0W-20 for VVT-i."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid (D-CVT)",
+        "oem_spec": "Daihatsu D-CVT Fluid / Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "D-CVT with split gear mechanism."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.3,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "DNGA platform."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "4-cylinder NR engine. Iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Eco-Idle equipped."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "DNGA belt."
+      }
+    },
+    {
+      "variant_id": "proton-saga-13-4at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Proton VVT 1.3L. 5W-30 is factory recommendation."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Proton ATF",
+        "alternatives": ["Punch AT Fluid"],
+        "capacity_liters": 5.5,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "Punch Powertrain 4AT."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Proton uses green coolant. Do not mix with pink/blue."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZKAR6AP-11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Proton VVT engine. Iridium plugs."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard Proton battery spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "proton-saga-13-5mt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Same Proton VVT 1.3L engine as 4AT variant."
+      },
+      "transmission_fluid": {
+        "type": "Manual gear oil",
+        "oem_spec": "75W-85 GL-4",
+        "alternatives": ["Proton Manual Transmission Fluid"],
+        "capacity_liters": 2.0,
+        "change_interval_km": 60000,
+        "NEVER_use": ["ATF", "CVT fluid", "GL-5"],
+        "notes": "5-speed manual. GL-4 spec only."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Same as Saga 4AT."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZKAR6AP-11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Same engine as 4AT."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "proton-persona-16-cvt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Proton VVT 1.6L."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Proton CVT Fluid",
+        "alternatives": ["Punch CVT Fluid"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Punch Powertrain CVT. Must use CVT-specific fluid."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.2,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Green coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZKAR6AP-11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Proton VVT 1.6 engine."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger battery for 1.6L variant."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "proton-iriz-16-cvt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Proton VVT 1.6L. Same as Persona."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Proton CVT Fluid",
+        "alternatives": ["Punch CVT Fluid"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Punch CVT."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.2,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Same as Persona."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZKAR6AP-11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Same as Persona 1.6."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Hatchback — slightly smaller battery than Persona."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "proton-iriz-13-cvt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 3.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Proton VVT 1.3L. Same engine as Saga."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Proton CVT Fluid",
+        "alternatives": ["Punch CVT Fluid"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Punch CVT."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Same as Saga 1.3."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZKAR6AP-11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Proton VVT 1.3."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "proton-exora-16-cvt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "SN",
+        "capacity_with_filter_liters": 4.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Proton CFE 1.6T (turbo). Higher oil capacity for turbo. Use severe-duty interval in city traffic."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Proton CVT Fluid",
+        "alternatives": ["Punch CVT Fluid"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Punch CVT handling turbocharged torque — fluid changes are critical."
+      },
+      "coolant": {
+        "type": "Proton Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.0,
+        "first_change_km": 100000,
+        "subsequent_change_km": 50000,
+        "notes": "Turbo MPV — larger cooling system. Monitor coolant level closely."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK ILKAR7B11 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.9,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Turbo engine — shorter plug interval. Tighter gap than NA."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo — clean air critical."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "MPV with turbo — larger battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Turbo engine belt."
+      }
+    },
+    {
+      "variant_id": "proton-x50-15t-7dct",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 4.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Geely JLH-3G15TD 1.5T. Turbo GDI — quality oil critical. 0W-20 for fuel economy."
+      },
+      "transmission_fluid": {
+        "type": "DCT Fluid (wet clutch)",
+        "oem_spec": "Geely DCT Fluid",
+        "alternatives": ["Pentosin FFL-4"],
+        "capacity_liters": 5.7,
+        "change_interval_km": 60000,
+        "NEVER_use": ["ATF", "CVT fluid", "Manual gear oil"],
+        "notes": "Getrag 7DCT wet clutch. Must use DCT-specific fluid. Wrong fluid will damage clutch packs."
+      },
+      "coolant": {
+        "type": "Geely Long Life Coolant",
+        "color": "red/pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Turbo GDI — larger cooling system with intercooler circuit."
+      },
+      "spark_plugs": {
+        "oem_part": "Bosch FR7NPP332 (Iridium)",
+        "alternative": "NGK SILKAR8C8",
+        "gap_mm": 0.7,
+        "change_interval_km": 40000,
+        "torque_nm": 22,
+        "quantity": 3,
+        "notes": "3-cylinder turbo GDI. Tight gap for high boost pressure. Carbon buildup from GDI may foul plugs."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo intake — clean air critical for turbo and intercooler."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "DOT 4 recommended for higher performance braking."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "SUV with many electronic systems."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Geely engine belt system."
+      }
+    },
+    {
+      "variant_id": "proton-x70-15t-7dct",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 4.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Same Geely 1.5T GDI as X50 (post-MC). Heavier vehicle — consider severe-duty interval."
+      },
+      "transmission_fluid": {
+        "type": "DCT Fluid (wet clutch)",
+        "oem_spec": "Geely DCT Fluid",
+        "alternatives": ["Pentosin FFL-4"],
+        "capacity_liters": 5.7,
+        "change_interval_km": 60000,
+        "NEVER_use": ["ATF", "CVT fluid", "Manual gear oil"],
+        "notes": "Same Getrag 7DCT as X50."
+      },
+      "coolant": {
+        "type": "Geely Long Life Coolant",
+        "color": "red/pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 7.0,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Larger SUV — bigger cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "Bosch FR7NPP332 (Iridium)",
+        "alternative": "NGK SILKAR8C8",
+        "gap_mm": 0.7,
+        "change_interval_km": 40000,
+        "torque_nm": 22,
+        "quantity": 3,
+        "notes": "Same 3-cylinder turbo GDI as X50."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo — clean air critical."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavier SUV — DOT 4 recommended."
+      },
+      "battery": {
+        "oem_spec": "65D26L",
+        "cca": 480,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger SUV with more electronics."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Geely engine belt."
+      }
+    },
+    {
+      "variant_id": "proton-x70-18t-8at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 4.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Geely JLH-4G18TD 1.8T GDI. Larger turbo engine — higher oil capacity."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Aisin ATF AWF8",
+        "alternatives": ["Toyota ATF WS"],
+        "capacity_liters": 7.2,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "DCT fluid", "Manual gear oil"],
+        "notes": "Aisin 8-speed AT (pre-MC X70). Standard ATF, not DCT fluid."
+      },
+      "coolant": {
+        "type": "Geely Long Life Coolant",
+        "color": "red/pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 7.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "1.8T has larger cooling requirements."
+      },
+      "spark_plugs": {
+        "oem_part": "Bosch YR7NEI332S (Iridium)",
+        "alternative": "NGK SILKAR8C8",
+        "gap_mm": 0.7,
+        "change_interval_km": 40000,
+        "torque_nm": 22,
+        "quantity": 4,
+        "notes": "4-cylinder 1.8T GDI. Turbo GDI plug interval."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo intake."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy SUV — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "65D26L",
+        "cca": 480,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Same as X70 7DCT."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Geely 1.8T belt."
+      }
+    },
+    {
+      "variant_id": "proton-s70-15t-7dct",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 4.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Same Geely 1.5T GDI as X50/X70 MC."
+      },
+      "transmission_fluid": {
+        "type": "DCT Fluid (wet clutch)",
+        "oem_spec": "Geely DCT Fluid",
+        "alternatives": ["Pentosin FFL-4"],
+        "capacity_liters": 5.7,
+        "change_interval_km": 60000,
+        "NEVER_use": ["ATF", "CVT fluid", "Manual gear oil"],
+        "notes": "Same Getrag 7DCT."
+      },
+      "coolant": {
+        "type": "Geely Long Life Coolant",
+        "color": "red/pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Sedan platform — same as X50."
+      },
+      "spark_plugs": {
+        "oem_part": "Bosch FR7NPP332 (Iridium)",
+        "alternative": "NGK SILKAR8C8",
+        "gap_mm": 0.7,
+        "change_interval_km": 40000,
+        "torque_nm": 22,
+        "quantity": 3,
+        "notes": "3-cylinder turbo GDI."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo intake."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "DOT 4 recommended."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Sedan variant."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Geely 1.5T belt."
+      }
+    },
+    {
+      "variant_id": "toyota-vios-15-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-FE 1.5L Dual VVT-i. 0W-20 mandatory per Toyota Malaysia."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.5,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Toyota K-CVT. Never use ATF."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.1,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Toyota SLLC pink. Do not mix."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Long-life iridium plugs."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard Toyota sedan battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "toyota-vios-15-4at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-FE. Same engine as CVT variant."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 6.2,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid"],
+        "notes": "Aisin U340E 4AT. Standard ATF WS."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.1,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Same as CVT variant."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Same engine."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "toyota-yaris-15-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2NR-FE. Same spec as Vios CVT — shared platform."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.5,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Same K-CVT as Vios."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.1,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Same platform as Vios."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso IXEH20ETT (Iridium)",
+        "alternative": "NGK DILKAR7C9H",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Same engine as Vios."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Same as Vios."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Same platform."
+      }
+    },
+    {
+      "variant_id": "toyota-camry-25-8at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["0W-16", "5W-30"],
+        "api_spec": "SP / GF-6A",
+        "capacity_with_filter_liters": 4.8,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "A25A-FKS 2.5L Dynamic Force. 0W-20 preferred. 0W-16 acceptable."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 8.0,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Dexron III"],
+        "notes": "Aisin Direct-Shift 8AT. Toyota ATF WS only."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.6,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Larger 2.5L engine."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso FK20HQR8 (Iridium Twin-Tip)",
+        "alternative": "NGK DILKAR8A8",
+        "gap_mm": 0.8,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Dynamic Force engine. Long-life twin-tip iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Larger filter element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Premium vehicle — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Premium sedan."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Toyota belt."
+      }
+    },
+    {
+      "variant_id": "toyota-hilux-28d-6at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-30"],
+        "api_spec": "CK-4 / JASO DL-1",
+        "capacity_with_filter_liters": 8.3,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1GD-FTV 2.8L diesel turbo. MUST use diesel-rated oil CK-4 / DL-1. High oil capacity — critical to check level."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 10.4,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "Aisin AC60 6AT. Heavy-duty truck AT — large fluid volume."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 8.5,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Diesel turbo generates significant heat. Large cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "N/A — diesel engine",
+        "alternative": "N/A",
+        "gap_mm": null,
+        "change_interval_km": null,
+        "torque_nm": null,
+        "quantity": 0,
+        "notes": "Diesel engine — no spark plugs. Has glow plugs instead: Denso DG-187 or equivalent, replace every 100,000 km."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Diesel with turbo — clean air critical. Off-road use requires more frequent changes."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy truck — DOT 4 required."
+      },
+      "battery": {
+        "oem_spec": "80D26L",
+        "cca": 550,
+        "typical_life_years_malaysia": [2, 4],
+        "notes": "Diesel starter draws high current. Larger battery. Dual battery on some variants."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Heavy-duty diesel belt."
+      }
+    },
+    {
+      "variant_id": "toyota-fortuner-28d-6at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-30"],
+        "api_spec": "CK-4 / JASO DL-1",
+        "capacity_with_filter_liters": 8.3,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "1GD-FTV 2.8L diesel turbo. Same engine as Hilux."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Toyota ATF WS",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 10.4,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "Same Aisin AC60 6AT as Hilux."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 9.0,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Slightly larger cooling system than Hilux for SUV duty."
+      },
+      "spark_plugs": {
+        "oem_part": "N/A — diesel engine",
+        "alternative": "N/A",
+        "gap_mm": null,
+        "change_interval_km": null,
+        "torque_nm": null,
+        "quantity": 0,
+        "notes": "Diesel engine — glow plugs: Denso DG-187, replace every 100,000 km."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Same as Hilux diesel."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy SUV."
+      },
+      "battery": {
+        "oem_spec": "80D26L",
+        "cca": 550,
+        "typical_life_years_malaysia": [2, 4],
+        "notes": "Same diesel battery as Hilux."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Same as Hilux."
+      }
+    },
+    {
+      "variant_id": "toyota-corolla-18-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.7,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "2ZR-FE 1.8L Dual VVT-i. 0W-20 for VVT-i operation."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Toyota CVT Fluid FE",
+        "alternatives": ["Aisin CVT Fluid CFEx"],
+        "capacity_liters": 6.8,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF Dexron III/IV", "Conventional gear oil"],
+        "notes": "Toyota K-CVT. Never use ATF."
+      },
+      "coolant": {
+        "type": "Toyota Super Long Life Coolant (SLLC)",
+        "color": "pink",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.8,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "1.8L engine — slightly larger cooling capacity."
+      },
+      "spark_plugs": {
+        "oem_part": "Denso FK20HQR8 (Iridium)",
+        "alternative": "NGK DILKAR8A8",
+        "gap_mm": 0.9,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "Long-life iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard sedan battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "honda-city-15-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 3.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Honda L15Z 1.5L i-VTEC. 0W-20 per Honda Malaysia service manual."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Honda HCF-2",
+        "alternatives": [],
+        "capacity_liters": 5.4,
+        "change_interval_km": 40000,
+        "NEVER_use": ["Honda ATF-Z1", "ATF DW-1", "Any non-HCF-2 fluid"],
+        "notes": "Honda CVT MUST use HCF-2 only. HCF-2 is NOT the same as Honda ATF. Wrong fluid will cause judder and failure."
+      },
+      "coolant": {
+        "type": "Honda Type 2 Coolant (e-Coolant)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.2,
+        "first_change_km": 200000,
+        "subsequent_change_km": 100000,
+        "notes": "Honda blue coolant. Very long-life formula. Do not mix with green/pink."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK DILZKAR7C11S (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Long-life iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3",
+        "change_interval_months": 36,
+        "notes": "Honda specifies 3-year interval, but 2-year is recommended in Malaysian humidity."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard Honda sedan battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "honda-civic-15t-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 3.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Honda L15B7 1.5L VTEC Turbo. Turbo engine — quality oil essential. 0W-20 per Honda."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Honda HCF-2",
+        "alternatives": [],
+        "capacity_liters": 5.4,
+        "change_interval_km": 40000,
+        "NEVER_use": ["Honda ATF-Z1", "ATF DW-1", "Any non-HCF-2 fluid"],
+        "notes": "Must use HCF-2 only. Turbo torque is harder on CVT — timely fluid changes critical."
+      },
+      "coolant": {
+        "type": "Honda Type 2 Coolant (e-Coolant)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.8,
+        "first_change_km": 200000,
+        "subsequent_change_km": 100000,
+        "notes": "Turbo — slightly larger cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR7B11 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.8,
+        "change_interval_km": 40000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Turbo engine — shorter plug interval, tighter gap than NA City."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo intake."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Performance sedan — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger battery for Civic."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "honda-hrv-18-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 3.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Honda R18Z 1.8L i-VTEC. 0W-20 per Honda."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Honda HCF-2",
+        "alternatives": [],
+        "capacity_liters": 5.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["Honda ATF-Z1", "ATF DW-1", "Any non-HCF-2 fluid"],
+        "notes": "Must use HCF-2. SUV duty harder on CVT."
+      },
+      "coolant": {
+        "type": "Honda Type 2 Coolant (e-Coolant)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.4,
+        "first_change_km": 200000,
+        "subsequent_change_km": 100000,
+        "notes": "Honda blue."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK DILZKAR7C11S (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "NA 1.8L. Long-life iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "SUV — larger battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "honda-crv-15t-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 3.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Honda L15B7 1.5L VTEC Turbo. Same as Civic turbo in heavier SUV — consider severe-duty interval."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Honda HCF-2",
+        "alternatives": [],
+        "capacity_liters": 5.6,
+        "change_interval_km": 40000,
+        "NEVER_use": ["Honda ATF-Z1", "ATF DW-1", "Any non-HCF-2 fluid"],
+        "notes": "Must use HCF-2 only. Heavy SUV — CVT fluid changes critical."
+      },
+      "coolant": {
+        "type": "Honda Type 2 Coolant (e-Coolant)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.2,
+        "first_change_km": 200000,
+        "subsequent_change_km": 100000,
+        "notes": "Turbo SUV — larger cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR7B11 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.8,
+        "change_interval_km": 40000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Turbo — shorter interval, tighter gap."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo intake."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy SUV — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "65D26L",
+        "cca": 480,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger SUV with extensive electronics."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "nissan-almera-10t-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.2,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Nissan HR10DET 1.0L turbo 3-cylinder. Small turbo engine — oil quality critical."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Nissan CVT Fluid NS-3",
+        "alternatives": [],
+        "capacity_liters": 6.2,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF", "NS-2 (older spec)", "Conventional gear oil"],
+        "notes": "Jatco CVT7. Must use NS-3. NS-2 is NOT backward compatible."
+      },
+      "coolant": {
+        "type": "Nissan Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Nissan blue coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR7F11 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.8,
+        "change_interval_km": 40000,
+        "torque_nm": 18,
+        "quantity": 3,
+        "notes": "3-cylinder turbo. Shorter interval than NA."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Turbo — clean air critical."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "nissan-xtrail-25-cvt",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 4.6,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Nissan QR25DE 2.5L. 5W-30 is factory spec for QR25."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Nissan CVT Fluid NS-3",
+        "alternatives": [],
+        "capacity_liters": 7.4,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF", "NS-2", "Conventional gear oil"],
+        "notes": "Jatco CVT8. Larger CVT for 2.5L. NS-3 only."
+      },
+      "coolant": {
+        "type": "Nissan Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 7.0,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "SUV — larger cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK PLFR5A-11 (Platinum)",
+        "alternative": "Denso PK20PR-P8",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 25,
+        "quantity": 4,
+        "notes": "QR25 uses platinum plugs."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Larger filter for 2.5L."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "SUV — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "SUV battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "nissan-serena-20-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 3.8,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Nissan MR20DD 2.0L GDI. 0W-20 preferred."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Nissan CVT Fluid NS-3",
+        "alternatives": [],
+        "capacity_liters": 7.4,
+        "change_interval_km": 40000,
+        "NEVER_use": ["ATF", "NS-2", "Conventional gear oil"],
+        "notes": "Jatco CVT8. NS-3 only."
+      },
+      "coolant": {
+        "type": "Nissan Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.5,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "MPV cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK DILZKAR6A11 (Iridium)",
+        "alternative": "Denso FK20HQR8",
+        "gap_mm": 1.1,
+        "change_interval_km": 100000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "MR20DD GDI — long-life iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "MPV battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "hyundai-elantra-16-6at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20", "5W-20"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 3.8,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Hyundai Gamma 1.6 GDi. 5W-30 per Hyundai Malaysia."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Hyundai/Kia ATF SP-IV",
+        "alternatives": ["SP-IV RR"],
+        "capacity_liters": 7.1,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Dexron III"],
+        "notes": "Hyundai Transys 6AT. SP-IV specific."
+      },
+      "coolant": {
+        "type": "Hyundai Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Hyundai green coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR8C6 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.8,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "GDI engine — shorter plug interval due to direct injection carbon buildup."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Hyundai specifies DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard Hyundai sedan."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "kia-cerato-16-6at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20", "5W-20"],
+        "api_spec": "SP / GF-6",
+        "capacity_with_filter_liters": 3.8,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Kia Gamma 1.6 GDi. Same engine family as Elantra."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Hyundai/Kia ATF SP-IV",
+        "alternatives": ["SP-IV RR"],
+        "capacity_liters": 7.1,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Dexron III"],
+        "notes": "Same Hyundai Transys 6AT."
+      },
+      "coolant": {
+        "type": "Kia Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Same as Hyundai."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR8C6 (Iridium)",
+        "alternative": "Denso IXU22C",
+        "gap_mm": 0.8,
+        "change_interval_km": 40000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "GDI engine — same as Elantra."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Standard spec."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "mazda-3-20-6at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 4.2,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Mazda SkyActiv-G 2.0L. 0W-20 per Mazda for SkyActiv fuel economy."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Mazda ATF FZ",
+        "alternatives": [],
+        "capacity_liters": 7.6,
+        "change_interval_km": 80000,
+        "NEVER_use": ["CVT fluid", "Dexron III"],
+        "notes": "SkyActiv-Drive 6AT. Mazda ATF FZ is specific — longer interval than most."
+      },
+      "coolant": {
+        "type": "Mazda FL22 Long Life Coolant",
+        "color": "green (fluorescent)",
+        "concentration": "55/45 premixed",
+        "capacity_liters": 5.8,
+        "first_change_km": 192000,
+        "subsequent_change_km": 96000,
+        "notes": "Mazda FL22 is specific. Do not mix with other coolant types."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK ILKAR7L11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "SkyActiv-G high compression engine. Long-life iridium."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "SkyActiv air filter."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Mazda specifies DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "i-stop system requires healthy battery."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "SkyActiv belt."
+      }
+    },
+    {
+      "variant_id": "mazda-cx5-20-6at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 4.2,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Mazda SkyActiv-G 2.0L. Same engine as Mazda 3 in heavier SUV."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Mazda ATF FZ",
+        "alternatives": [],
+        "capacity_liters": 7.6,
+        "change_interval_km": 80000,
+        "NEVER_use": ["CVT fluid", "Dexron III"],
+        "notes": "Same SkyActiv-Drive 6AT."
+      },
+      "coolant": {
+        "type": "Mazda FL22 Long Life Coolant",
+        "color": "green (fluorescent)",
+        "concentration": "55/45 premixed",
+        "capacity_liters": 6.2,
+        "first_change_km": 192000,
+        "subsequent_change_km": 96000,
+        "notes": "SUV — slightly more coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK ILKAR7L11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 100000,
+        "torque_nm": 18,
+        "quantity": 4,
+        "notes": "Same as Mazda 3."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Larger filter."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "SUV — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "65D26L",
+        "cca": 480,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger SUV with i-stop."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "SkyActiv belt."
+      }
+    },
+    {
+      "variant_id": "mitsubishi-xpander-15-4at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["0W-20"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 3.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Mitsubishi 4A91 1.5L MIVEC. 5W-30 per Mitsubishi Malaysia."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Mitsubishi DiaQueen ATF J3",
+        "alternatives": ["ATF SP-III"],
+        "capacity_liters": 6.0,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "INVECS-III 4AT."
+      },
+      "coolant": {
+        "type": "Mitsubishi Super Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 5.5,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Mitsubishi green coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK LZFR6AI (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.1,
+        "change_interval_km": 60000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "MIVEC engine."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "MPV."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "mitsubishi-triton-24d-5at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "CK-4 / DL-1",
+        "capacity_with_filter_liters": 7.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Mitsubishi 4N15 2.4L diesel turbo MIVEC. Diesel-rated oil mandatory."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Mitsubishi DiaQueen ATF SP-III",
+        "alternatives": ["Aisin AFW+"],
+        "capacity_liters": 9.0,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "Aisin A750F 5AT. Heavy-duty truck AT."
+      },
+      "coolant": {
+        "type": "Mitsubishi Super Long Life Coolant",
+        "color": "green",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 8.0,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Diesel turbo — large cooling system."
+      },
+      "spark_plugs": {
+        "oem_part": "N/A — diesel engine",
+        "alternative": "N/A",
+        "gap_mm": null,
+        "change_interval_km": null,
+        "torque_nm": null,
+        "quantity": 0,
+        "notes": "Diesel engine — glow plugs: replace every 100,000 km."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Diesel turbo — clean air critical. Off-road use requires more frequent changes."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy truck."
+      },
+      "battery": {
+        "oem_spec": "80D26L",
+        "cca": 550,
+        "typical_life_years_malaysia": [2, 4],
+        "notes": "Diesel starter — high CCA required."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Heavy-duty diesel belt."
+      }
+    },
+    {
+      "variant_id": "ford-ranger-22d-6at",
+      "engine_oil": {
+        "grade": "5W-30",
+        "alternative_grades": ["5W-40"],
+        "api_spec": "CK-4 / A5/B5",
+        "capacity_with_filter_liters": 7.0,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Ford Duratorq 2.2L TDCi diesel turbo. Ford A5/B5 spec or CK-4."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Ford Mercon ULV",
+        "alternatives": ["Mercon LV"],
+        "capacity_liters": 10.0,
+        "change_interval_km": 60000,
+        "NEVER_use": ["CVT fluid", "Dexron III", "Manual gear oil"],
+        "notes": "Ford 6R80 6AT. Mercon ULV specific."
+      },
+      "coolant": {
+        "type": "Ford Motorcraft Orange Coolant",
+        "color": "orange",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 9.0,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Ford orange coolant. Do not mix with green/pink/blue."
+      },
+      "spark_plugs": {
+        "oem_part": "N/A — diesel engine",
+        "alternative": "N/A",
+        "gap_mm": null,
+        "change_interval_km": null,
+        "torque_nm": null,
+        "quantity": 0,
+        "notes": "Diesel engine — glow plugs: replace every 100,000 km."
+      },
+      "air_filter": {
+        "change_interval_km": 30000,
+        "severe_duty_interval_km": 15000,
+        "notes": "Diesel turbo — off-road use needs more frequent changes."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "Heavy truck."
+      },
+      "battery": {
+        "oem_spec": "80D26L",
+        "cca": 550,
+        "typical_life_years_malaysia": [2, 4],
+        "notes": "Diesel starter."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Heavy-duty diesel belt."
+      }
+    },
+    {
+      "variant_id": "suzuki-swift-14-4at",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN / SP",
+        "capacity_with_filter_liters": 3.5,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Suzuki K14B 1.4L. 0W-20 per Suzuki Malaysia."
+      },
+      "transmission_fluid": {
+        "type": "ATF",
+        "oem_spec": "Suzuki ATF 3317",
+        "alternatives": ["Toyota ATF WS"],
+        "capacity_liters": 5.5,
+        "change_interval_km": 40000,
+        "NEVER_use": ["CVT fluid", "Manual gear oil"],
+        "notes": "Aisin 4AT."
+      },
+      "coolant": {
+        "type": "Suzuki Super Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 4.8,
+        "first_change_km": 120000,
+        "subsequent_change_km": 60000,
+        "notes": "Suzuki blue coolant."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILKAR7B11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.0,
+        "change_interval_km": 60000,
+        "torque_nm": 20,
+        "quantity": 4,
+        "notes": "K14B engine."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 3 or DOT 4",
+        "change_interval_months": 24,
+        "notes": "Change every 2 years."
+      },
+      "battery": {
+        "oem_spec": "46B24L",
+        "cca": 330,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Compact car."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 80000,
+        "inspect_interval_km": 40000,
+        "notes": "Single belt."
+      }
+    },
+    {
+      "variant_id": "subaru-xv-20-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 4.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Subaru FB20 2.0L boxer. 0W-20 per Subaru. Boxer engine — check oil regularly as it sits horizontal."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Subaru CVT Fluid Lineartronic II",
+        "alternatives": [],
+        "capacity_liters": 11.0,
+        "change_interval_km": 50000,
+        "NEVER_use": ["ATF", "CVT fluid from other manufacturers"],
+        "notes": "Lineartronic CVT with chain. Must use Subaru-specific CVT fluid. Very large capacity."
+      },
+      "coolant": {
+        "type": "Subaru Super Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.0,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Subaru blue coolant. Boxer engine has unique cooling circuit."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILZKAR7B11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 23,
+        "quantity": 4,
+        "notes": "FB20 boxer. Plugs are horizontally mounted — access requires care."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element. Boxer engine air filter."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "AWD vehicle — DOT 4."
+      },
+      "battery": {
+        "oem_spec": "55D23L",
+        "cca": 420,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "AWD with Eyesight system draws more power."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Boxer engine belt."
+      }
+    },
+    {
+      "variant_id": "subaru-forester-20-cvt",
+      "engine_oil": {
+        "grade": "0W-20",
+        "alternative_grades": ["5W-30"],
+        "api_spec": "SN Plus / SP",
+        "capacity_with_filter_liters": 4.4,
+        "change_interval_km": 10000,
+        "change_interval_months": 6,
+        "severe_duty_interval_km": 5000,
+        "notes": "Subaru FB20 2.0L boxer. Same engine as XV in heavier SUV."
+      },
+      "transmission_fluid": {
+        "type": "CVT Fluid",
+        "oem_spec": "Subaru CVT Fluid Lineartronic II",
+        "alternatives": [],
+        "capacity_liters": 11.0,
+        "change_interval_km": 50000,
+        "NEVER_use": ["ATF", "CVT fluid from other manufacturers"],
+        "notes": "Same Lineartronic CVT as XV. Large capacity."
+      },
+      "coolant": {
+        "type": "Subaru Super Long Life Coolant (Blue)",
+        "color": "blue",
+        "concentration": "50/50 premixed",
+        "capacity_liters": 6.5,
+        "first_change_km": 160000,
+        "subsequent_change_km": 80000,
+        "notes": "Slightly more coolant for larger Forester."
+      },
+      "spark_plugs": {
+        "oem_part": "NGK SILZKAR7B11 (Iridium)",
+        "alternative": "Denso IXEH22TT",
+        "gap_mm": 1.0,
+        "change_interval_km": 100000,
+        "torque_nm": 23,
+        "quantity": 4,
+        "notes": "Same as XV."
+      },
+      "air_filter": {
+        "change_interval_km": 20000,
+        "severe_duty_interval_km": 10000,
+        "notes": "Paper element."
+      },
+      "brake_fluid": {
+        "spec": "DOT 4",
+        "change_interval_months": 24,
+        "notes": "AWD SUV."
+      },
+      "battery": {
+        "oem_spec": "65D26L",
+        "cca": 480,
+        "typical_life_years_malaysia": [2, 3],
+        "notes": "Larger SUV with Eyesight."
+      },
+      "drive_belt": {
+        "type": "serpentine",
+        "change_interval_km": 100000,
+        "inspect_interval_km": 40000,
+        "notes": "Boxer engine belt."
+      }
+    }
+  ]
+}

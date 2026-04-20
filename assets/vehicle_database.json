@@ -1,0 +1,1650 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "description": "Malaysian + ASEAN vehicle database for BYKI V16 OBD2 scanner. Enriched with engine/transmission profile links, climate zone, known issue IDs, and PID availability maps.",
+    "total_brands": 12,
+    "total_models": 27,
+    "total_variants": 46,
+    "source": "BYKI Workshop Diagnostic proven profiles",
+    "enrichment_version": "1.0.0",
+    "enrichment_date": "2025-01-01",
+    "enrichment_notes": "Added engine_profile_id, transmission_profile_id, climate_zone, fuel_type, cylinder_count, has_turbo, has_dpf, has_start_stop, has_smart_alternator, known_issue_ids, pid_availability per variant"
+  },
+  "brands": [
+    {
+      "id": "perodua",
+      "name": "Perodua",
+      "region": "Malaysian",
+      "models": [
+        {
+          "id": "perodua-alza",
+          "name": "Alza",
+          "variants": [
+            {
+              "id": "perodua-alza-15-4at",
+              "label": "1.5 4AT (2009–2021)",
+              "engine": "3SZ-VE 1.5L",
+              "displacement_cc": 1495,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Daihatsu/Aisin 4sp",
+              "year_from": 2009,
+              "year_to": 2021,
+              "profile_id": "perodua-pre-dnga",
+              "notes": "Older 4AT — limited OBD support",
+              "engine_profile_id": "engine-3sz-ve",
+              "transmission_profile_id": "trans-daihatsu-aisin-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PER-4AT-SHIFT-DELAY",
+                "KI-PER-4AT-TORQUE-CONV",
+                "KI-PER-3SZ-VE-TIMING-CHAIN"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0142"],
+                "notes": "Pre-DNGA — limited PID set. No module voltage via OBD, no oil temp, no trans temp."
+              }
+            },
+            {
+              "id": "perodua-alza-15-5mt",
+              "label": "1.5 5MT (2009–2021)",
+              "engine": "3SZ-VE 1.5L",
+              "displacement_cc": 1495,
+              "gearbox_type": "5MT",
+              "gearbox_family": "Manual 5-speed",
+              "year_from": 2009,
+              "year_to": 2021,
+              "profile_id": "perodua-pre-dnga",
+              "notes": "Manual transmission — no TCM",
+              "engine_profile_id": "engine-3sz-ve",
+              "transmission_profile_id": "trans-manual-5mt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PER-3SZ-VE-TIMING-CHAIN"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0142"],
+                "notes": "Pre-DNGA manual — same engine PIDs as 4AT variant, no transmission PIDs."
+              }
+            },
+            {
+              "id": "perodua-alza-15-cvt-dnga",
+              "label": "1.5 D-CVT (2022+)",
+              "engine": "2NR-VE 1.5L",
+              "displacement_cc": 1496,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Daihatsu D-CVT Split",
+              "year_from": 2022,
+              "profile_id": "perodua-dnga",
+              "notes": "DNGA platform",
+              "engine_profile_id": "engine-2nr-ve",
+              "transmission_profile_id": "trans-daihatsu-d-cvt-split",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-VVTi-RATTLE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA — good PID support. Module voltage (0x0142) confirmed. No oil temp (0x015C) or trans temp (0x01A4) via standard OBD-II."
+              }
+            }
+          ]
+        },
+        {
+          "id": "perodua-myvi",
+          "name": "Myvi",
+          "variants": [
+            {
+              "id": "perodua-myvi-13-4at",
+              "label": "1.3 4AT (2005–2017)",
+              "engine": "K3-VE / 1NR-VE",
+              "displacement_cc": 1300,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Daihatsu/Aisin 4sp",
+              "year_from": 2005,
+              "year_to": 2017,
+              "profile_id": "perodua-pre-dnga",
+              "notes": "1st/2nd gen — older 4AT",
+              "engine_profile_id": "engine-k3-ve",
+              "transmission_profile_id": "trans-daihatsu-aisin-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PER-4AT-SHIFT-DELAY",
+                "KI-PER-4AT-TORQUE-CONV"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0142"],
+                "notes": "Pre-DNGA 1st/2nd gen — basic PID set."
+              }
+            },
+            {
+              "id": "perodua-myvi-15-cvt",
+              "label": "1.5 CVT (2018+)",
+              "engine": "2NR-VE 1.5L",
+              "displacement_cc": 1496,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Daihatsu Super CVT-i",
+              "year_from": 2018,
+              "profile_id": "perodua-dnga",
+              "engine_profile_id": "engine-2nr-ve",
+              "transmission_profile_id": "trans-daihatsu-super-cvt-i",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-VVTi-RATTLE",
+                "KI-PER-DNGA-ECT-SENSOR"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA Myvi 1.5 — good PID support. Module voltage confirmed. No OBD oil/trans temp."
+              }
+            },
+            {
+              "id": "perodua-myvi-13-cvt-dnga",
+              "label": "1.3 CVT (2018+)",
+              "engine": "1NR-VE 1.3L",
+              "displacement_cc": 1300,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Daihatsu Super CVT-i",
+              "year_from": 2018,
+              "profile_id": "perodua-dnga",
+              "engine_profile_id": "engine-1nr-ve",
+              "transmission_profile_id": "trans-daihatsu-super-cvt-i",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA Myvi 1.3 — same PID support as 1.5 variant."
+              }
+            }
+          ]
+        },
+        {
+          "id": "perodua-axia",
+          "name": "Axia",
+          "variants": [
+            {
+              "id": "perodua-axia-10-4at",
+              "label": "1.0 4AT (2014–2022)",
+              "engine": "1KR-VE 1.0L",
+              "displacement_cc": 998,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Daihatsu/Aisin 4sp",
+              "year_from": 2014,
+              "year_to": 2022,
+              "profile_id": "perodua-pre-dnga",
+              "engine_profile_id": "engine-1kr-ve",
+              "transmission_profile_id": "trans-daihatsu-aisin-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 3,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PER-4AT-SHIFT-DELAY",
+                "KI-PER-4AT-TORQUE-CONV",
+                "KI-PER-1KR-VE-CARBON",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0142", "0x0110"],
+                "notes": "Pre-DNGA Axia 1.0 — basic PID set. No MAF sensor (uses MAP+IAT for load calculation)."
+              }
+            },
+            {
+              "id": "perodua-axia-12-cvt",
+              "label": "1.2 CVT (2023+)",
+              "engine": "3NR-VE 1.2L",
+              "displacement_cc": 1200,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Super CVT-i",
+              "year_from": 2023,
+              "profile_id": "perodua-dnga",
+              "engine_profile_id": "engine-3nr-ve",
+              "transmission_profile_id": "trans-daihatsu-super-cvt-i",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA Axia 2023+ — full DNGA PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "perodua-bezza",
+          "name": "Bezza",
+          "variants": [
+            {
+              "id": "perodua-bezza-10-4at",
+              "label": "1.0 4AT (2016–2019)",
+              "engine": "1KR-VE 1.0L",
+              "displacement_cc": 998,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Daihatsu/Aisin 4sp",
+              "year_from": 2016,
+              "year_to": 2019,
+              "profile_id": "perodua-pre-dnga",
+              "engine_profile_id": "engine-1kr-ve",
+              "transmission_profile_id": "trans-daihatsu-aisin-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 3,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PER-4AT-SHIFT-DELAY",
+                "KI-PER-4AT-TORQUE-CONV",
+                "KI-PER-1KR-VE-CARBON",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0142", "0x0110"],
+                "notes": "Pre-DNGA Bezza 1.0 — same limited PID set as Axia 1.0."
+              }
+            },
+            {
+              "id": "perodua-bezza-13-cvt",
+              "label": "1.3 CVT (2020+)",
+              "engine": "1NR-VE 1.3L",
+              "displacement_cc": 1300,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Super CVT-i",
+              "year_from": 2020,
+              "profile_id": "perodua-dnga",
+              "engine_profile_id": "engine-1nr-ve",
+              "transmission_profile_id": "trans-daihatsu-super-cvt-i",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA Bezza 1.3 — full DNGA PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "perodua-ativa",
+          "name": "Ativa",
+          "variants": [
+            {
+              "id": "perodua-ativa-10t-cvt",
+              "label": "1.0T D-CVT (2021+)",
+              "engine": "1KR-VET 1.0T",
+              "displacement_cc": 998,
+              "forced_induction": "turbo",
+              "gearbox_type": "CVT",
+              "gearbox_family": "Daihatsu D-CVT Split",
+              "year_from": 2021,
+              "profile_id": "perodua-dnga",
+              "engine_profile_id": "engine-1kr-vet",
+              "transmission_profile_id": "trans-daihatsu-d-cvt-split",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 3,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-CVT-COLD-SHUDDER",
+                "KI-PER-ATIVA-TURBO-LAG",
+                "KI-PER-DNGA-AC-IDLE-DROP"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA turbo — MAP sensor (0x010B) available for boost monitoring. Good PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "perodua-aruz",
+          "name": "Aruz",
+          "variants": [
+            {
+              "id": "perodua-aruz-15-4at",
+              "label": "1.5 4AT (2019+)",
+              "engine": "2NR-VE 1.5L",
+              "displacement_cc": 1496,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Daihatsu/Aisin 4sp",
+              "year_from": 2019,
+              "profile_id": "perodua-dnga",
+              "notes": "DNGA body but older 4AT gearbox",
+              "engine_profile_id": "engine-2nr-ve",
+              "transmission_profile_id": "trans-daihatsu-aisin-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-PER-DNGA-SMART-ALT",
+                "KI-PER-DNGA-START-STOP",
+                "KI-PER-ARUZ-4AT-HEAT",
+                "KI-PER-VVTi-RATTLE",
+                "KI-PER-DNGA-ECT-SENSOR"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "DNGA body with 4AT — ECU PID support matches DNGA, but no CVT-specific data."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proton",
+      "name": "Proton",
+      "region": "Malaysian",
+      "models": [
+        {
+          "id": "proton-saga",
+          "name": "Saga",
+          "variants": [
+            {
+              "id": "proton-saga-13-4at",
+              "label": "1.3 4AT VVT (2016+)",
+              "engine": "1.3 VVT",
+              "displacement_cc": 1332,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Punch Powertrain 4AT",
+              "year_from": 2016,
+              "profile_id": "proton-vvt",
+              "engine_profile_id": "engine-proton-13-vvt",
+              "transmission_profile_id": "trans-punch-4at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-VVT-ISC",
+                "KI-PRO-SAGA-ALTERNATOR"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Proton VVT — decent PID support. Module voltage available. No MAF, no oil temp, no trans temp."
+              }
+            },
+            {
+              "id": "proton-saga-13-5mt",
+              "label": "1.3 5MT (2016+)",
+              "engine": "1.3 VVT",
+              "displacement_cc": 1332,
+              "gearbox_type": "5MT",
+              "gearbox_family": "Manual 5-speed",
+              "year_from": 2016,
+              "profile_id": "proton-vvt",
+              "notes": "Manual — no TCM",
+              "engine_profile_id": "engine-proton-13-vvt",
+              "transmission_profile_id": "trans-manual-5mt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-VVT-ISC",
+                "KI-PRO-SAGA-ALTERNATOR"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Proton VVT manual — same engine PIDs as 4AT. No transmission data."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-persona",
+          "name": "Persona",
+          "variants": [
+            {
+              "id": "proton-persona-16-cvt",
+              "label": "1.6 CVT VVT (2016+)",
+              "engine": "1.6 VVT",
+              "displacement_cc": 1596,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Punch CVT",
+              "year_from": 2016,
+              "profile_id": "proton-vvt",
+              "engine_profile_id": "engine-proton-16-vvt",
+              "transmission_profile_id": "trans-punch-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-VVT-ISC",
+                "KI-PRO-PUNCH-CVT-JUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Proton VVT 1.6 — same PID support as Saga."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-iriz",
+          "name": "Iriz",
+          "variants": [
+            {
+              "id": "proton-iriz-16-cvt",
+              "label": "1.6 CVT (2014+)",
+              "engine": "1.6 VVT",
+              "displacement_cc": 1596,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Punch CVT",
+              "year_from": 2014,
+              "profile_id": "proton-vvt",
+              "engine_profile_id": "engine-proton-16-vvt",
+              "transmission_profile_id": "trans-punch-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-VVT-ISC",
+                "KI-PRO-PUNCH-CVT-JUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Proton VVT 1.6 Iriz."
+              }
+            },
+            {
+              "id": "proton-iriz-13-cvt",
+              "label": "1.3 CVT (2014+)",
+              "engine": "1.3 VVT",
+              "displacement_cc": 1332,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Punch CVT",
+              "year_from": 2014,
+              "profile_id": "proton-vvt",
+              "engine_profile_id": "engine-proton-13-vvt",
+              "transmission_profile_id": "trans-punch-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-VVT-ISC",
+                "KI-PRO-PUNCH-CVT-JUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Proton VVT 1.3 Iriz."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-exora",
+          "name": "Exora",
+          "variants": [
+            {
+              "id": "proton-exora-16-cvt",
+              "label": "1.6 CVT Turbo (2012+)",
+              "engine": "1.6 Turbo",
+              "displacement_cc": 1596,
+              "forced_induction": "turbo",
+              "gearbox_type": "CVT",
+              "gearbox_family": "Punch CVT",
+              "year_from": 2012,
+              "profile_id": "proton-vvt",
+              "engine_profile_id": "engine-proton-16t",
+              "transmission_profile_id": "trans-punch-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-VVT-STALLING",
+                "KI-PRO-PUNCH-CVT-JUDDER",
+                "KI-PRO-EXORA-TURBO-WASTEGATE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Proton turbo — MAP (0x010B) available for boost. Same base PID set as VVT."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-x50",
+          "name": "X50",
+          "variants": [
+            {
+              "id": "proton-x50-15t-7dct",
+              "label": "1.5T 7DCT (2020+)",
+              "engine": "1.5 TGDi",
+              "displacement_cc": 1477,
+              "forced_induction": "turbo",
+              "gearbox_type": "7DCT",
+              "gearbox_family": "Getrag 7-speed DCT",
+              "year_from": 2020,
+              "profile_id": "proton-geely",
+              "engine_profile_id": "engine-geely-15-tgdi",
+              "transmission_profile_id": "trans-getrag-7dct-wet",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 3,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-X50-DCT-SHUDDER",
+                "KI-PRO-X50-COOLANT-TANK",
+                "KI-PRO-X50-TURBO-CARBON",
+                "KI-PRO-GEELY-CAN-NOISE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Geely platform — wider PID support. Oil temp (0x015C) available. MAP for boost. CAN timing may require quality adapter. No trans temp via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-x70",
+          "name": "X70",
+          "variants": [
+            {
+              "id": "proton-x70-15t-7dct",
+              "label": "1.5T 7DCT (2020+ MC)",
+              "engine": "1.5 TGDi",
+              "displacement_cc": 1477,
+              "forced_induction": "turbo",
+              "gearbox_type": "7DCT",
+              "gearbox_family": "Geely 7sp Wet DCT",
+              "year_from": 2020,
+              "profile_id": "proton-geely",
+              "engine_profile_id": "engine-geely-15-tgdi",
+              "transmission_profile_id": "trans-getrag-7dct-wet",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 3,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-X50-DCT-SHUDDER",
+                "KI-PRO-X50-TURBO-CARBON",
+                "KI-PRO-GEELY-CAN-NOISE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Geely platform X70 MC — same PID support as X50."
+              }
+            },
+            {
+              "id": "proton-x70-18t-8at",
+              "label": "1.8T 8AT (2018–2020)",
+              "engine": "1.8 TGDi",
+              "displacement_cc": 1799,
+              "forced_induction": "turbo",
+              "gearbox_type": "8AT",
+              "gearbox_family": "Aisin 8-speed AT",
+              "year_from": 2018,
+              "year_to": 2020,
+              "profile_id": "proton-geely",
+              "engine_profile_id": "engine-geely-18-tgdi",
+              "transmission_profile_id": "trans-aisin-8at-x70",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-X70-OIL-CONSUMPTION",
+                "KI-PRO-GEELY-CAN-NOISE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Geely platform X70 pre-MC 1.8T — same PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "proton-s70",
+          "name": "S70",
+          "variants": [
+            {
+              "id": "proton-s70-15t-7dct",
+              "label": "1.5T 7DCT (2023+)",
+              "engine": "1.5 TGDi",
+              "displacement_cc": 1477,
+              "forced_induction": "turbo",
+              "gearbox_type": "7DCT",
+              "gearbox_family": "Geely 7sp Wet DCT",
+              "year_from": 2023,
+              "profile_id": "proton-geely",
+              "engine_profile_id": "engine-geely-15-tgdi",
+              "transmission_profile_id": "trans-getrag-7dct-wet",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 3,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-PRO-X50-DCT-SHUDDER",
+                "KI-PRO-X50-TURBO-CARBON",
+                "KI-PRO-GEELY-CAN-NOISE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Geely platform S70 — same as X50/X70 MC."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "toyota-vios",
+          "name": "Vios",
+          "variants": [
+            {
+              "id": "toyota-vios-15-cvt",
+              "label": "1.5 CVT (2013+)",
+              "engine": "2NR-FE 1.5L",
+              "displacement_cc": 1496,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Toyota K-CVT",
+              "year_from": 2013,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-2nr-fe",
+              "transmission_profile_id": "trans-toyota-k-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-VIOS-CVT-JUDDER",
+                "KI-TOY-2NR-FE-INJECTOR"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x012F"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Toyota — very good standard OBD PID support. Fuel level (0x012F) available. No oil temp or trans temp via standard OBD."
+              }
+            },
+            {
+              "id": "toyota-vios-15-4at",
+              "label": "1.5 4AT (2007–2013)",
+              "engine": "1NZ-FE 1.5L",
+              "displacement_cc": 1497,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Aisin U340E",
+              "year_from": 2007,
+              "year_to": 2013,
+              "profile_id": "toyota",
+              "notes": "Older 4AT",
+              "engine_profile_id": "engine-1nz-fe",
+              "transmission_profile_id": "trans-aisin-u340e",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-1NZ-FE-OIL-CONSUMPTION",
+                "KI-TOY-AISIN-U340E-SHIFT"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Older Toyota — good PID support for the era."
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-yaris",
+          "name": "Yaris",
+          "variants": [
+            {
+              "id": "toyota-yaris-15-cvt",
+              "label": "1.5 CVT (2019+)",
+              "engine": "2NR-FE 1.5L",
+              "displacement_cc": 1496,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Toyota K-CVT",
+              "year_from": 2019,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-2nr-fe",
+              "transmission_profile_id": "trans-toyota-k-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-VIOS-CVT-JUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x012F"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Same platform as Vios CVT — identical PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-camry",
+          "name": "Camry",
+          "variants": [
+            {
+              "id": "toyota-camry-25-8at",
+              "label": "2.5 8AT (2019+)",
+              "engine": "2AR-FE 2.5L",
+              "displacement_cc": 2494,
+              "gearbox_type": "8AT",
+              "gearbox_family": "Aisin U880E",
+              "year_from": 2019,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-2ar-fe",
+              "transmission_profile_id": "trans-aisin-u880e",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-CAMRY-COLD-START"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x012F", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Higher-spec Toyota — oil temp (0x015C) available on Camry. No trans temp via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-hilux",
+          "name": "Hilux",
+          "variants": [
+            {
+              "id": "toyota-hilux-28d-6at",
+              "label": "2.8D 6AT (2015+)",
+              "engine": "1GD-FTV 2.8D",
+              "displacement_cc": 2755,
+              "fuel_type": "diesel",
+              "gearbox_type": "6AT",
+              "gearbox_family": "Toyota/Aisin 6sp",
+              "year_from": 2015,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-1gd-ftv",
+              "transmission_profile_id": "trans-toyota-aisin-6at",
+              "climate_zone": "tropical-malaysia",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": true,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-1GD-DPF-REGEN",
+                "KI-TOY-1GD-INJECTOR",
+                "KI-TOY-HILUX-EGR-CARBON"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x010B", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x0106", "0x0107", "0x0114"],
+                "notes": "Diesel — no standard fuel trims (STFT/LTFT) or O2 sensor PIDs via standard OBD. MAP, RPM, speed, coolant temp available."
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-fortuner",
+          "name": "Fortuner",
+          "variants": [
+            {
+              "id": "toyota-fortuner-28d-6at",
+              "label": "2.8D 6AT (2015+)",
+              "engine": "1GD-FTV 2.8D",
+              "displacement_cc": 2755,
+              "fuel_type": "diesel",
+              "gearbox_type": "6AT",
+              "gearbox_family": "Toyota/Aisin 6sp",
+              "year_from": 2015,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-1gd-ftv",
+              "transmission_profile_id": "trans-toyota-aisin-6at",
+              "climate_zone": "tropical-malaysia",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": true,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-TOY-1GD-DPF-REGEN",
+                "KI-TOY-1GD-INJECTOR",
+                "KI-TOY-HILUX-EGR-CARBON"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x010B", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x0106", "0x0107", "0x0114"],
+                "notes": "Same diesel platform as Hilux — identical PID support."
+              }
+            }
+          ]
+        },
+        {
+          "id": "toyota-corolla",
+          "name": "Corolla Altis",
+          "variants": [
+            {
+              "id": "toyota-corolla-18-cvt",
+              "label": "1.8 CVT (2014+)",
+              "engine": "2ZR-FE 1.8L",
+              "displacement_cc": 1798,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Toyota K-CVT",
+              "year_from": 2014,
+              "profile_id": "toyota",
+              "engine_profile_id": "engine-2zr-fe",
+              "transmission_profile_id": "trans-toyota-k-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x012F"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Corolla Altis — standard Toyota PID support. Reliable platform with no major known issues in our database."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "honda",
+      "name": "Honda",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "honda-city",
+          "name": "City",
+          "variants": [
+            {
+              "id": "honda-city-15-cvt",
+              "label": "1.5 CVT (2014+)",
+              "engine": "L15B 1.5L",
+              "displacement_cc": 1497,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Honda CVT",
+              "year_from": 2014,
+              "profile_id": "honda",
+              "engine_profile_id": "engine-honda-l15z",
+              "transmission_profile_id": "trans-honda-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-HON-CVT-JUDDER",
+                "KI-HON-CITY-AC-IDLE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x010B"],
+                "notes": "Honda City — good PID support. No MAP sensor PID (speed-density uses internal calculation). No oil/trans temp via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "honda-civic",
+          "name": "Civic",
+          "variants": [
+            {
+              "id": "honda-civic-15t-cvt",
+              "label": "1.5T CVT (2016+)",
+              "engine": "L15B7 1.5T",
+              "displacement_cc": 1498,
+              "forced_induction": "turbo",
+              "gearbox_type": "CVT",
+              "gearbox_family": "Honda CVT",
+              "year_from": 2016,
+              "profile_id": "honda",
+              "engine_profile_id": "engine-honda-l15b-turbo",
+              "transmission_profile_id": "trans-honda-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-HON-L15B-OIL-DILUTION",
+                "KI-HON-L15B-TURBO-CARBON",
+                "KI-HON-CVT-JUDDER",
+                "KI-HON-L15B-SPARK-PLUG"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Honda turbo — MAP (0x010B) and oil temp (0x015C) available. Better PID set than NA Honda."
+              }
+            }
+          ]
+        },
+        {
+          "id": "honda-hrv",
+          "name": "HR-V",
+          "variants": [
+            {
+              "id": "honda-hrv-18-cvt",
+              "label": "1.8 CVT (2015+)",
+              "engine": "R18Z 1.8L",
+              "displacement_cc": 1799,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Honda CVT",
+              "year_from": 2015,
+              "profile_id": "honda",
+              "engine_profile_id": "engine-honda-r18z",
+              "transmission_profile_id": "trans-honda-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-HON-CVT-JUDDER",
+                "KI-HON-R18Z-VTEC-NOISE"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x010B"],
+                "notes": "Honda HR-V NA — standard Honda PID set. No oil temp."
+              }
+            }
+          ]
+        },
+        {
+          "id": "honda-crv",
+          "name": "CR-V",
+          "variants": [
+            {
+              "id": "honda-crv-15t-cvt",
+              "label": "1.5T CVT (2017+)",
+              "engine": "L15B7 1.5T",
+              "displacement_cc": 1498,
+              "forced_induction": "turbo",
+              "gearbox_type": "CVT",
+              "gearbox_family": "Honda CVT",
+              "year_from": 2017,
+              "profile_id": "honda",
+              "engine_profile_id": "engine-honda-l15b-turbo",
+              "transmission_profile_id": "trans-honda-cvt",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron97",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-HON-L15B-OIL-DILUTION",
+                "KI-HON-L15B-TURBO-CARBON",
+                "KI-HON-CVT-JUDDER",
+                "KI-HON-L15B-SPARK-PLUG"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142", "0x015C"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Honda CR-V turbo — same PID support as Civic turbo."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nissan",
+      "name": "Nissan",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "nissan-almera",
+          "name": "Almera",
+          "variants": [
+            {
+              "id": "nissan-almera-10t-cvt",
+              "label": "1.0T CVT (2020+)",
+              "engine": "HR10DET 1.0T",
+              "displacement_cc": 999,
+              "forced_induction": "turbo",
+              "gearbox_type": "CVT",
+              "gearbox_family": "Jatco CVT7",
+              "year_from": 2020,
+              "profile_id": "nissan",
+              "engine_profile_id": "engine-nissan-hr10det",
+              "transmission_profile_id": "trans-jatco-cvt7",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 3,
+              "has_turbo": true,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-NIS-JATCO-CVT7-JUDDER",
+                "KI-NIS-ALMERA-TURBO-LAG"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Nissan Almera turbo — MAP available for boost monitoring. No oil/trans temp via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "nissan-xtrail",
+          "name": "X-Trail",
+          "variants": [
+            {
+              "id": "nissan-xtrail-25-cvt",
+              "label": "2.5 CVT (2014+)",
+              "engine": "QR25DE 2.5L",
+              "displacement_cc": 2488,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Jatco CVT8",
+              "year_from": 2014,
+              "profile_id": "nissan",
+              "engine_profile_id": "engine-nissan-qr25de",
+              "transmission_profile_id": "trans-jatco-cvt8",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-NIS-JATCO-CVT8-WHINE",
+                "KI-NIS-XTRAIL-CVT8-OVERHEAT"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Nissan X-Trail NA — standard PID support. CVT temp not available via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "nissan-serena",
+          "name": "Serena",
+          "variants": [
+            {
+              "id": "nissan-serena-20-cvt",
+              "label": "2.0 S-Hybrid CVT (2018+)",
+              "engine": "MR20DD 2.0L",
+              "displacement_cc": 1997,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Jatco CVT8",
+              "year_from": 2018,
+              "profile_id": "nissan",
+              "engine_profile_id": "engine-nissan-mr20dd",
+              "transmission_profile_id": "trans-jatco-cvt8",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-NIS-JATCO-CVT8-WHINE",
+                "KI-NIS-SERENA-MR20DD-CARBON"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Serena S-Hybrid — has smart regen braking/start-stop. GDI engine so MAP available."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hyundai",
+      "name": "Hyundai",
+      "region": "Korean",
+      "models": [
+        {
+          "id": "hyundai-elantra",
+          "name": "Elantra",
+          "variants": [
+            {
+              "id": "hyundai-elantra-16-6at",
+              "label": "1.6 6AT (2016+)",
+              "engine": "1.6 GDi",
+              "displacement_cc": 1591,
+              "gearbox_type": "6AT",
+              "gearbox_family": "Hyundai/Kia 6AT",
+              "year_from": 2016,
+              "profile_id": "hyundai-kia",
+              "engine_profile_id": "engine-hyundai-16-gdi",
+              "transmission_profile_id": "trans-hyundai-kia-6at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-HYU-16GDI-CARBON"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Hyundai GDi — good PID support. MAP available. No oil/trans temp via standard OBD."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kia",
+      "name": "Kia",
+      "region": "Korean",
+      "models": [
+        {
+          "id": "kia-cerato",
+          "name": "Cerato",
+          "variants": [
+            {
+              "id": "kia-cerato-16-6at",
+              "label": "1.6 6AT (2018+)",
+              "engine": "1.6 GDi",
+              "displacement_cc": 1591,
+              "gearbox_type": "6AT",
+              "gearbox_family": "Hyundai/Kia 6AT",
+              "year_from": 2018,
+              "profile_id": "hyundai-kia",
+              "engine_profile_id": "engine-hyundai-16-gdi",
+              "transmission_profile_id": "trans-hyundai-kia-6at",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-KIA-16GDI-CARBON"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Kia GDi — same platform as Hyundai Elantra. Identical PID support."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mazda",
+      "name": "Mazda",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "mazda-3",
+          "name": "Mazda 3",
+          "variants": [
+            {
+              "id": "mazda-3-20-6at",
+              "label": "2.0 6AT SkyActiv (2014+)",
+              "engine": "SkyActiv-G 2.0",
+              "displacement_cc": 1998,
+              "gearbox_type": "6AT",
+              "gearbox_family": "SkyActiv-Drive 6AT",
+              "year_from": 2014,
+              "profile_id": "mazda",
+              "engine_profile_id": "engine-mazda-skyactiv-g-20",
+              "transmission_profile_id": "trans-mazda-skyactiv-drive",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-MAZ-SKY-G-CARBON",
+                "KI-MAZ-SKY-DRIVE-SHUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Mazda SkyActiv — excellent PID support. i-stop/i-eloop means smart alternator and start-stop present."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mazda-cx5",
+          "name": "CX-5",
+          "variants": [
+            {
+              "id": "mazda-cx5-20-6at",
+              "label": "2.0 6AT SkyActiv (2017+)",
+              "engine": "SkyActiv-G 2.0",
+              "displacement_cc": 1998,
+              "gearbox_type": "6AT",
+              "gearbox_family": "SkyActiv-Drive 6AT",
+              "year_from": 2017,
+              "profile_id": "mazda",
+              "engine_profile_id": "engine-mazda-skyactiv-g-20",
+              "transmission_profile_id": "trans-mazda-skyactiv-drive",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": true,
+              "has_smart_alternator": true,
+              "known_issue_ids": [
+                "KI-MAZ-SKY-G-CARBON",
+                "KI-MAZ-SKY-DRIVE-SHUDDER"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010E", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x01A4"],
+                "notes": "Same SkyActiv platform as Mazda 3 — identical PID support."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi",
+      "name": "Mitsubishi",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "mitsubishi-xpander",
+          "name": "Xpander",
+          "variants": [
+            {
+              "id": "mitsubishi-xpander-15-4at",
+              "label": "1.5 4AT (2020+)",
+              "engine": "4A91 1.5L",
+              "displacement_cc": 1499,
+              "gearbox_type": "4AT",
+              "gearbox_family": "INVECS-III",
+              "year_from": 2020,
+              "profile_id": "mitsubishi",
+              "engine_profile_id": "engine-mitsubishi-4a91",
+              "transmission_profile_id": "trans-mitsubishi-invecs-iii",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-MIT-XPANDER-4AT"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Mitsubishi Xpander — basic-to-moderate PID support. No MAF, no oil/trans temp."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mitsubishi-triton",
+          "name": "Triton",
+          "variants": [
+            {
+              "id": "mitsubishi-triton-24d-5at",
+              "label": "2.4D 5AT (2015+)",
+              "engine": "4N15 2.4D",
+              "displacement_cc": 2442,
+              "fuel_type": "diesel",
+              "gearbox_type": "5AT",
+              "gearbox_family": "Aisin A750F",
+              "year_from": 2015,
+              "profile_id": "mitsubishi",
+              "engine_profile_id": "engine-mitsubishi-4n15",
+              "transmission_profile_id": "trans-aisin-a750f",
+              "climate_zone": "tropical-malaysia",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": true,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-MIT-4N15-DPF-REGEN"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x010B", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x0106", "0x0107", "0x0114"],
+                "notes": "Diesel — no standard fuel trims or O2 sensor PIDs. MAP, RPM, speed, coolant available."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ford",
+      "name": "Ford",
+      "region": "American",
+      "models": [
+        {
+          "id": "ford-ranger",
+          "name": "Ranger",
+          "variants": [
+            {
+              "id": "ford-ranger-22d-6at",
+              "label": "2.2D 6AT (2015+)",
+              "engine": "Duratorq 2.2D",
+              "displacement_cc": 2198,
+              "fuel_type": "diesel",
+              "gearbox_type": "6AT",
+              "gearbox_family": "Ford 6R80",
+              "year_from": 2015,
+              "profile_id": "generic",
+              "engine_profile_id": "engine-ford-duratorq-22d",
+              "transmission_profile_id": "trans-ford-6r80",
+              "climate_zone": "tropical-malaysia",
+              "cylinder_count": 4,
+              "has_turbo": true,
+              "has_dpf": true,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-FORD-DURATORQ-DPF"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x010B", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x0106", "0x0107", "0x0114"],
+                "notes": "Diesel Ford — no standard fuel trims/O2 via OBD. Good basic PID support. Ford enhanced diagnostics require FORScan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "suzuki",
+      "name": "Suzuki",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "suzuki-swift",
+          "name": "Swift",
+          "variants": [
+            {
+              "id": "suzuki-swift-14-4at",
+              "label": "1.4 4AT (2012+)",
+              "engine": "K14B 1.4L",
+              "displacement_cc": 1372,
+              "gearbox_type": "4AT",
+              "gearbox_family": "Aisin 4AT",
+              "year_from": 2012,
+              "profile_id": "generic",
+              "engine_profile_id": "engine-suzuki-k14b",
+              "transmission_profile_id": "trans-aisin-4at-suzuki",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-SUZ-K14B-TIMING"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010C", "0x010D", "0x010F", "0x0111", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4", "0x0110"],
+                "notes": "Suzuki Swift — basic PID support. No MAF, no oil/trans temp."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subaru",
+      "name": "Subaru",
+      "region": "Japanese",
+      "models": [
+        {
+          "id": "subaru-xv",
+          "name": "XV / Crosstrek",
+          "variants": [
+            {
+              "id": "subaru-xv-20-cvt",
+              "label": "2.0 CVT (2017+)",
+              "engine": "FB20 2.0L",
+              "displacement_cc": 1995,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Lineartronic CVT",
+              "year_from": 2017,
+              "profile_id": "generic",
+              "engine_profile_id": "engine-subaru-fb20",
+              "transmission_profile_id": "trans-subaru-lineartronic",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-SUB-FB20-OIL"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Subaru FB20 — good PID support. MAP available. No oil/trans temp via standard OBD."
+              }
+            }
+          ]
+        },
+        {
+          "id": "subaru-forester",
+          "name": "Forester",
+          "variants": [
+            {
+              "id": "subaru-forester-20-cvt",
+              "label": "2.0 CVT (2018+)",
+              "engine": "FB20 2.0L",
+              "displacement_cc": 1995,
+              "gearbox_type": "CVT",
+              "gearbox_family": "Lineartronic CVT",
+              "year_from": 2018,
+              "profile_id": "generic",
+              "engine_profile_id": "engine-subaru-fb20",
+              "transmission_profile_id": "trans-subaru-lineartronic",
+              "climate_zone": "tropical-malaysia",
+              "fuel_type": "petrol_ron95",
+              "cylinder_count": 4,
+              "has_turbo": false,
+              "has_dpf": false,
+              "has_start_stop": false,
+              "has_smart_alternator": false,
+              "known_issue_ids": [
+                "KI-SUB-FB20-OIL"
+              ],
+              "pid_availability": {
+                "confirmed_supported": ["0x0104", "0x0105", "0x0106", "0x0107", "0x010B", "0x010C", "0x010D", "0x010F", "0x0110", "0x0111", "0x0114", "0x0142"],
+                "confirmed_unsupported": ["0x015C", "0x01A4"],
+                "notes": "Same FB20 platform as XV — identical PID support."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { brands, servicePages, locationPages } from '../../data';
+---
+
+<Base title="Hubungi Gearbox Specialist — WhatsApp, Lokasi & Waktu" description="Hubungi kami untuk diagnosis gearbox, quotation, atau buat appointment. WhatsApp, alamat, dan waktu operasi.">
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Hubungi' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Hubungi Kami</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        WhatsApp kami untuk diagnosis gearbox, dapatkan quotation, atau buat appointment.
+      </p>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
+
+        <!-- Contact details -->
+        <div>
+          <h2 class="text-heading text-xl font-semibold mb-6">Maklumat Hubungan</h2>
+          <dl class="space-y-5 text-sm">
+            <div>
+              <dt class="text-muted">WhatsApp / Telefon</dt>
+              <dd class="text-accent mt-1 font-mono text-lg">+60 11-3105 1677</dd>
+            </div>
+            <div>
+              <dt class="text-muted">Alamat</dt>
+              <dd class="text-heading mt-1">
+                Lot 3602, Jln Hj Abdul Manan,<br/>
+                Kg Jawa, 41000 Klang, Selangor
+              </dd>
+            </div>
+            <div>
+              <dt class="text-muted">Waktu Operasi</dt>
+              <dd class="text-heading mt-1">
+                Isnin – Sabtu: 9:00 pagi – 6:00 petang<br/>
+                Ahad: Tutup
+              </dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <a
+              href="https://wa.me/601131051677?text=Salam%2C%20saya%20ingin%20servis%20gearbox."
+              class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors"
+            >
+              WhatsApp Sekarang
+            </a>
+            <a
+              href="https://www.onextransmission.com/ms/booking"
+              class="inline-flex items-center justify-center border border-line text-muted hover:text-heading font-semibold px-6 py-3 transition-colors"
+            >
+              Book Temujanji Online
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick info for better SEO -->
+        <div>
+          <h2 class="text-heading text-xl font-semibold mb-6">Apa yang Perlu Sedia</h2>
+          <ul class="space-y-3 text-sm text-body">
+            <li class="flex gap-3">
+              <span class="text-accent font-mono shrink-0">01</span>
+              <span>Jenama &amp; model kereta anda</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent font-mono shrink-0">02</span>
+              <span>Tahun kereta</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent font-mono shrink-0">03</span>
+              <span>Simptom yang anda alami (gear tersentak, slip, bunyi, dll.)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent font-mono shrink-0">04</span>
+              <span>Bila masalah mula berlaku</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="text-accent font-mono shrink-0">05</span>
+              <span>Mileage / kilometer kereta</span>
+            </li>
+          </ul>
+
+          <h2 class="text-heading text-xl font-semibold mt-10 mb-4">Servis Kami</h2>
+          <div class="space-y-2">
+            {servicePages.map((s: any) => (
+              <a href={`/servis/${s.slug}/`} class="block text-sm text-muted hover:text-accent transition-colors">
+                {s.title} <span class="text-xs">— {s.priceRange}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Coverage areas -->
+      <section class="mt-16">
+        <h2 class="text-heading text-lg font-semibold mb-4">Kawasan Liputan</h2>
+        <div class="flex flex-wrap gap-2">
+          {locationPages.map((loc: any) => (
+            <a href={`/kawasan/${loc.slug}/`} class="text-sm px-3 py-1.5 border border-line text-muted hover:text-heading hover:border-heading transition-colors">
+              {loc.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

@@ -1,0 +1,202 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { servicePages, brands } from '../../data';
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({
+    params: { service: page.slug },
+    props: page,
+  }));
+}
+
+const { title, description, content, priceRange, steps, details, whoNeeds, faq } = Astro.props;
+const brandNames = brands.map((b: any) => b.name);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description: description,
+  provider: {
+    '@type': 'AutoRepair',
+    name: 'Gearbox Specialist — OneX Transmission',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Lot 3602, Jln Hj Abdul Manan, Kg Jawa',
+      addressLocality: 'Klang',
+      addressRegion: 'Selangor',
+      postalCode: '41000',
+      addressCountry: 'MY',
+    },
+    telephone: '+601131051677',
+  },
+  areaServed: {
+    '@type': 'State',
+    name: 'Selangor',
+  },
+  offers: {
+    '@type': 'Offer',
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      priceCurrency: 'MYR',
+      price: priceRange,
+    },
+  },
+};
+
+const faqSchema = faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+---
+
+<Base title={`${title} Shah Alam — Harga & Kos 2026`} description={description}>
+  <Schema slot="head" data={serviceSchema} />
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Servis', href: '/servis/' },
+        { label: title },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">{title}</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">{description}</p>
+
+      {priceRange && (
+        <div class="mt-6 inline-block border border-accent/20 bg-accent/5 px-4 py-2">
+          <span class="text-sm text-muted">Anggaran harga: </span>
+          <span class="font-mono text-accent font-semibold">{priceRange}</span>
+        </div>
+      )}
+
+      <!-- Content -->
+      <section class="mt-10">
+        <p class="text-body leading-relaxed max-w-3xl">{content}</p>
+        {details && (
+          <p class="text-body leading-relaxed max-w-3xl mt-4">{details}</p>
+        )}
+      </section>
+
+      <!-- Process steps -->
+      {steps && steps.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Proses {title}</h2>
+          <ol class="space-y-3 max-w-3xl">
+            {steps.map((step: string, i: number) => (
+              <li class="flex gap-3 text-sm">
+                <span class="shrink-0 w-6 h-6 flex items-center justify-center bg-accent/10 text-accent font-mono text-xs">{i + 1}</span>
+                <span class="text-body leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <!-- Who needs this -->
+      {whoNeeds && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Siapa yang Perlukan {title}?</h2>
+          <p class="text-body leading-relaxed max-w-3xl">{whoNeeds}</p>
+        </section>
+      )}
+
+      <!-- Contextual resources -->
+      {Astro.params.service === 'tukar-minyak-gearbox' && (
+        <section class="mt-12 p-6 bg-surface border border-line max-w-3xl">
+          <h2 class="text-heading font-semibold mb-2">Tempah Pakej ATF Online</h2>
+          <p class="text-sm text-body leading-relaxed">Tak sempat ke bengkel? Tempah <a href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package" class="text-accent hover:underline">Pakej ATF Gearbox Service</a> terus secara online — termasuk minyak gearbox, penapis, dan upah kerja. Kami gunakan fluid berkualiti dari <a href="https://lubrimaxx.com.my" rel="nofollow" class="text-accent hover:underline">Lubrimaxx</a>, pembekal minyak gearbox dipercayai di Malaysia.</p>
+        </section>
+      )}
+      {Astro.params.service === 'diagnostic-gearbox' && (
+        <section class="mt-12 p-6 bg-surface border border-line max-w-3xl">
+          <h2 class="text-heading font-semibold mb-2">Diagnosis Awal Dari Rumah</h2>
+          <p class="text-sm text-body leading-relaxed">Nak check sendiri sebelum hantar ke bengkel? Guna alat scan OBD2 seperti <a href="https://www.bykiofficial.com" rel="nofollow" class="text-accent hover:underline">Byki</a> untuk baca error code gearbox dari telefon anda. Atau terus <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book home inspection</a> — juruteknik kami datang ke lokasi anda.</p>
+        </section>
+      )}
+      {Astro.params.service === 'overhaul-gearbox' && (
+        <section class="mt-12 p-6 bg-surface border border-line max-w-3xl">
+          <h2 class="text-heading font-semibold mb-2">Pakej & Temujanji</h2>
+          <p class="text-sm text-body leading-relaxed">Lihat <a href="https://www.onextransmission.com/ms/packages" class="text-accent hover:underline">semua pakej servis gearbox</a> yang kami tawarkan, atau terus <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book temujanji</a> untuk overhaul di bengkel kami.</p>
+        </section>
+      )}
+      {Astro.params.service === 'tukar-torque-converter' && (
+        <section class="mt-12 p-6 bg-surface border border-line max-w-3xl">
+          <h2 class="text-heading font-semibold mb-2">Book Servis Online</h2>
+          <p class="text-sm text-body leading-relaxed">Jimatkan masa — <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book temujanji</a> secara online dan kami sediakan semua sebelum kereta anda sampai.</p>
+        </section>
+      )}
+
+      <!-- FAQ -->
+      {faq && faq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — {title}</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {faq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Brands -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Jenama yang Kami Servis</h2>
+        <div class="flex flex-wrap gap-2">
+          {brandNames.map((b: string) => (
+            <span class="text-sm px-3 py-1.5 border border-line text-body">{b}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Other services -->
+      <section class="mt-12">
+        <h2 class="text-heading text-lg font-semibold mb-4">Servis Lain</h2>
+        <div class="divide-y divide-line">
+          {servicePages.filter((s: any) => s.slug !== Astro.params.service).map((s: any) => (
+            <a href={`/servis/${s.slug}/`} class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</span>
+                  <span class="text-xs text-muted ml-3">{s.priceRange}</span>
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Perlukan servis {title.toLowerCase()}?</h2>
+        <p class="text-muted mt-2 text-sm">Dapatkan quotation tepat selepas pemeriksaan.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tanya%20tentang%20${encodeURIComponent(title)}.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

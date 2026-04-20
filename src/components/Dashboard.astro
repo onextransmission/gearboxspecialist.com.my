@@ -1,0 +1,43 @@
+---
+import { tempComparisons } from '../data';
+const maxScale = 150;
+
+const bars = tempComparisons.map((t: any) => {
+  const high = t.cityTraffic[1];
+  const pct = Math.round((high / maxScale) * 100);
+  const ok = high <= t.concernTemp;
+  return { family: t.family, low: t.cityTraffic[0], high, pct, ok };
+});
+---
+
+<section class="py-16 md:py-24 px-5 bg-surface">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Data, bukan tekaan</h2>
+    <p class="text-muted mt-2 text-sm">
+      Suhu operasi gearbox di traffic jam KL, dikalibrasi untuk iklim tropika Malaysia (28&ndash;38&deg;C ambien).
+    </p>
+
+    <div class="mt-10 space-y-3">
+      {bars.map((b) => (
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+          <div class="sm:w-60 shrink-0 text-sm text-heading truncate">{b.family}</div>
+          <div class="flex-1 flex items-center gap-3">
+            <div class="flex-1 h-2 bg-line overflow-hidden">
+              <div
+                class:list={['h-full', b.ok ? 'bg-accent' : 'bg-warm']}
+                style={`width:${b.pct}%`}
+              />
+            </div>
+            <span class="text-xs font-mono text-muted w-24 text-right shrink-0">
+              {b.low}&ndash;{b.high}&deg;C
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <p class="text-xs text-muted mt-8">
+      Data daripada profil diagnostik bengkel. Suhu tipikal dalam traffic jam berhenti-jalan.
+    </p>
+  </div>
+</section>

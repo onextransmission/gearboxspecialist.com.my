@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import SeoFooter from '../../../components/SeoFooter.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import { getBrandPages } from '../../../data';
+
+export function getStaticPaths() {
+  return getBrandPages().map((page) => ({
+    params: { brand: page.brandId },
+    props: page,
+  }));
+}
+
+const { brandName, models } = Astro.props;
+const brandSlug = Astro.params.brand;
+const title = `Masalah Gearbox ${brandName} — Semua Model`;
+---
+
+<Base title={title} description={`Senarai semua model ${brandName} dengan maklumat gearbox, masalah biasa, dan minyak yang betul.`}>
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: brandName },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">
+        Masalah Gearbox {brandName}
+      </h1>
+      <p class="text-muted mt-2 max-w-2xl">
+        Semua model {brandName} yang kami servis. Pilih model untuk lihat jenis gearbox, masalah biasa, dan kos baiki.
+      </p>
+
+      <div class="mt-10 divide-y divide-line">
+        {models.map((m: any) => (
+          <a href={`/kereta/${brandSlug}/${m.slug}/`} class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-heading font-semibold text-lg group-hover:text-accent transition-colors">
+                  {brandName} {m.name}
+                </h2>
+                <p class="text-sm text-muted mt-0.5">
+                  {m.variantCount} varian auto
+                </p>
+              </div>
+              <span class="text-muted text-xl group-hover:text-accent transition-colors">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox {brandName} anda bermasalah?</h2>
+        <p class="text-muted mt-2 text-sm">Kami pakar dalam semua model {brandName}.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20kereta%20saya%20${encodeURIComponent(brandName)}%20ada%20masalah%20gearbox.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

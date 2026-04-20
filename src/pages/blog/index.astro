@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { blogPosts } from '../../data';
+---
+
+<Base title="Blog Gearbox Specialist — Tips, Masalah & Harga 2026" description="Blog gearbox Malaysia. Tips penjagaan, masalah biasa mengikut model kereta, harga repair terkini, dan panduan untuk pemilik kereta.">
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Blog' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Blog Gearbox Specialist</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Tips, panduan, dan maklumat terkini tentang gearbox kereta di Malaysia.
+      </p>
+
+      <!-- Blog list -->
+      <section class="mt-10">
+        <div class="divide-y divide-line">
+          {blogPosts.map((post: any) => (
+            <a href={`/blog/${post.slug}/`} class="block py-6 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center gap-3 mb-2">
+                <time class="text-xs font-mono text-muted">{post.date}</time>
+                <span class="text-xs px-2 py-0.5 border border-line text-muted">{post.category}</span>
+              </div>
+              <h2 class="text-heading font-semibold group-hover:text-accent transition-colors">{post.title}</h2>
+              <p class="text-sm text-muted mt-2 max-w-2xl leading-relaxed">{post.description}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

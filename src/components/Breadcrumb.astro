@@ -1,0 +1,40 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+const site = Astro.site?.href || 'https://gearboxspecialist.com.my';
+
+const schemaItems = crumbs.map((c, i) => ({
+  '@type': 'ListItem',
+  position: i + 1,
+  name: c.label,
+  ...(c.href ? { item: new URL(c.href, site).href } : {}),
+}));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: schemaItems,
+};
+---
+
+<nav aria-label="Breadcrumb" class="text-sm text-muted mb-8">
+  <ol class="flex flex-wrap items-center gap-0">
+    {crumbs.map((c, i) => (
+      <li class="flex items-center">
+        {i > 0 && <span class="mx-1">/</span>}
+        {c.href ? (
+          <a href={c.href} class="hover:text-heading transition-colors">{c.label}</a>
+        ) : (
+          <span class="text-heading">{c.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

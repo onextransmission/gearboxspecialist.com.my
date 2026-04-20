@@ -1,0 +1,234 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Adakah gearbox manual masih digunakan di Malaysia?', acceptedAnswer: { '@type': 'Answer', text: 'Ya, gearbox manual masih ada pada beberapa model seperti Perodua Axia 1.0 E (MT), Proton Saga 1.3 MT, dan Perodua Myvi 1.3 G (MT). Namun pilihan semakin terhad kerana kebanyakan pengeluar beralih ke CVT dan AT.' } },
+    { '@type': 'Question', name: 'Berapa kos tukar clutch plate kereta manual?', acceptedAnswer: { '@type': 'Answer', text: 'Kos tukar clutch plate di Malaysia bermula RM 800 hingga RM 2,500 bergantung model kereta. Perodua dan Proton biasanya lebih murah berbanding Honda atau Toyota.' } },
+    { '@type': 'Question', name: 'Apa tanda clutch kereta manual dah haus?', acceptedAnswer: { '@type': 'Answer', text: 'Tanda utama: pedal clutch jadi tinggi, kereta terasa slip (RPM naik tapi kereta lambat pickup), bau hangit, susah nak masuk gear, dan kereta bergetar bila lepas clutch.' } },
+    { '@type': 'Question', name: 'Manual atau auto — mana lebih jimat minyak?', acceptedAnswer: { '@type': 'Answer', text: 'Dulu manual lebih jimat, tapi CVT moden sekarang sama jimat atau lebih jimat dari manual. Kelebihan manual sekarang lebih kepada harga kereta lebih murah dan kos maintenance lebih rendah.' } },
+  ],
+};
+---
+
+<Base title="Gearbox Manual (MT) — Servis, Clutch & Kos Repair 2026" description="Semua tentang gearbox manual di Malaysia. Tukar clutch plate, masalah biasa, kos repair, dan kereta yang masih guna MT. Panduan lengkap dari pakar gearbox.">
+  <Schema slot="head" data={faqSchema} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Jenis Gearbox', href: '/jenis-gearbox/' },
+        { label: 'Manual Transmission (MT)' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Manual Transmission (MT)</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Gearbox manual adalah sistem transmisi paling asas di mana pemandu menukar gear secara manual menggunakan pedal clutch dan tuas gear. Walaupun semakin jarang di Malaysia, ramai masih pilih manual kerana harga murah dan kos maintenance rendah.
+      </p>
+
+      <!-- How MT works -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Cara Gearbox Manual Berfungsi</h2>
+        <div class="text-sm text-body space-y-3 max-w-3xl leading-relaxed">
+          <p>Gearbox manual menggunakan clutch plate untuk menyambung dan memutuskan kuasa dari enjin ke gearbox. Apabila anda tekan pedal clutch, sambungan terputus — membolehkan anda tukar gear. Lepaskan clutch, kuasa enjin mengalir semula ke roda melalui gear yang dipilih.</p>
+          <p>Komponen utama: clutch plate (cakera geseran), pressure plate (plat tekanan), flywheel (roda tenaga), tuas gear (shift lever), dan synchronizer ring. Setiap komponen ini boleh haus dan memerlukan penggantian pada jarak tertentu.</p>
+          <p>Kebanyakan kereta manual di Malaysia guna 5-speed gearbox. Sesetengah model sport atau premium guna 6-speed untuk prestasi dan penjimatan minyak yang lebih baik.</p>
+        </div>
+      </section>
+
+      <!-- Cars still using MT in Malaysia -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Kereta Manual Masih Dijual di Malaysia</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[400px]">
+            <thead>
+              <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                <th class="pb-2 pr-6 font-medium">Model</th>
+                <th class="pb-2 pr-6 font-medium">Varian MT</th>
+                <th class="pb-2 font-medium">Anggaran Harga</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-heading">Perodua Axia</td>
+                <td class="py-3 pr-6 text-body">1.0 E (MT) 5-speed</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 22,000</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-heading">Perodua Myvi</td>
+                <td class="py-3 pr-6 text-body">1.3 G (MT) 5-speed</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 45,000</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-heading">Proton Saga</td>
+                <td class="py-3 pr-6 text-body">1.3 Standard (MT) 5-speed</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 34,000</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-heading">Proton Iriz</td>
+                <td class="py-3 pr-6 text-body">1.3 Standard (MT) 5-speed</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 37,000</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-heading">Proton Persona</td>
+                <td class="py-3 pr-6 text-body">1.6 Standard (MT) 5-speed</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 43,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-muted mt-3">Harga anggaran OTR tanpa insurans. Pilihan manual semakin terhad — kebanyakan model baru hanya ditawarkan dengan CVT atau AT.</p>
+      </section>
+
+      <!-- Common MT problems -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Masalah Biasa Gearbox Manual</h2>
+        <div class="divide-y divide-line">
+          <div class="py-4">
+            <h3 class="text-heading font-medium">Clutch Plate Haus</h3>
+            <p class="text-sm text-body mt-1 leading-relaxed">Clutch plate akan haus selepas 80,000–150,000 km bergantung cara pemanduan. Tanda: pedal clutch tinggi, kereta slip, bau hangit. Kos tukar: RM 800–2,500.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-heading font-medium">Gear Keras / Susah Masuk</h3>
+            <p class="text-sm text-body mt-1 leading-relaxed">Synchronizer ring haus menyebabkan gear keras nak masuk, terutama gear 2 dan reverse. Juga boleh disebabkan minyak gearbox yang kotor atau kurang. Kos: RM 600–1,800.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-heading font-medium">Gear Terlompat (Pop Out)</h3>
+            <p class="text-sm text-body mt-1 leading-relaxed">Gear keluar sendiri semasa memandu — biasanya tanda shift fork atau synchronizer rosak. Bahaya kerana boleh menyebabkan hilang kawalan. Kos repair: RM 1,000–3,000.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-heading font-medium">Bunyi Bising dari Gearbox</h3>
+            <p class="text-sm text-body mt-1 leading-relaxed">Bunyi grinding semasa tukar gear = synchronizer rosak. Bunyi whining berterusan = bearing haus atau minyak kurang. Jangan abaikan — boleh jadi lebih teruk.</p>
+          </div>
+          <div class="py-4">
+            <h3 class="text-heading font-medium">Clutch Cable / Hydraulic Bocor</h3>
+            <p class="text-sm text-body mt-1 leading-relaxed">Kebanyakan kereta moden guna hydraulic clutch. Jika master cylinder atau slave cylinder bocor, pedal clutch jadi lembik dan gear susah masuk. Kos: RM 200–800.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MT service pricing -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Anggaran Kos Servis Gearbox Manual</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[400px]">
+            <thead>
+              <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                <th class="pb-2 pr-6 font-medium">Servis</th>
+                <th class="pb-2 font-medium">Anggaran Kos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Tukar minyak gearbox manual</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 80–200</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Tukar clutch plate + pressure plate</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 800–2,500</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Tukar flywheel</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 500–1,500</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Repair synchronizer</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 600–1,800</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Tukar shift cable / linkage</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 150–500</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Tukar clutch master/slave cylinder</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 200–800</td>
+              </tr>
+              <tr class="border-b border-line/40">
+                <td class="py-3 pr-6 text-body">Overhaul gearbox manual penuh</td>
+                <td class="py-3 font-mono text-accent text-xs">RM 1,500–4,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MT maintenance tips -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Tips Penjagaan Gearbox Manual</h2>
+        <div class="text-sm text-body space-y-3 max-w-3xl leading-relaxed">
+          <p>1. Tukar minyak gearbox setiap 40,000–60,000 km. Guna gear oil yang betul (biasanya 75W-90 GL-4).</p>
+          <p>2. Jangan letak kaki atas pedal clutch semasa memandu — ini memecut kehausan clutch.</p>
+          <p>3. Tukar gear dengan betul — masukkan clutch sepenuhnya sebelum tukar gear. Jangan "half clutch".</p>
+          <p>4. Jangan hold kereta di bukit dengan clutch — guna handbrake. Clutch bukan direka untuk tahan kereta.</p>
+          <p>5. Jika gear mula keras, jangan paksa — check minyak gearbox dulu. Mungkin rendah atau kotor.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — Gearbox Manual</h2>
+        <div class="divide-y divide-line max-w-3xl">
+          <div class="py-5 first:pt-0">
+            <h3 class="text-heading font-medium">Adakah gearbox manual masih digunakan di Malaysia?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Ya, beberapa model Perodua dan Proton masih ada pilihan manual. Tapi semakin jarang kerana pasaran beralih ke CVT dan AT.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Berapa kos tukar clutch plate?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">RM 800–2,500 bergantung model. Perodua/Proton lebih murah, Honda/Toyota biasanya lebih mahal.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Apa tanda clutch dah haus?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Pedal clutch tinggi, kereta slip (RPM naik tapi lambat), bau hangit, dan kereta bergetar bila lepas clutch.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Manual atau auto — mana lebih jimat?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">CVT moden sekarang sama jimat. Kelebihan manual: harga kereta murah dan kos maintenance rendah.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Other types -->
+      <section class="mt-12">
+        <h2 class="text-heading text-lg font-semibold mb-4">Jenis Gearbox Lain</h2>
+        <div class="divide-y divide-line">
+          <a href="/jenis-gearbox/cvt/" class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <span class="text-heading font-medium group-hover:text-accent transition-colors">CVT (Continuously Variable Transmission)</span>
+          </a>
+          <a href="/jenis-gearbox/automatic-4at/" class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <span class="text-heading font-medium group-hover:text-accent transition-colors">4-Speed Automatic (4AT)</span>
+          </a>
+          <a href="/jenis-gearbox/dct-dual-clutch/" class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <span class="text-heading font-medium group-hover:text-accent transition-colors">DCT Dual-Clutch Transmission</span>
+          </a>
+          <a href="/jenis-gearbox/6at-8at/" class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <span class="text-heading font-medium group-hover:text-accent transition-colors">6AT / 8AT Multi-Speed Automatic</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox manual anda bermasalah?</h2>
+        <p class="text-muted mt-2 text-sm">OneX Transmission boleh diagnose dan repair semua jenis gearbox termasuk manual.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20gearbox%20manual%20kereta%20saya%20ada%20masalah."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

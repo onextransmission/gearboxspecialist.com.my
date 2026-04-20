@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { getTransmissionTypePages } from '../../data';
+
+const types = getTransmissionTypePages();
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Apa beza CVT, AT, dan DCT?',
+      acceptedAnswer: { '@type': 'Answer', text: 'CVT (Continuously Variable Transmission) menggunakan belt dan pulley tanpa gear tetap — biasa dalam Perodua Myvi dan Honda City. AT (Automatic Transmission) menggunakan gear set planet — biasa dalam Toyota Vios 4AT. DCT (Dual-Clutch Transmission) menggunakan dua clutch untuk tukar gear pantas — biasa dalam Proton X50.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Gearbox mana yang paling tahan lama?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Gearbox AT konvensional (4AT, 6AT) secara umumnya paling tahan lama kerana reka bentuk yang lebih ringkas. CVT dan DCT memerlukan penjagaan yang lebih teliti, termasuk tukar minyak tepat pada masanya dengan fluid yang betul.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Minyak gearbox CVT dan AT sama ke?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Tidak sama dan TIDAK boleh ditukar ganti. CVT memerlukan CVT fluid khusus (contoh: NS-3 untuk Nissan CVT, HCF-2 untuk Honda CVT). AT memerlukan ATF (Automatic Transmission Fluid). Guna minyak yang salah boleh rosakkan gearbox dalam beberapa minggu.' },
+    },
+  ],
+};
+---
+
+<Base title="Jenis Gearbox Kereta Malaysia — CVT, AT, DCT Explained 2026" description="Panduan lengkap jenis gearbox kereta di Malaysia. CVT, 4AT, 6AT, 8AT, DCT — kereta mana guna apa, masalah biasa, dan kos servis.">
+  <Schema slot="head" data={faq} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Jenis Gearbox' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Jenis Gearbox Kereta di Malaysia</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Setiap kereta automatik di Malaysia menggunakan salah satu daripada beberapa jenis gearbox. Setiap jenis ada kelebihan, kelemahan, dan masalah yang berbeza. Ketahui gearbox kereta anda untuk penjagaan yang lebih baik.
+      </p>
+
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Semua Jenis Gearbox</h2>
+        <div class="divide-y divide-line">
+          {types.map((t) => (
+            <a href={`/jenis-gearbox/${t.slug}/`} class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-heading font-medium group-hover:text-accent transition-colors">{t.title}</h3>
+                  <p class="text-sm text-muted mt-1">
+                    {t.cars.length} model kereta &middot; {t.issues.filter((i: any) => !i.isFalsePositive).length} masalah direkodkan &middot; {t.profiles.length} profil transmisi
+                  </p>
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors shrink-0 ml-4">&rarr;</span>
+              </div>
+            </a>
+          ))}
+          <a href="/jenis-gearbox/manual/" class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-heading font-medium group-hover:text-accent transition-colors">Manual Transmission (MT)</h3>
+                <p class="text-sm text-muted mt-1">Clutch, synchronizer, gear keras &middot; Panduan lengkap</p>
+              </div>
+              <span class="text-muted text-xl group-hover:text-accent transition-colors shrink-0 ml-4">&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- BMW / European specialist callout -->
+      <section class="mt-12 p-6 bg-surface border border-line max-w-3xl">
+        <h2 class="text-heading font-semibold mb-2">Pemilik BMW / Kereta Eropah?</h2>
+        <p class="text-sm text-body leading-relaxed">Kereta BMW, Mercedes, dan Audi biasanya menggunakan gearbox ZF 8HP yang memerlukan kepakaran khusus. Untuk servis gearbox BMW, lawati <a href="https://www.specialistbmw.com" rel="nofollow" class="text-accent hover:underline">SpecialistBMW.com</a> — pakar gearbox BMW di Malaysia.</p>
+      </section>
+
+      <section class="mt-16">
+        <h2 class="text-heading text-xl font-semibold mb-4">Minyak Gearbox — Jangan Main Campak</h2>
+        <p class="text-body leading-relaxed max-w-3xl">
+          Salah satu kesilapan paling biasa di Malaysia ialah menggunakan minyak gearbox yang salah. CVT fluid, ATF, dan DCT fluid adalah berbeza dan tidak boleh ditukar ganti. Guna minyak yang salah boleh rosakkan gearbox dalam masa beberapa minggu sahaja. Sentiasa rujuk spesifikasi OEM kenderaan anda.
+        </p>
+      </section>
+
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Tak pasti jenis gearbox kereta anda?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami dengan model kereta anda dan kami akan bantu.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tahu%20jenis%20gearbox%20kereta%20saya."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

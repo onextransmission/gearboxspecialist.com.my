@@ -1,0 +1,129 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { brands } from '../../data';
+
+function slugify(s: string) {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+---
+
+<Base title="Dapatkan Quotation Gearbox — Percuma & Pantas" description="Isi borang untuk dapatkan quotation servis gearbox. Pilih model kereta, jenis masalah, dan kami akan hubungi anda melalui WhatsApp.">
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Hubungi', href: '/hubungi/' },
+        { label: 'Dapatkan Quotation' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Dapatkan Quotation Percuma</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Isi maklumat di bawah dan kami akan berikan anggaran harga melalui WhatsApp. Untuk quotation paling tepat, hantar kereta untuk diagnostic (RM 50–150).
+      </p>
+
+      <form id="quote-form" class="mt-10 max-w-xl space-y-6">
+        <!-- Name -->
+        <div>
+          <label for="name" class="block text-sm text-heading font-medium mb-1.5">Nama</label>
+          <input type="text" id="name" name="name" required
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none" placeholder="Nama anda" />
+        </div>
+
+        <!-- Phone -->
+        <div>
+          <label for="phone" class="block text-sm text-heading font-medium mb-1.5">No. Telefon / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" required
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none" placeholder="011-XXXX XXXX" />
+        </div>
+
+        <!-- Car brand -->
+        <div>
+          <label for="brand" class="block text-sm text-heading font-medium mb-1.5">Jenama Kereta</label>
+          <select id="brand" name="brand" required
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none">
+            <option value="">Pilih jenama...</option>
+            {brands.map((b: any) => (
+              <option value={b.name}>{b.name}</option>
+            ))}
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+
+        <!-- Car model -->
+        <div>
+          <label for="model" class="block text-sm text-heading font-medium mb-1.5">Model Kereta</label>
+          <input type="text" id="model" name="model" required
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none" placeholder="Contoh: Myvi 1.5 2019" />
+        </div>
+
+        <!-- Symptom -->
+        <div>
+          <label for="symptom" class="block text-sm text-heading font-medium mb-1.5">Masalah / Simptom</label>
+          <select id="symptom" name="symptom" required
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none">
+            <option value="">Pilih simptom...</option>
+            <option value="Gear tersentak">Gear tersentak</option>
+            <option value="Gear tak masuk">Gear tak masuk</option>
+            <option value="Gear slip / RPM naik kereta lambat">Gear slip / RPM naik kereta lambat</option>
+            <option value="Kereta bergetar">Kereta bergetar</option>
+            <option value="Gearbox bunyi bising">Gearbox bunyi bising</option>
+            <option value="Minyak gearbox bocor">Minyak gearbox bocor</option>
+            <option value="Kereta tak boleh jalan">Kereta tak boleh jalan</option>
+            <option value="Nak tukar minyak gearbox">Nak tukar minyak gearbox sahaja</option>
+            <option value="Nak diagnostic / check">Nak diagnostic / check sahaja</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+
+        <!-- Extra details -->
+        <div>
+          <label for="details" class="block text-sm text-heading font-medium mb-1.5">Maklumat Tambahan (pilihan)</label>
+          <textarea id="details" name="details" rows="3"
+            class="w-full bg-surface border border-line text-heading px-4 py-2.5 text-sm focus:border-accent focus:outline-none resize-none" placeholder="Contoh: Gear tersentak bila pagi, dah 120,000 km..."></textarea>
+        </div>
+
+        <!-- Submit via WhatsApp -->
+        <button type="submit"
+          class="w-full bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors text-center">
+          Hantar via WhatsApp
+        </button>
+        <p class="text-xs text-muted text-center">Borang ini akan buka WhatsApp dengan maklumat anda.</p>
+      </form>
+
+      <!-- Why get a quote -->
+      <section class="mt-16">
+        <h2 class="text-heading text-xl font-semibold mb-4">Kenapa Dapatkan Quotation Dulu?</h2>
+        <div class="text-sm text-body space-y-3 max-w-xl leading-relaxed">
+          <p>Dapatkan anggaran harga sebelum hantar kereta supaya anda boleh merancang bajet. Quotation kami berdasarkan pengalaman dengan lebih 2,400 unit gearbox.</p>
+          <p>Untuk harga paling tepat, kami sarankan diagnostic di bengkel (RM 50–150). Bayaran diagnostic akan ditolak dari kos repair jika anda teruskan servis.</p>
+          <p>Anda juga boleh <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book home inspection</a> — juruteknik kami datang ke lokasi anda. Atau terus tempah <a href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package" class="text-accent hover:underline">Pakej ATF Service</a> jika hanya perlu tukar minyak gearbox.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const name = fd.get('name') || '';
+    const phone = fd.get('phone') || '';
+    const brand = fd.get('brand') || '';
+    const model = fd.get('model') || '';
+    const symptom = fd.get('symptom') || '';
+    const details = fd.get('details') || '';
+    const msg = `Salam, saya nak dapatkan quotation gearbox.\n\nNama: ${name}\nNo. Tel: ${phone}\nKereta: ${brand} ${model}\nMasalah: ${symptom}${details ? '\nTambahan: ' + details : ''}`;
+    window.open(`https://wa.me/601131051677?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+</script>

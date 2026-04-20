@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { servicePages } from '../../data';
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Apa beza overhaul gearbox dan tukar gearbox?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Overhaul gearbox bermaksud membuka unit gearbox, memeriksa setiap komponen, dan menggantikan bahagian yang rosak sahaja. Tukar gearbox bermaksud menggantikan keseluruhan unit gearbox dengan unit recon atau baru. Overhaul biasanya lebih murah (RM 2,500–8,000) berbanding tukar gearbox (RM 3,000–12,000).' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Berapa kerap perlu tukar minyak gearbox?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Secara umumnya, minyak gearbox perlu ditukar setiap 40,000–60,000 km. Untuk CVT, disarankan setiap 40,000 km. Untuk gearbox automatik konvensional, setiap 60,000 km. Merujuk manual kenderaan anda untuk jadual yang tepat.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Berapa lama masa servis gearbox?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Tukar minyak gearbox mengambil masa 30–60 minit. Diagnostic OBD mengambil 15–30 minit. Repair valve body 1–2 hari. Overhaul penuh 3–5 hari bergantung kepada tahap kerosakan dan ketersediaan alat ganti.' },
+    },
+  ],
+};
+---
+
+<Base title="Servis Gearbox Shah Alam — Overhaul, Repair & Harga 2026" description="Senarai lengkap servis gearbox di Shah Alam. Overhaul, tukar minyak, repair valve body, diagnostic, tukar gearbox dan torque converter. Harga bermula RM 50.">
+  <Schema slot="head" data={faq} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Servis Gearbox' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Servis Gearbox</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Kami menawarkan servis gearbox lengkap untuk semua jenis transmisi — CVT, automatic (AT), dan DCT. Dari tukar minyak rutin hinggalah overhaul penuh, setiap servis menggunakan diagnosis data-driven untuk kenal pasti masalah sebenar.
+      </p>
+
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Semua Servis yang Ditawarkan</h2>
+        <div class="divide-y divide-line">
+          {servicePages.map((s) => (
+            <a href={`/servis/${s.slug}/`} class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</h3>
+                  <p class="text-sm text-muted mt-1 max-w-xl">{s.description}</p>
+                  <span class="text-xs font-mono text-accent mt-1 inline-block">{s.priceRange}</span>
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors shrink-0 ml-4">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-16">
+        <h2 class="text-heading text-xl font-semibold mb-4">Kenapa Pilih Kami?</h2>
+        <p class="text-body leading-relaxed max-w-3xl">
+          Kami bukan bengkel biasa. Setiap diagnosis menggunakan OBD-II scanner untuk membaca fault code dan memantau parameter gearbox secara real-time — suhu transmisi, tekanan fluid, RPM input vs output. Ini bermakna kami tahu masalah sebenar sebelum mula baiki, jimat masa dan wang anda. Dengan pengalaman lebih 2,400 gearbox yang telah dibaiki, kami pakar dalam semua jenama kereta di Malaysia termasuk Perodua, Proton, Toyota, Honda, Nissan, dan banyak lagi.
+        </p>
+      </section>
+
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Perlukan servis gearbox?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk diagnosis percuma dan quotation tepat.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tanya%20tentang%20servis%20gearbox."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

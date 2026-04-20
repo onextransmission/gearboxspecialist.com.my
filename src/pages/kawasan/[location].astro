@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { locationPages, brands, servicePages } from '../../data';
+
+export function getStaticPaths() {
+  return locationPages.map((page) => ({
+    params: { location: page.slug },
+    props: page,
+  }));
+}
+
+const { name, description, distance, directions, highways, landmarks, popularCars, faq } = Astro.props;
+const brandNames = brands.map((b: any) => b.name);
+
+const faqSchema = faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+---
+
+<Base title={`Bengkel Gearbox ${name} — Pakar Gearbox Berdekatan 2026`} description={description}>
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Kawasan', href: '/kawasan/' },
+        { label: name },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">
+        Bengkel Gearbox Berdekatan {name}
+      </h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">{description}</p>
+      {distance && (
+        <p class="text-accent font-mono text-sm mt-2">Hanya {distance} dari {name}</p>
+      )}
+
+      <!-- Directions from this area -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Cara ke Bengkel Kami dari {name}</h2>
+        <p class="text-body text-sm leading-relaxed max-w-2xl">{directions}</p>
+        {landmarks && (
+          <p class="text-body text-sm leading-relaxed max-w-2xl mt-3">{landmarks}</p>
+        )}
+        {highways && (
+          <p class="text-muted text-xs mt-3">Lebuh raya: {highways}</p>
+        )}
+        <dl class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <dt class="text-muted">Alamat bengkel</dt>
+            <dd class="text-heading mt-1">Lot 3602, Jln Hj Abdul Manan,<br/>Kg Jawa, 41000 Klang, Selangor</dd>
+          </div>
+          <div>
+            <dt class="text-muted">Waktu operasi</dt>
+            <dd class="text-heading mt-1">Isnin – Sabtu: 9:00 pagi – 6:00 petang<br/>Ahad: Tutup</dd>
+          </div>
+          <div>
+            <dt class="text-muted">Telefon / WhatsApp</dt>
+            <dd class="text-accent mt-1 font-mono">+60 11-3105 1677</dd>
+          </div>
+          {distance && (
+            <div>
+              <dt class="text-muted">Jarak dari {name}</dt>
+              <dd class="text-heading mt-1">{distance} perjalanan</dd>
+            </div>
+          )}
+        </dl>
+      </section>
+
+      <!-- Popular cars from this area -->
+      {popularCars && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Kereta Popular dari {name}</h2>
+          <p class="text-body text-sm leading-relaxed max-w-2xl">{popularCars}</p>
+        </section>
+      )}
+
+      <!-- Services -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Servis Gearbox untuk Pelanggan {name}</h2>
+        <div class="divide-y divide-line">
+          {servicePages.map((s: any) => (
+            <a href={`/servis/${s.slug}/`} class="block py-4 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</h3>
+                  <p class="text-sm text-muted mt-0.5">{s.priceRange}</p>
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      {faq && faq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — Bengkel Gearbox {name}</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {faq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Brands we serve -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Jenama Kereta yang Kami Servis di {name}</h2>
+        <div class="flex flex-wrap gap-2">
+          {brandNames.map((b: string) => (
+            <span class="text-sm px-3 py-1.5 border border-line text-body">{b}</span>
+          ))}
+        </div>
+      </section>
+
+      <!-- Other locations -->
+      <section class="mt-12">
+        <h2 class="text-heading text-lg font-semibold mb-4">Kawasan Lain yang Kami Liputi</h2>
+        <div class="flex flex-wrap gap-2">
+          {locationPages.map((loc: any) => (
+            <a
+              href={`/kawasan/${loc.slug}/`}
+              class:list={[
+                'text-sm px-3 py-1.5 border transition-colors',
+                loc.slug === Astro.params.location
+                  ? 'border-accent text-accent bg-accent/5'
+                  : 'border-line text-muted hover:text-heading hover:border-heading'
+              ]}
+            >
+              {loc.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Cari bengkel gearbox di {name}?</h2>
+        <p class="text-muted mt-2 text-sm">Hubungi kami sekarang untuk appointment atau diagnosis percuma.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20saya%20dari%20${encodeURIComponent(name)}%20dan%20ingin%20servis%20gearbox.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

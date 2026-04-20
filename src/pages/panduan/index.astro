@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { guidePages } from '../../data';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Macam mana nak jaga gearbox supaya tahan lama?', acceptedAnswer: { '@type': 'Answer', text: 'Tukar minyak gearbox mengikut jadual (CVT 40,000 km, AT 60,000 km), guna fluid yang betul, panaskan kereta sebelum berjalan, dan jangan tukar gear semasa kereta masih bergerak.' } },
+    { '@type': 'Question', name: 'Apa tanda gearbox kereta rosak?', acceptedAnswer: { '@type': 'Answer', text: 'Tanda utama: gear tersentak, RPM naik tapi kereta lambat, bunyi bising dari gearbox, gear slip, minyak bocor, dan lampu check engine menyala.' } },
+    { '@type': 'Question', name: 'Berapa kerap perlu servis gearbox?', acceptedAnswer: { '@type': 'Answer', text: 'Tukar minyak CVT setiap 40,000 km, AT setiap 60,000 km. Di Malaysia dengan cuaca panas, disarankan lebih awal — 30,000-40,000 km untuk CVT.' } },
+  ],
+};
+---
+
+<Base title="Panduan Gearbox Malaysia — Tips, Penjagaan & Pengetahuan 2026" description="Koleksi panduan gearbox untuk pemilik kereta Malaysia. Cara jaga gearbox, tanda rosak, beza CVT dan AT, minyak yang betul, dan banyak lagi.">
+  <Schema slot="head" data={faqSchema} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Panduan' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Panduan Gearbox Malaysia</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Koleksi panduan lengkap untuk pemilik kereta Malaysia. Ketahui cara jaga gearbox, tanda rosak, minyak yang betul, dan banyak lagi.
+      </p>
+
+      <!-- Guide list -->
+      <section class="mt-10">
+        <div class="divide-y divide-line">
+          {guidePages.map((g: any) => (
+            <a href={`/panduan/${g.slug}/`} class="block py-6 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <h2 class="text-heading font-semibold group-hover:text-accent transition-colors">{g.title}</h2>
+              <p class="text-sm text-muted mt-2 max-w-2xl leading-relaxed">{g.description}</p>
+              <span class="text-xs text-accent mt-3 inline-block">Baca panduan &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim</h2>
+        <div class="divide-y divide-line max-w-3xl">
+          <div class="py-5 first:pt-0">
+            <h3 class="text-heading font-medium">Macam mana nak jaga gearbox supaya tahan lama?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Tukar minyak gearbox mengikut jadual, guna fluid yang betul, panaskan kereta sebelum berjalan, dan jangan tukar gear semasa kereta masih bergerak.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Apa tanda gearbox kereta rosak?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Gear tersentak, RPM naik tapi kereta lambat, bunyi bising, gear slip, minyak bocor, dan lampu check engine menyala.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Berapa kerap perlu servis gearbox?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">CVT setiap 40,000 km, AT setiap 60,000 km. Di Malaysia, disarankan 30,000-40,000 km untuk CVT.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Ada soalan tentang gearbox anda?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk penerangan lanjut atau buat appointment.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tanya%20tentang%20gearbox%20kereta%20saya."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

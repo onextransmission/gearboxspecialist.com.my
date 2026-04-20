@@ -1,0 +1,117 @@
+---
+import { symptomCategories, symptomIssueMap, symptomPages } from '../data';
+
+const symptomLinks: Record<string, string> = {};
+for (const s of symptomPages) {
+  for (const c of symptomCategories) {
+    if (s.title.toLowerCase().includes(c.label.toLowerCase().split(' ')[0])) {
+      symptomLinks[c.id] = `/gejala/${s.slug}/`;
+    }
+  }
+}
+---
+
+<section id="gejala" class="py-16 md:py-24 px-5">
+  <div class="max-w-content mx-auto">
+    <h2 class="text-heading text-2xl md:text-3xl font-bold">Apa yang anda rasa?</h2>
+    <p class="text-muted mt-2 text-sm">Pilih simptom &mdash; kami tunjukkan kemungkinan masalah dan kos anggaran.</p>
+
+    <div class="flex flex-wrap gap-2 mt-8" id="symptom-chips">
+      {symptomCategories.map((s) => (
+        <button
+          data-symptom={s.id}
+          class="symptom-chip px-4 py-2 text-sm border border-line text-muted hover:text-heading hover:border-muted transition-colors"
+        >
+          {s.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="flex flex-wrap gap-2 mt-4">
+      {symptomPages.map((s: any) => (
+        <a href={`/gejala/${s.slug}/`} class="text-xs text-muted hover:text-accent transition-colors">{s.title}</a>
+      ))}
+    </div>
+
+    <div id="symptom-results" class="mt-8 hidden">
+      <div class="border-t border-line pt-6">
+        <p class="text-xs text-muted uppercase tracking-wider mb-4">Kemungkinan masalah</p>
+        <div id="symptom-list" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- Data island -->
+    <div id="symptom-data" class="hidden" data-map={JSON.stringify(symptomIssueMap)}></div>
+  </div>
+</section>
+
+<script>
+  const source = document.getElementById('symptom-data')!;
+  const data: Record<string, Array<{ id: string; title: string; explanation: string; costRange: number[]; severity: string }>> =
+    JSON.parse(source.getAttribute('data-map')!);
+
+  const chips = document.querySelectorAll<HTMLButtonElement>('.symptom-chip');
+  const wrap = document.getElementById('symptom-results')!;
+  const list = document.getElementById('symptom-list')!;
+  const active = new Set<string>();
+
+  function esc(s: string) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function render() {
+    if (active.size === 0) {
+      wrap.classList.add('hidden');
+      return;
+    }
+    wrap.classList.remove('hidden');
+
+    const seen = new Set<string>();
+    const hits: typeof data[string] = [];
+    active.forEach((id) =>
+      (data[id] || []).forEach((issue) => {
+        if (!seen.has(issue.id)) {
+          seen.add(issue.id);
+          hits.push(issue);
+        }
+      })
+    );
+
+    if (hits.length === 0) {
+      list.innerHTML = '<p class="text-muted text-sm">Tiada padanan. WhatsApp kami untuk diagnosis.</p>';
+      return;
+    }
+
+    list.innerHTML = hits
+      .map((i) => {
+        const cost =
+          i.costRange[1] > 0
+            ? `<p class="text-sm font-mono text-accent mt-2">RM ${i.costRange[0].toLocaleString()} – ${i.costRange[1].toLocaleString()}</p>`
+            : '';
+        return `<div class="pb-4 border-b border-line/40">
+          <p class="text-heading text-sm font-medium">${esc(i.title)}</p>
+          <p class="text-sm text-body mt-1 leading-relaxed">${esc(i.explanation)}</p>
+          ${cost}
+        </div>`;
+      })
+      .join('');
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const id = chip.dataset.symptom!;
+      if (active.has(id)) {
+        active.delete(id);
+        chip.classList.remove('bg-accent', 'text-page', 'border-accent');
+        chip.classList.add('text-muted', 'border-line');
+      } else {
+        active.add(id);
+        chip.classList.add('bg-accent', 'text-page', 'border-accent');
+        chip.classList.remove('text-muted', 'border-line');
+      }
+      render();
+    });
+  });
+</script>

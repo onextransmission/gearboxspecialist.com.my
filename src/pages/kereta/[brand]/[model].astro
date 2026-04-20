@@ -1,0 +1,239 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import SeoFooter from '../../../components/SeoFooter.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Schema from '../../../components/Schema.astro';
+import { getVehiclePages, getVehicleFaq, symptomPages } from '../../../data';
+
+export function getStaticPaths() {
+  return getVehiclePages().map((page) => ({
+    params: { brand: page.brandId, model: page.modelSlug },
+    props: page,
+  }));
+}
+
+const { brandName, modelName, variants } = Astro.props;
+const title = `Masalah Gearbox ${brandName} ${modelName} — Simptom, Punca & Kos Baiki`;
+const allIssues = variants.flatMap((v: any) => v.gearboxIssues);
+const hasTemp = variants.some((v: any) => v.tempRange);
+const vehicleFaq = getVehicleFaq(brandName, modelName, variants);
+
+const faqSchema = vehicleFaq.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: vehicleFaq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+
+// Match symptoms to this vehicle's gearbox types
+const gearboxTypes = [...new Set(variants.map((v: any) => v.gearboxType?.toLowerCase()))];
+const relatedSymptoms = symptomPages.filter((s: any) => {
+  const slug = s.slug.toLowerCase();
+  return slug.includes('gear') || slug.includes('cvt') || slug.includes('slip') || slug.includes('jerking') || slug.includes('bunyi') || slug.includes('bocor');
+}).slice(0, 6);
+
+// Find cars sharing same gearbox family
+const gearboxFamilies = [...new Set(variants.map((v: any) => v.gearboxFamily).filter(Boolean))];
+---
+
+<Base title={title} description={`Masalah gearbox ${brandName} ${modelName} di Malaysia. Jenis gearbox, simptom biasa, minyak yang betul, dan anggaran kos baiki.`}>
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: brandName, href: `/kereta/${Astro.params.brand}/` },
+        { label: modelName },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">
+        Masalah Gearbox {brandName} {modelName}
+      </h1>
+      <p class="text-muted mt-2">Simptom, punca, kos baiki &mdash; berdasarkan data diagnostik sebenar.</p>
+
+      <!-- Variant table -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Jenis Gearbox {modelName}</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[600px]">
+            <thead>
+              <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                <th class="pb-2 pr-6 font-medium">Varian</th>
+                <th class="pb-2 pr-6 font-medium">Gearbox</th>
+                <th class="pb-2 pr-6 font-medium">Minyak</th>
+                <th class="pb-2 pr-6 font-medium">Tukar setiap</th>
+                <th class="pb-2 font-medium">Isu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {variants.map((v: any) => (
+                <tr class="border-b border-line/40">
+                  <td class="py-3 pr-6 font-mono text-heading text-xs">{v.label}</td>
+                  <td class="py-3 pr-6 text-body">{v.gearboxFamily}</td>
+                  <td class="py-3 pr-6">
+                    <span class="text-body">{v.fluid}</span>
+                    {v.neverUse.length > 0 && (
+                      <span class="block text-xs text-danger mt-0.5">
+                        Jangan guna: {v.neverUse[0]}
+                      </span>
+                    )}
+                  </td>
+                  <td class="py-3 pr-6 font-mono text-xs text-muted">
+                    {v.changeInterval ? `${v.changeInterval.toLocaleString()} km` : '—'}
+                  </td>
+                  <td class="py-3">
+                    {v.gearboxIssues.length > 0 ? (
+                      <span class="font-mono text-warm">{v.gearboxIssues.length}</span>
+                    ) : (
+                      <span class="text-muted">&mdash;</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Known gearbox issues -->
+      {allIssues.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Masalah Biasa Gearbox {modelName}</h2>
+          <div class="divide-y divide-line">
+            {allIssues.map((issue: any) => (
+              <div class="py-5 first:pt-0">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class:list={[
+                    'text-xs font-mono uppercase tracking-wider px-2 py-0.5',
+                    issue.isFalsePositive ? 'bg-accent/10 text-accent' :
+                    issue.severity === 'moderate' ? 'bg-warm/10 text-warm' : 'bg-danger/10 text-danger'
+                  ]}>
+                    {issue.isFalsePositive ? 'Normal' : issue.severity}
+                  </span>
+                  {issue.costRange[1] > 0 && (
+                    <span class="text-xs font-mono text-muted">
+                      RM {issue.costRange[0].toLocaleString()}&ndash;{issue.costRange[1].toLocaleString()}
+                    </span>
+                  )}
+                </div>
+                <h3 class="text-heading font-medium">{issue.title}</h3>
+                <p class="text-sm text-body mt-1 leading-relaxed max-w-3xl">{issue.explanation}</p>
+                {issue.action && (
+                  <p class="text-sm text-muted mt-2">{issue.action}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Fluid specs -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Minyak Gearbox {modelName}</h2>
+        {variants.map((v: any) => (
+          <div class="mb-6 pb-6 border-b border-line/40 last:border-0">
+            <h3 class="font-mono text-sm text-heading">{v.label}</h3>
+            <dl class="mt-2 grid grid-cols-2 gap-2 text-sm max-w-md">
+              <dt class="text-muted">Jenis minyak</dt>
+              <dd class="text-heading font-mono text-xs">{v.fluid}</dd>
+              {v.fluidCapacity && (
+                <>
+                  <dt class="text-muted">Kapasiti</dt>
+                  <dd class="text-body">{v.fluidCapacity} liter</dd>
+                </>
+              )}
+              {v.changeInterval && (
+                <>
+                  <dt class="text-muted">Tukar setiap</dt>
+                  <dd class="text-body">{v.changeInterval.toLocaleString()} km</dd>
+                </>
+              )}
+            </dl>
+            {v.neverUse.length > 0 && (
+              <p class="text-danger text-xs mt-2">
+                Jangan sekali-kali guna: {v.neverUse.join(', ')}
+              </p>
+            )}
+          </div>
+        ))}
+      </section>
+
+      <!-- Temperature -->
+      {hasTemp && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Suhu Operasi di Malaysia</h2>
+          {variants.filter((v: any) => v.tempRange).map((v: any) => (
+            <div class="mb-4">
+              <p class="text-sm text-heading">{v.label} — {v.gearboxFamily}</p>
+              <div class="flex items-center gap-4 mt-1">
+                <div class="flex-1 h-2 bg-line overflow-hidden max-w-md">
+                  <div class="h-full bg-accent" style={`width:${Math.round((v.tempRange[1] / 150) * 100)}%`} />
+                </div>
+                <span class="font-mono text-xs text-muted">{v.tempRange[0]}&ndash;{v.tempRange[1]}&deg;C traffic</span>
+              </div>
+              <p class="text-xs text-muted mt-1">
+                Concern: {v.concernTemp}&deg;C &middot; Kritikal: {v.criticalTemp}&deg;C
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <!-- Diagnostic tool reference -->
+      <section class="mt-12 p-5 bg-surface border border-line max-w-3xl">
+        <p class="text-sm text-body leading-relaxed">Nak check gearbox {brandName} {modelName} anda sendiri? Guna <a href="https://www.bykiofficial.com" rel="nofollow" class="text-accent hover:underline">Byki OBD2 Scanner</a> untuk scan error code dari telefon. Atau terus <a href="https://www.onextransmission.com/ms/booking" class="text-accent hover:underline">book diagnostic</a> dengan juruteknik kami.</p>
+      </section>
+
+      <!-- Related symptoms -->
+      {relatedSymptoms.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Gejala Berkaitan</h2>
+          <div class="divide-y divide-line">
+            {relatedSymptoms.map((s: any) => (
+              <a href={`/gejala/${s.slug}/`} class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+                <span class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- FAQ -->
+      {vehicleFaq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — {brandName} {modelName}</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {vehicleFaq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox {brandName} {modelName} anda bermasalah?</h2>
+        <p class="text-muted mt-2 text-sm">Dapatkan quotation tepat selepas pemeriksaan.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20kereta%20saya%20${encodeURIComponent(brandName + ' ' + modelName)}%20ada%20masalah%20gearbox.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

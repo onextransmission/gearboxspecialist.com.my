@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { getPricingPages, servicePages } from '../../data';
+
+const brandPrices = getPricingPages();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Berapa harga overhaul gearbox di Malaysia?', acceptedAnswer: { '@type': 'Answer', text: 'Harga overhaul gearbox bermula RM 2,500 hingga RM 8,000 bergantung kepada jenis gearbox (CVT, AT, DCT) dan tahap kerosakan. CVT biasanya lebih mahal daripada AT 4-speed.' } },
+    { '@type': 'Question', name: 'Kenapa harga repair gearbox berbeza-beza?', acceptedAnswer: { '@type': 'Answer', text: 'Harga berbeza kerana: jenis gearbox (CVT lebih mahal), tahap kerosakan (solenoid vs overhaul penuh), jenis alat ganti (OEM vs aftermarket), dan model kereta.' } },
+    { '@type': 'Question', name: 'Macam mana nak dapatkan quotation tepat?', acceptedAnswer: { '@type': 'Answer', text: 'WhatsApp kami di +60 11-3105 1677 dengan model kereta, tahun, dan simptom gearbox. Atau hantar kereta untuk diagnostic (RM 50-150) untuk quotation yang paling tepat.' } },
+  ],
+};
+---
+
+<Base title="Harga Servis & Overhaul Gearbox 2026 — Semua Jenama" description="Harga terkini servis gearbox 2026 di Malaysia. Overhaul, repair, tukar minyak untuk Perodua, Proton, Toyota, Honda, Nissan. Dapatkan quotation tepat.">
+  <Schema slot="head" data={faqSchema} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Harga' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Harga Servis & Overhaul Gearbox 2026</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Anggaran harga terkini untuk semua jenis servis gearbox di Malaysia. Harga sebenar bergantung kepada tahap kerosakan selepas diagnosis.
+      </p>
+
+      <!-- Service price summary -->
+      <section class="mt-10">
+        <h2 class="text-heading text-xl font-semibold mb-4">Harga Mengikut Jenis Servis</h2>
+        <div class="divide-y divide-line">
+          {servicePages.map((s: any) => (
+            <a href={`/servis/${s.slug}/`} class="block py-4 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-heading font-medium group-hover:text-accent transition-colors">{s.title}</span>
+                  <p class="text-xs text-muted mt-0.5">{s.description.slice(0, 80)}...</p>
+                </div>
+                <span class="font-mono text-accent text-sm shrink-0 ml-4">{s.priceRange}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Brand pricing links -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Harga Mengikut Jenama Kereta</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {brandPrices.map((bp: any) => (
+            <a href={`/harga/${bp.brandId}/`} class="block p-4 border border-line hover:border-accent/40 transition-colors group">
+              <span class="text-heading font-semibold group-hover:text-accent transition-colors">{bp.brandName}</span>
+              <p class="text-xs text-muted mt-1">{bp.rows.length} servis disenaraikan</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Why prices vary -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Kenapa Harga Berbeza?</h2>
+        <div class="text-sm text-body space-y-3 max-w-3xl leading-relaxed">
+          <p>Harga servis gearbox bergantung kepada beberapa faktor:</p>
+          <ul class="space-y-2 ml-4">
+            <li><strong class="text-heading">Jenis gearbox:</strong> CVT biasanya lebih mahal daripada AT kerana komponen yang lebih kompleks.</li>
+            <li><strong class="text-heading">Tahap kerosakan:</strong> Repair solenoid jauh lebih murah daripada overhaul penuh.</li>
+            <li><strong class="text-heading">Alat ganti:</strong> OEM parts lebih mahal tetapi lebih reliable. Aftermarket lebih murah.</li>
+            <li><strong class="text-heading">Model kereta:</strong> Kereta yang popular di Malaysia biasanya mempunyai alat ganti lebih murah dan mudah didapati.</li>
+          </ul>
+          <p>Untuk harga yang paling tepat, kami mengesyorkan diagnostic terlebih dahulu (RM 50–150) supaya kami boleh kenal pasti masalah sebenar sebelum memberikan quotation.</p>
+          <p class="mt-3">Untuk perbandingan harga lebih terperinci, layari juga <a href="https://www.hargarepairgearbox.com" rel="nofollow" class="text-accent hover:underline">HargaRepairGearbox.com</a>. Atau tempah terus <a href="https://www.onextransmission.com/ms/packages" class="text-accent hover:underline">pakej servis gearbox</a> daripada OneX Transmission.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim — Harga Gearbox</h2>
+        <div class="divide-y divide-line max-w-3xl">
+          <div class="py-5 first:pt-0">
+            <h3 class="text-heading font-medium">Berapa harga overhaul gearbox di Malaysia?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Harga overhaul gearbox bermula RM 2,500 hingga RM 8,000 bergantung kepada jenis gearbox dan tahap kerosakan.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Kenapa harga repair gearbox berbeza-beza?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">Harga berbeza kerana jenis gearbox (CVT lebih mahal), tahap kerosakan, jenis alat ganti, dan model kereta.</p>
+          </div>
+          <div class="py-5">
+            <h3 class="text-heading font-medium">Macam mana nak dapatkan quotation tepat?</h3>
+            <p class="text-sm text-body mt-2 leading-relaxed">WhatsApp kami dengan model kereta, tahun, dan simptom. Atau hantar untuk diagnostic (RM 50–150).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Nak tahu harga tepat untuk kereta anda?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami model kereta dan simptom untuk quotation percuma.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tahu%20harga%20servis%20gearbox%20untuk%20kereta%20saya."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          Dapatkan Quotation
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

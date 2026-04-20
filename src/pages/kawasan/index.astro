@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { locationPages, servicePages } from '../../data';
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Di mana bengkel gearbox OneX Transmission?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Bengkel kami terletak di Lot 3602, Jln Hj Abdul Manan, Kg Jawa, 41000 Klang, Selangor. Kami mudah diakses dari Shah Alam (15 min), Subang Jaya (20 min), Petaling Jaya (25 min), dan Puchong (30 min).' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Adakah bengkel ini menerima kereta dari luar Klang?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Ya, kami menerima kereta dari seluruh Selangor dan Lembah Klang. Ramai pelanggan kami datang dari Shah Alam, PJ, Subang Jaya, Puchong, dan kawasan sekitar. Bengkel kami mudah diakses melalui lebuh raya NKVE, KESAS, Federal Highway, dan LATAR.' },
+    },
+    {
+      '@type': 'Question',
+      name: 'Waktu operasi bengkel gearbox?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Bengkel kami beroperasi Isnin hingga Sabtu, 9:00 pagi hingga 6:00 petang. Tutup pada hari Ahad dan cuti umum. Untuk temujanji, WhatsApp kami di +60 11-3105 1677.' },
+    },
+  ],
+};
+---
+
+<Base title="Kawasan Servis Gearbox — Bengkel Berdekatan Selangor 2026" description="Bengkel gearbox pakar di Klang, Selangor. Meliputi Shah Alam, Klang, PJ, Subang Jaya, Puchong, dan seluruh Lembah Klang. Mudah diakses dari semua kawasan.">
+  <Schema slot="head" data={faq} />
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Kawasan' },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">Kawasan Servis Gearbox</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">
+        Bengkel gearbox kami terletak di Klang, Selangor — di tengah-tengah Lembah Klang. Kami mudah diakses dari semua kawasan utama melalui rangkaian lebuh raya. Berikut adalah kawasan yang kami liputi.
+      </p>
+
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-6">Kawasan yang Kami Liputi</h2>
+        <div class="divide-y divide-line">
+          {locationPages.map((loc) => (
+            <a href={`/kawasan/${loc.slug}/`} class="block py-5 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-heading font-medium group-hover:text-accent transition-colors">{loc.name}</h3>
+                  <p class="text-sm text-muted mt-1 max-w-xl">{loc.description}</p>
+                  {loc.distance && (
+                    <span class="text-xs font-mono text-accent mt-1 inline-block">Hanya {loc.distance} dari bengkel</span>
+                  )}
+                </div>
+                <span class="text-muted text-xl group-hover:text-accent transition-colors shrink-0 ml-4">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-16">
+        <h2 class="text-heading text-xl font-semibold mb-4">Alamat Bengkel</h2>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm max-w-2xl">
+          <div>
+            <dt class="text-muted">Alamat</dt>
+            <dd class="text-heading mt-1">Lot 3602, Jln Hj Abdul Manan,<br/>Kg Jawa, 41000 Klang, Selangor</dd>
+          </div>
+          <div>
+            <dt class="text-muted">Waktu operasi</dt>
+            <dd class="text-heading mt-1">Isnin – Sabtu: 9:00 pagi – 6:00 petang<br/>Ahad: Tutup</dd>
+          </div>
+          <div>
+            <dt class="text-muted">Telefon / WhatsApp</dt>
+            <dd class="text-accent mt-1 font-mono">+60 11-3105 1677</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Cari bengkel gearbox berdekatan?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk temujanji atau diagnosis percuma.</p>
+        <a
+          href="https://wa.me/601131051677?text=Salam%2C%20saya%20nak%20tanya%20tentang%20servis%20gearbox."
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

@@ -1,0 +1,164 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Schema from '../../components/Schema.astro';
+import { blogPosts } from '../../data';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { post: post.slug },
+    props: post,
+  }));
+}
+
+const { title, description, date, category, content, sections, closing, faq, relatedModel } = Astro.props;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: description,
+  datePublished: date,
+  dateModified: date,
+  author: { '@type': 'Organization', name: 'Gearbox Specialist — OneX Transmission' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Gearbox Specialist — OneX Transmission',
+    url: 'https://gearboxspecialist.com.my',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://gearboxspecialist.com.my/blog/${Astro.params.post}/`,
+  },
+};
+
+const faqSchema = faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f: any) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
+---
+
+<Base title={`${title} — Gearbox Specialist`} description={description} type="article">
+  <Schema slot="head" data={articleSchema} />
+  {faqSchema && <Schema slot="head" data={faqSchema} />}
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Blog', href: '/blog/' },
+        { label: title },
+      ]} />
+
+      <div class="flex items-center gap-3 mb-4">
+        <time class="text-xs font-mono text-muted">{date}</time>
+        <span class="text-xs px-2 py-0.5 border border-line text-muted">{category}</span>
+      </div>
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">{title}</h1>
+      <p class="text-muted mt-3 max-w-2xl leading-relaxed">{description}</p>
+
+      <!-- Intro -->
+      <section class="mt-10">
+        <p class="text-body leading-relaxed max-w-3xl whitespace-pre-line">{content}</p>
+      </section>
+
+      <!-- Sections -->
+      {sections && sections.length > 0 && (
+        <div class="mt-10 space-y-10 max-w-3xl">
+          {sections.map((s: any) => (
+            <section>
+              <h2 class="text-heading text-lg font-semibold mb-3">{s.heading}</h2>
+              <p class="text-body text-sm leading-relaxed">{s.text}</p>
+            </section>
+          ))}
+        </div>
+      )}
+
+      <!-- Closing -->
+      {closing && (
+        <section class="mt-10 p-6 bg-accent/5 border border-accent/20 max-w-3xl">
+          <p class="text-body leading-relaxed font-medium">{closing}</p>
+        </section>
+      )}
+
+      <!-- Contextual ecosystem links -->
+      {(Astro.params.post?.includes('minyak') || Astro.params.post?.includes('atf')) && (
+        <p class="mt-6 text-sm text-body max-w-3xl leading-relaxed">
+          Nak tukar minyak gearbox tanpa perlu datang bengkel? Tempah <a href="https://www.onextransmission.com/ms/shop/atf-gearbox-service-package" class="text-accent hover:underline">Pakej ATF Service</a> secara online — termasuk fluid, penapis, dan upah kerja. Kami guna minyak gearbox berkualiti dari <a href="https://lubrimaxx.com.my" rel="nofollow" class="text-accent hover:underline">Lubrimaxx</a>.
+        </p>
+      )}
+      {Astro.params.post?.includes('cvt') && !Astro.params.post?.includes('minyak') && (
+        <p class="mt-6 text-sm text-muted max-w-3xl">
+          Rujukan lanjut: <a href="https://gearboxcvt.com" rel="nofollow" class="text-accent hover:underline">GearboxCVT.com</a> — portal maklumat CVT untuk pemilik kereta Malaysia.
+        </p>
+      )}
+      {Astro.params.post?.includes('kos') && (
+        <p class="mt-6 text-sm text-muted max-w-3xl">
+          Bandingkan anggaran harga di <a href="https://www.hargarepairgearbox.com" rel="nofollow" class="text-accent hover:underline">HargaRepairGearbox.com</a> — portal perbandingan harga repair gearbox di Malaysia.
+        </p>
+      )}
+
+      <!-- Related model link -->
+      {relatedModel && (
+        <p class="mt-6 text-sm text-muted max-w-3xl">
+          Baca lebih lanjut: <a href={`/kereta/${relatedModel}/`} class="text-accent hover:underline">Masalah gearbox {relatedModel.split('/').pop()?.replace(/-/g, ' ')}</a>
+        </p>
+      )}
+
+      <!-- FAQ -->
+      {faq && faq.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-6">Soalan Lazim</h2>
+          <div class="divide-y divide-line max-w-3xl">
+            {faq.map((item: any) => (
+              <div class="py-5 first:pt-0">
+                <h3 class="text-heading font-medium">{item.q}</h3>
+                <p class="text-sm text-body mt-2 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Other blog posts -->
+      <section class="mt-12">
+        <h2 class="text-heading text-lg font-semibold mb-4">Artikel Lain</h2>
+        <div class="divide-y divide-line">
+          {blogPosts.filter((p: any) => p.slug !== Astro.params.post).slice(0, 5).map((p: any) => (
+            <a href={`/blog/${p.slug}/`} class="block py-3 group hover:bg-surface/50 transition-colors -mx-4 px-4">
+              <div class="flex items-center justify-between">
+                <span class="text-heading font-medium group-hover:text-accent transition-colors">{p.title}</span>
+                <time class="text-xs text-muted font-mono shrink-0 ml-4">{p.date}</time>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox anda bermasalah?</h2>
+        <p class="text-muted mt-2 text-sm">WhatsApp kami untuk diagnosis dan quotation percuma.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20saya%20baca%20artikel%20${encodeURIComponent(title)}%20dan%20nak%20tanya%20lanjut.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>

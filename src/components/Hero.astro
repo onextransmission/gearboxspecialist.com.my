@@ -1,0 +1,56 @@
+---
+import { stats, tickerFacts } from '../data';
+---
+
+<section class="pt-32 pb-16 md:pt-40 md:pb-24 px-5">
+  <div class="max-w-content mx-auto">
+    <p class="font-mono text-sm text-accent tracking-wide">
+      {stats.variants} varian &middot; {stats.profiles} profil transmisi &middot; {stats.issues} isu didokumentasikan
+    </p>
+
+    <h1 class="text-heading text-3xl md:text-5xl font-bold leading-tight max-w-2xl mt-5">
+      Kami tak sekadar baiki gearbox.<br />Kami faham gearbox anda.
+    </h1>
+
+    <p class="text-muted text-lg mt-6 max-w-xl leading-relaxed">
+      Database transmisi terlengkap di Malaysia. Setiap diagnosis didorong data &mdash; bukan tekaan.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 mt-10">
+      <a
+        href="#kereta"
+        class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 hover:bg-accent/90 transition-colors"
+      >
+        Semak gearbox anda
+      </a>
+      <a
+        href="https://wa.me/601131051677"
+        class="inline-flex items-center justify-center border border-line text-heading px-6 py-3 hover:border-muted transition-colors"
+      >
+        WhatsApp kami
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Data ticker -->
+<div class="border-y border-line overflow-hidden" aria-hidden="true">
+  <div class="ticker flex whitespace-nowrap py-3 text-sm font-mono text-muted select-none">
+    {[...tickerFacts, ...tickerFacts].map((fact) => (
+      <span class="mx-8 shrink-0">{fact}</span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    animation: scroll 35s linear infinite;
+  }
+  .ticker:hover {
+    animation-play-state: paused;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>

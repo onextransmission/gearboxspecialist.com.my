@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import SeoFooter from '../../components/SeoFooter.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getTransmissionTypePages } from '../../data';
+
+export function getStaticPaths() {
+  return getTransmissionTypePages().map((page) => ({
+    params: { type: page.slug },
+    props: page,
+  }));
+}
+
+const { title, cars, issues, fluidSpecs, temps, profiles } = Astro.props;
+const realIssues = issues.filter((i: any) => !i.isFalsePositive);
+const uniqueCars = [...new Map(cars.map((c: any) => [`${c.brand} ${c.model}`, c])).values()];
+---
+
+<Base title={`${title} — Masalah, Servis & Kos 2026`} description={`Semua tentang gearbox ${title}. Kereta yang guna, masalah biasa, kos repair, dan minyak gearbox yang betul.`}>
+  <Nav />
+  <main class="pt-20 pb-16 px-5">
+    <div class="max-w-content mx-auto">
+
+      <Breadcrumb crumbs={[
+        { label: 'Utama', href: '/' },
+        { label: 'Jenis Gearbox', href: '/jenis-gearbox/' },
+        { label: title },
+      ]} />
+
+      <h1 class="text-heading text-2xl md:text-4xl font-bold">{title}</h1>
+      <p class="text-muted mt-2">Maklumat lengkap gearbox {title} untuk kereta di Malaysia.</p>
+
+      <!-- Cars using this type -->
+      <section class="mt-12">
+        <h2 class="text-heading text-xl font-semibold mb-4">Kereta yang Guna {title}</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[500px]">
+            <thead>
+              <tr class="border-b border-line text-left text-muted text-xs uppercase tracking-wider">
+                <th class="pb-2 pr-6 font-medium">Jenama</th>
+                <th class="pb-2 pr-6 font-medium">Model</th>
+                <th class="pb-2 pr-6 font-medium">Varian</th>
+                <th class="pb-2 font-medium">Family</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cars.slice(0, 30).map((c: any) => (
+                <tr class="border-b border-line/40">
+                  <td class="py-2 pr-6 text-body">{c.brand}</td>
+                  <td class="py-2 pr-6 text-heading">{c.model}</td>
+                  <td class="py-2 pr-6 font-mono text-xs text-muted">{c.variant}</td>
+                  <td class="py-2 font-mono text-xs text-accent">{c.gearboxFamily}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Common issues -->
+      {realIssues.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Masalah Biasa {title}</h2>
+          <div class="divide-y divide-line">
+            {realIssues.map((issue: any) => (
+              <div class="py-5 first:pt-0">
+                <div class="flex items-center gap-3 mb-1">
+                  <span class:list={[
+                    'text-xs font-mono uppercase tracking-wider px-2 py-0.5',
+                    issue.severity === 'moderate' ? 'bg-warm/10 text-warm' :
+                    issue.severity === 'serious' ? 'bg-danger/10 text-danger' :
+                    'bg-accent/10 text-accent'
+                  ]}>
+                    {issue.severity}
+                  </span>
+                  {issue.costRange[1] > 0 && (
+                    <span class="text-xs font-mono text-muted">
+                      RM {issue.costRange[0].toLocaleString()}&ndash;{issue.costRange[1].toLocaleString()}
+                    </span>
+                  )}
+                </div>
+                <h3 class="text-heading font-medium">{issue.title}</h3>
+                <p class="text-sm text-body mt-1 leading-relaxed max-w-3xl">{issue.explanation}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Temperature data -->
+      {temps.length > 0 && (
+        <section class="mt-12">
+          <h2 class="text-heading text-xl font-semibold mb-4">Suhu Operasi di Malaysia</h2>
+          {temps.map((t: any) => (
+            <div class="mb-4">
+              <p class="text-sm text-heading">{t.family}</p>
+              <div class="flex items-center gap-4 mt-1">
+                <div class="flex-1 h-2 bg-line overflow-hidden max-w-md">
+                  <div class="h-full bg-accent" style={`width:${Math.round((t.cityTraffic[1] / 150) * 100)}%`} />
+                </div>
+                <span class="font-mono text-xs text-muted">{t.cityTraffic[0]}&ndash;{t.cityTraffic[1]}&deg;C</span>
+              </div>
+              {t.concernTemp && <p class="text-xs text-muted mt-1">Concern: {t.concernTemp}&deg;C</p>}
+            </div>
+          ))}
+        </section>
+      )}
+
+      <!-- CTA -->
+      <section class="mt-16 py-10 px-8 bg-surface border border-line text-center">
+        <h2 class="text-heading text-xl font-semibold">Gearbox {title} anda bermasalah?</h2>
+        <p class="text-muted mt-2 text-sm">Kami pakar dalam servis gearbox {title}.</p>
+        <a
+          href={`https://wa.me/601131051677?text=Salam%2C%20gearbox%20${encodeURIComponent(title)}%20kereta%20saya%20bermasalah.`}
+          class="inline-flex items-center justify-center bg-accent text-page font-semibold px-6 py-3 mt-6 hover:bg-accent/90 transition-colors"
+        >
+          WhatsApp kami
+        </a>
+      </section>
+
+    </div>
+  </main>
+  <SeoFooter />
+  <Footer />
+</Base>
