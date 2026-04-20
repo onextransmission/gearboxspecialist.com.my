@@ -8,6 +8,7 @@
   }
   body {
     @apply bg-page text-body antialiased;
+    overflow-x: hidden;
   }
   ::selection {
     @apply bg-accent/20 text-heading;
